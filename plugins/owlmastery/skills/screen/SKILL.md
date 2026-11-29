@@ -1,15 +1,15 @@
 ---
 name: screen
-description: "Finds which US stocks match one of Owl Mastery's daily screens and counts the market against its gamma levels: stocks in negative or positive gamma (below or above their HVL), near the HVL, below put support (put wall), above call resistance (call wall), RSI oversold or overbought, or near the 52-week high, in the whole market or one sector, and how many stocks or what share closed above or below their HVL, call resistance and put support. Use it whenever the user asks which stocks, names or tickers meet one of those conditions, or how much of the market or a sector is in negative gamma, even if they do not say Owl Mastery. Do not use it for one named ticker's levels (use the levels skill), for price moves, breadth or watchlists (use the market skill), or to recommend a trade."
+description: "Scans the US market with one of Owl Mastery's daily screens and counts the market against its gamma levels: stocks in negative or positive gamma (short or long gamma, below or above their HVL), near the HVL, below put support (put wall), above call resistance (call wall), RSI oversold or overbought, or near the 52-week high, in the whole market or one sector, and how many stocks or what share closed above or below their HVL, call resistance and put support. Use it whenever the user asks for a scan or screener, or which stocks, names or tickers meet one of those conditions, or how much of the market or a sector is in negative gamma, even if they do not say Owl Mastery. Not for one named ticker's levels (use the levels skill), for price moves, breadth, or the user's own watchlists, Favorites or lists, even to find which of their names are below their HVL or near a level (use the market skill), for writing or debugging code, or to recommend a trade."
 ---
 
 # Screen the market against its levels
 
-These tools read the same daily snapshot as Owl Mastery's screen pages and its market gamma report. It updates once a day after the US close. State the `asOf` date in every answer.
+These tools read the same daily snapshot as Owl Mastery's screen pages and its market gamma report. It updates once a day after the US close. State the `asOf` date in every answer. When the skill starts with a screen and a sector as its arguments, use them. With no screen, ask which one, and list the screens below.
 
 ## Choose the tools
 
-- **`screen_tickers`** for "which stocks…". Pass `screen` with one of these, and `sector` with a GICS sector name, such as Information Technology, when the user names one:
+- **`screen_tickers`** for "which stocks…". Pass `screen` with one of these:
 
   | `screen` | A stock is on it when it closed |
   | --- | --- |
@@ -22,11 +22,11 @@ These tools read the same daily snapshot as Owl Mastery's screen pages and its m
   | `rsi-overbought` | with an RSI (14) of 70 or more |
   | `near-52-week-high` | within 3% of its 52-week high |
 
-  It returns 15 rows unless you pass `limit`, at most 50. Raise it only when the user wants a longer list.
+  Pass `sector` when the user names one. The sectors are the 11 GICS sectors: Communication Services, Consumer Discretionary, Consumer Staples, Energy, Financials, Health Care, Industrials, Information Technology, Materials, Real Estate and Utilities. Map the user's words, such as tech to Information Technology, banks to Financials and healthcare to Health Care. The tool returns 15 rows unless you pass `limit`, at most 50. Raise it only when the user wants a longer list.
 - **`get_market_gamma`** for "how many" or "what share": how many stocks closed above, below or at their HVL, above call resistance and below put support, for the whole market and for each sector, in one call.
-- **`get_ticker_levels`** when the user wants to go deeper on a few of the names. Follow the `levels` skill from there.
+- **`get_ticker_levels`** when the user wants to go deeper on a few of the names, up to 10 per call. For one ticker in depth, use the `levels` skill.
 
-Map the trader words: short gamma or below the gamma flip is `negative-gamma`, long gamma is `positive-gamma`, the put wall is put support and the call wall is call resistance. Owl Mastery publishes the HVL, not a gamma flip or zero gamma level, so say another site may draw that line elsewhere. For one named ticker, use the `levels` skill instead.
+Map the trader words: short gamma or below the gamma flip is `negative-gamma`, long gamma is `positive-gamma`, the put wall is put support and the call wall is call resistance. Owl Mastery publishes the HVL, not a gamma flip or zero gamma level, so say another site may draw that line elsewhere. A screen covers the whole market or one sector. For the user's own watchlist, use the `market` skill. When the user asks for a condition no screen has, such as two conditions at once, say which screens exist and offer the closest one.
 
 ## Read the result
 
@@ -47,11 +47,11 @@ Give the `url` from the answer, the page on owlmastery.com that shows it.
    - A close below put support may come with faster moves. A close above call resistance shows the price moved past the largest call strike.
    - An oversold RSI says the recent decline was strong, not that a rebound will follow. An overbought RSI says the advance was strong, not that a decline will follow.
 
-A screen describes options positioning and price signals after the close. It is educational information, not investment advice, and not a list of stocks to buy or sell. If the user asks what to trade, say the screens show levels and not forecasts, and do not recommend a trade.
+A screen describes options positioning and price signals after the close. It is educational information, not investment advice, and not a list of stocks to buy or sell. If the user asks what to trade, say the screens show levels and not forecasts, and do not recommend a trade, an entry, a stop or a target.
 
 ## When the tools are missing or a call fails
 
-- **No Owl Mastery tool in this session.** The connection is not set up. Do not search for other connectors or call other tools, and do not estimate any number. In two or three sentences, tell the user to connect Owl Mastery, give the steps for their client from `references/connect.md`, and link https://owlmastery.com/connect. After connecting, the user asks the question again in a new conversation.
-- **401 or unauthorized.** The user disconnected the app, or never signed in. Give the same steps.
+- **No Owl Mastery tool in this session.** The tools may only need loading: if the client loads tools on demand, look up `get_ticker_levels` by name first. If they are still missing, the user has not connected Owl Mastery. Do not use other data sources, and do not estimate any number. If the client offers an `authenticate` tool for Owl Mastery, call it to start the sign-in. Otherwise, in two or three sentences, give the steps for the user's client from `references/connect.md` and link https://owlmastery.com/connect. Answer the question once the tools appear. If they do not appear, the user asks again in a new conversation.
+- **401 or unauthorized.** The user disconnected the app, or never signed in. Do the same as above.
+- **429, a call that took too long, or an error that says something went wrong.** Wait a second and retry once. If it fails again, tell the user the server failed, report what the other calls returned, and stop. Never fill a gap with an estimate.
 - **A tool error.** It says what to try next. An unknown-screen or unknown-sector error lists the valid names. Pick one of them.
-- **429, a call that took too long, or an error that says something went wrong.** Wait a second and retry once. If it fails again, tell the user the server failed and stop.

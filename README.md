@@ -1,6 +1,6 @@
 # Owl Mastery for Codex
 
-A Codex plugin and marketplace that connect Codex to the Owl Mastery MCP server. The server gives Codex read-only access to Owl Mastery's daily gamma levels, implied volatility and market data for US stocks and indexes. The plugin adds three skills that teach Codex how to read that data.
+A Codex plugin and marketplace that connect Codex to the Owl Mastery MCP server. The server gives Codex read-only access to Owl Mastery's daily gamma levels, implied volatility and market data for US stocks and indexes. The plugin adds four skills that teach Codex how to read that data.
 
 **Status.** The server answers at `https://owlmastery.com/mcp` and signs you in with your Owl Mastery account through OAuth. To test against a local API, see [Test against localhost](#test-against-localhost).
 
@@ -33,9 +33,10 @@ Run `codex mcp list`. The `owlmastery` row shows `enabled` under Status, and `No
 ## What the plugin adds
 
 - **MCP server `owlmastery`.** Streamable HTTP at `https://owlmastery.com/mcp`, with OAuth sign-in. The plugin holds no credential.
-- **Skill `levels`.** Explains a ticker's call resistance, put support, HVL, gamma wall, net gamma, 1-day range and implied volatility against its close, compares up to 10 tickers in one table, and shows a ticker's price, gamma, volatility, odds of reaching a price or gamma history as a chart.
+- **Skill `levels`.** Explains a ticker's call resistance, put support, HVL, gamma wall, net gamma, 1-day range and implied volatility against its close, compares up to 10 tickers in one table, and shows a ticker's price, gamma, volatility, odds of closing above or below a price or gamma history as a chart. The odds are for the close on one session, not for touching the price before then.
 - **Skill `market`.** Summarizes breadth, indexes, movers, sectors and your watchlists.
 - **Skill `screen`.** Lists the stocks on one of the daily screens, such as negative gamma, below put support or RSI oversold, in the market or one sector, and counts how many stocks closed above or below their levels.
+- **Skill `brief`.** One brief of the last session: the market and the indexes, how much of the market closed below its HVL, the leading and lagging sectors, and where your watchlists' tickers closed against their levels. Name one or more lists, or say all of them. With several lists and none named, it asks which ones you mean, giving each list's name and ticker count. It briefs up to 50 tickers, and summarizes each list when there are more than 15.
 
 The server has fifteen read-only tools for Codex. The server describes their inputs itself, so the skills name the tools and leave the schemas out.
 
@@ -103,7 +104,7 @@ The plugin works for you today. A listing in the public plugin directory, shared
 These items still block a listing, in order:
 
 1. **A reviewer account.** Review needs a demo account with sample data and no second factor.
-2. **Listing assets in this repository.** A square `logo` and `composerIcon`, and a `supportURL`. Add a license too.
+2. **Listing assets in this repository.** A square `logo` and `composerIcon`, and a `supportURL`. The license is in place: `LICENSE`, proprietary.
 3. **A portable manifest.** Move the OpenAI settings to `extensions.com.openai` in a root `plugin.json`, and declare `auth.type: "oauth"` in `mcp.json`.
 
 The server already sets `readOnlyHint`, `destructiveHint` and `openWorldHint` explicitly on every tool, which the portal requires.
@@ -111,7 +112,7 @@ The server already sets `readOnlyHint`, `destructiveHint` and `openWorldHint` ex
 The server serves the chart card of the `show_` tools as an MCP Apps resource, so the plugin ships no widget code.
 ## Keep the skills in sync
 
-The skills in `plugins/owlmastery/skills/` also ship in the Claude Code plugin repository. After you edit a skill in either repository, copy its `SKILL.md` body and its `references/` folder to the other repository unchanged. Each skill folder has its own copy of `references/connect.md`, the steps to connect each client, and every copy is the same file. The only difference allowed is in the frontmatter. The Claude Code copy has the `allowed-tools` and `argument-hint` lines, and the Codex copy leaves them out. The skill text has no client-specific wording, so the body needs no edits. Run `diff -r` on the two `skills/` folders. It must show only the `allowed-tools` and `argument-hint` lines.
+The skills in `plugins/owlmastery/skills/` also ship in the Claude Code plugin repository. After you edit a skill in either repository, copy its `SKILL.md` body and its `references/` folder to the other repository unchanged. Each skill folder has its own copy of `references/connect.md`, the steps to connect each client, and every copy is the same file. The only difference allowed is in the frontmatter. The Claude Code copy has the `allowed-tools` and `argument-hint` lines, and the Codex copy leaves them out. The skill text has no client-specific wording, so the body needs no edits. Run `scripts/check-sync.sh` in the Claude Code plugin repository with this repository's path. It checks that every copy of `connect.md` is the same and that the two `skills/` folders differ only in the `allowed-tools` and `argument-hint` lines.
 
 ## Layout
 
@@ -123,8 +124,11 @@ plugins/owlmastery/
   skills/levels/                    SKILL.md, references/glossary.md and references/connect.md
   skills/market/                    SKILL.md and references/connect.md
   skills/screen/                    SKILL.md and references/connect.md
+  skills/brief/                     SKILL.md and references/connect.md
+  LICENSE                           the same license, shipped with the plugin
+LICENSE                             proprietary, all rights reserved
 ```
 
 This plugin uses the Codex compatibility layout (`.codex-plugin/plugin.json` and `.mcp.json`). This layout keeps working with OAuth in Codex CLI 0.170: the server shows `Not logged in` under Auth until `codex mcp login owlmastery` succeeds. The portable `mcp.json` layout is untested with OAuth.
 
-The data is educational information, not investment advice.
+The data is educational information, not investment advice. The plugin is proprietary; see `LICENSE`.

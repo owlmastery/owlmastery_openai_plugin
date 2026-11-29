@@ -6,10 +6,10 @@ Owl Mastery is for registered users, so the user needs an account on owlmastery.
 
 - **Claude.ai or the Claude desktop app.** Open Customize, then Plugins, then Owlmastery, then the Connectors tab, and select Connect. Sign in on owlmastery.com and select Allow.
 - **Claude.ai in a Team or Enterprise organization.** If Connect is greyed out with "Contact an organization owner", an owner of the organization adds a custom connector with the URL `https://owlmastery.com/mcp` under Organization settings, then Connectors. The user then selects Connect.
-- **Claude Code.** Run `/mcp`, pick owlmastery, and select Authenticate. If owlmastery is not listed, run `/reload-plugins` first.
+- **Claude Code.** If an `authenticate` tool for owlmastery is offered, call it, and the browser opens the sign-in. Otherwise run `/mcp`, pick owlmastery, and select Authenticate. If owlmastery is not listed, run `/reload-plugins` first. In most cases the tools then work in the same conversation. If they do not, start a new one.
 - **Codex.** Run `codex mcp login owlmastery`.
 - **Another MCP client.** Add the server URL `https://owlmastery.com/mcp` and sign in when the client asks.
 
 ## After a 401
 
-A 401 means the client holds no valid sign-in: the user disconnected it in Profile, or it never signed in. Connecting again with the steps above fixes it. A client that cannot sign in in a browser uses an API key, which the user creates under Profile, API keys, and which stops working on the date it expires.
+A 401 means the client holds no valid sign-in: the user disconnected it in Profile, or it never signed in. Connecting again with the steps above fixes it. A client that cannot sign in in a browser sends an API key instead, as the header `Authorization: Bearer <key>`. The user creates the key under Profile, API keys, and it stops working on the date it expires.
