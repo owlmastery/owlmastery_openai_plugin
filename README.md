@@ -1,6 +1,6 @@
 # Owl Mastery for Codex
 
-A Codex plugin and marketplace that connect Codex to the Owl Mastery MCP server. The server gives Codex read-only access to Owl Mastery's daily gamma levels, implied volatility and market data for US stocks and indexes. The plugin adds four skills that teach Codex how to read that data.
+A Codex plugin and marketplace that connect Codex to the Owl Mastery MCP server. The server gives Codex read-only access to Owl Mastery's daily gamma levels, option Greeks, implied volatility and market data for US stocks and indexes. The plugin adds five skills that teach Codex how to read that data.
 
 **Status.** The server answers at `https://owlmastery.com/mcp` and signs you in with your Owl Mastery account through OAuth. To test against a local API, see [Test against localhost](#test-against-localhost).
 
@@ -34,11 +34,12 @@ Run `codex mcp list`. The `owlmastery` row shows `enabled` under Status, and `No
 
 - **MCP server `owlmastery`.** Streamable HTTP at `https://owlmastery.com/mcp`, with OAuth sign-in. The plugin holds no credential.
 - **Skill `levels`.** Explains a ticker's call resistance, put support, HVL, gamma wall, net gamma, 1-day range and implied volatility against its close, compares up to 10 tickers in one table, and shows a ticker's price, gamma, volatility, odds of closing above or below a price or gamma history as a chart. The odds are for the close on one session, not for touching the price before then.
+- **Skill `greeks`.** Reads the exposures beyond gamma for one to three tickers, delta, vanna, charm, speed, zomma and color exposure, with the change from the prior session, by strike and expiry and over the last 20 to 120 sessions, and the Greeks of single option contracts by expiration and strike. It says each number's unit and what its sign means. A number the database does not hold is reported as missing, never as zero.
 - **Skill `market`.** Summarizes breadth, indexes, movers, sectors and your watchlists.
 - **Skill `screen`.** Lists the stocks on one of the daily screens, such as negative gamma, below put support or RSI oversold, in the market or one sector, and counts how many stocks closed above or below their levels.
 - **Skill `brief`.** One brief of the last session: the market and the indexes, how much of the market closed below its HVL, the leading and lagging sectors, and where your watchlists' tickers closed against their levels. Name one or more lists, or say all of them. With several lists and none named, it asks which ones you mean, giving each list's name and ticker count. It briefs up to 50 tickers, and summarizes each list when there are more than 15.
 
-The server has fifteen read-only tools for Codex. The server describes their inputs itself, so the skills name the tools and leave the schemas out.
+The server has eighteen read-only tools for Codex. The server describes their inputs itself, so the skills name the tools and leave the schemas out.
 
 | Tool | Answers |
 | --- | --- |
@@ -46,6 +47,9 @@ The server has fifteen read-only tools for Codex. The server describes their inp
 | `get_ticker_levels` | Quote, signals and gamma levels of 1 to 10 tickers. |
 | `get_gamma_exposure` | Gamma exposure of one ticker by strike and by expiry. |
 | `get_gamma_history` | Gamma exposure of one ticker session by session, over 20, 60, 120 or 250 sessions: the spot, the three levels and the call, put and net exposure. |
+| `get_greek_exposure` | One ticker's gamma, delta, vanna, charm, speed, zomma and color exposure with the change from the prior session, and gamma, vanna and charm exposure by strike and expiry. |
+| `get_greek_history` | The seven exposure totals of one ticker session by session, over 20, 60 or 120 sessions. |
+| `get_contract_greeks` | The Greeks of single option contracts of one ticker, for up to 3 expirations: at the money, at a delta of 0.25 and at the strikes nearest a price. |
 | `get_volatility` | Implied volatility, implied price ranges and the volatility rank of one ticker, and on request its daily history. |
 | `get_market_overview` | Breadth, indexes, gainers and losers over a range. |
 | `get_sectors` | Sector moves over a range, and the stocks of one sector. |
@@ -58,7 +62,7 @@ The server has fifteen read-only tools for Codex. The server describes their inp
 | `show_probability` | The Probability explorer for one ticker. Answers with the implied volatility, the 68% price range and the odds of closing above and below a target on a session up to 21 ahead, and a link to the explorer. Without a target it uses a price about 5% over the close. |
 | `show_gex_explorer` | The GEX explorer for one ticker over 20, 60, 120 or 250 sessions. Answers with the latest session's spot, levels and exposure, and a link to the explorer. |
 
-Every answer carries a `url` to the matching page on owlmastery.com. A sixteenth tool, `get_gex_history`, serves the GEX explorer card, and the model does not see it. All figures are one daily snapshot, computed after the US close.
+Every answer carries a `url` to the matching page on owlmastery.com. A nineteenth tool, `get_gex_history`, serves the GEX explorer card, and the model does not see it. All figures are one daily snapshot, computed after the US close.
 
 ## Fix a failed call
 
@@ -122,6 +126,7 @@ plugins/owlmastery/
   .codex-plugin/plugin.json         the plugin manifest
   .mcp.json                         the MCP server URL
   skills/levels/                    SKILL.md, references/glossary.md and references/connect.md
+  skills/greeks/                    SKILL.md, references/glossary.md and references/connect.md
   skills/market/                    SKILL.md and references/connect.md
   skills/screen/                    SKILL.md and references/connect.md
   skills/brief/                     SKILL.md and references/connect.md
