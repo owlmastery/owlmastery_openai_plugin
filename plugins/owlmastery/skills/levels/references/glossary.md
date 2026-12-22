@@ -4,7 +4,7 @@ Definitions follow the Owl Mastery methodology page. Every level is a strike pri
 
 ## Gamma exposure (GEX)
 
-Dollars of delta (hedging) exposure per $1 move in the underlying. Calls count as positive and puts as negative, and net exposure is call plus put. It rests on a common simplification: dealers are long the calls and short the puts their customers trade. Open interest does not show who holds each side, so real dealer positioning can differ.
+Dollars of delta (hedging) exposure per $1 move in the underlying. Calls count as positive and puts as negative, and net exposure is call plus put. It rests on a common simplification: dealers are long the calls and short the puts their customers trade. Open interest does not show who holds each side, so real dealer positioning can differ. A null total means the session has no strike data. It is not zero.
 
 ## Levels
 
@@ -25,7 +25,7 @@ Dollars of delta (hedging) exposure per $1 move in the underlying. Calls count a
 - **Positive gamma** (close above HVL, positive net GEX). Dealers are assumed net long gamma. Their hedging leans against moves, selling as price rises and buying as it falls. It can come with smaller daily ranges.
 - **Negative gamma** (close below HVL, negative net GEX). Dealers are assumed net short gamma. Their hedging goes with moves, which can make them larger and faster.
 
-The site names the regime by the close against the HVL alone. Net GEX can have the other sign, such as a close above the HVL with negative net GEX. Then give the regime by the HVL and say the net exposure has the other sign.
+The site names the regime by the close against the HVL alone, and `gamma.regime` does the same. Net GEX can have the other sign, such as a close above the HVL with negative net GEX. Then give the regime by the HVL and say the net exposure has the other sign.
 
 Neither regime says which way price will go.
 
@@ -48,8 +48,8 @@ The volatility that option prices imply. It reflects what the market prices in, 
 - **The 30-day figure** is `implied.iv30` in the `get_volatility` result: the at-the-money implied volatility interpolated to 30 calendar days. Despite its field name it differs from IV30. Do not use one for the other. Call it the 30-day implied volatility, never IV30. `iv7`, `iv60` and `iv91` are the same figure at 7, 60 and 91 days.
 - **The 21-session and 5-session figures** (`h21` and `h5`) come from the options surface, over the next 21 and 5 US trading sessions.
 - **The 68% and 95% ranges** (`ranges`) are the prices one and 1.96 standard deviations either side of the median close that the implied volatility prices for each horizon. The spread is on a log scale, so each range reaches a little further above the close than below it.
-- **IV percentile** is the share of past sessions whose 21-session implied volatility was below today's. **IV rank** is where today's value sits between the lowest and highest of those sessions, from 0 to 100. Both use at most the last 92 sessions. `rank.percentile` is the percentile. The result has no rank field, so work it out from `rank.low`, `rank.high` and `implied.h21` as `(h21 - low) / (high - low) × 100`, and say you derived it.
-- **Range track record.** A session's window counts as inside when the close 21 sessions later stayed within the 68% range that session priced. `rank.inside` of `rank.scored` windows were inside. Windows overlap and are not independent, so read the count beside every share.
+- **IV percentile** is the share of past sessions whose 21-session implied volatility was below today's. **IV rank** is where today's value sits between the lowest and highest of those sessions, from 0 to 100. Both use at most the last 92 sessions, not the 52 weeks other sites often use: `rank.sessions` counts them, from `rank.from` to `rank.to`. They are different numbers and can lie far apart: one session with very high volatility pulls the rank down and leaves the percentile where it was. `rank.percentile` is the percentile and `rank.ivRank` the rank, which is 50 when the lowest and the highest are equal. When the rank is null, say so, and do not give the percentile in its place.
+- **Range track record.** A session's window counts as inside when the close 21 sessions later stayed within the 68% range that session priced. `rank.inside` of `rank.rangeScored` windows were inside, which is `rank.insidePct` percent. `rank.scored` counts another thing: the sessions behind `rank.miss`. Windows overlap and are not independent, so read the count beside every share.
 
 ## Limits to carry into an answer
 

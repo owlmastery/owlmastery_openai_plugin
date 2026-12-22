@@ -17,7 +17,7 @@ To install from a local checkout, run `codex plugin marketplace add .` from the 
 
 ## Sign in
 
-You need an Owl Mastery account. Installing the plugin does not sign you in: `codex plugin add` shows `Not logged in` under Auth in `codex mcp list`. Sign in once:
+You need an Owl Mastery account, with Pro when owlmastery.com requires it for AI apps. Installing the plugin does not sign you in: `codex plugin add` shows `Not logged in` under Auth in `codex mcp list`. Sign in once:
 
 ```bash
 codex mcp login owlmastery
@@ -28,18 +28,18 @@ Codex opens your browser at the Owl Mastery sign-in page. Sign in, then select *
 You see and disconnect your connections in Owl Mastery under **Profile**, **Connected apps**.
 ## Check the connection
 
-Run `codex mcp list`. The `owlmastery` row shows `enabled` under Status, and `Not logged in` under Auth until you sign in. The list does not call the server. To test the connection, ask Codex a question such as "Use Owl Mastery to show NVDA's gamma levels."
+Run `codex mcp list`. The `owlmastery` row shows `enabled` under Status, and `Not logged in` under Auth until you sign in. The list does not test the tools. To test the connection, ask Codex a question such as "Use Owl Mastery to show NVDA's gamma levels."
 
 ## What the plugin adds
 
 - **MCP server `owlmastery`.** Streamable HTTP at `https://owlmastery.com/mcp`, with OAuth sign-in. The plugin holds no credential.
-- **Skill `levels`.** Explains a ticker's call resistance, put support, HVL, gamma wall, net gamma, 1-day range and implied volatility against its close, compares up to 10 tickers in one table, and shows a ticker's price, gamma, volatility, odds of closing above or below a price or gamma history as a chart. The odds are for the close on one session, not for touching the price before then.
-- **Skill `greeks`.** Reads the exposures beyond gamma for one to three tickers, delta, vanna, charm, speed, zomma and color exposure, with the change from the prior session, by strike and expiry and over the last 20 to 120 sessions, and the Greeks of single option contracts by expiration and strike. It says each number's unit and what its sign means. A number the database does not hold is reported as missing, never as zero.
-- **Skill `market`.** Summarizes breadth, indexes, movers, sectors and your watchlists.
-- **Skill `screen`.** Lists the stocks on one of the daily screens, such as negative gamma, below put support or RSI oversold, in the market or one sector, and counts how many stocks closed above or below their levels.
+- **Skill `levels`.** Explains a ticker's call resistance, put support, HVL, gamma wall, net gamma, 1-day range and implied volatility against its close, compares the levels or the implied moves of up to 10 tickers in one table, and shows a ticker's price, gamma, volatility, odds or gamma history as a chart. The odds are of touching a price by a session, or of that session closing above, below or between prices, and the answer says which.
+- **Skill `greeks`.** Reads the exposures beyond gamma for one to three tickers, delta, vanna, charm, speed, zomma and color exposure, with the change from the prior session and over the last 20 to 250 sessions, gamma, vanna and charm also by strike and expiry on the latest or a past session, with the strikes where each is largest, and the Greeks of single option contracts by expiration and strike, or one Greek across the expirations. It says each number's unit and what its sign means. A number the database does not hold is reported as missing, never as zero.
+- **Skill `market`.** Summarizes breadth, indexes, movers, sectors and your watchlists, and screens a watchlist for the names that meet a condition, such as below their HVL or oversold.
+- **Skill `screen`.** Lists the stocks on one, two or three of the daily screens at once, such as negative gamma, near put support, RSI oversold or the most volatile, in the market or one sector, and counts how many stocks closed above or below their levels.
 - **Skill `brief`.** One brief of the last session: the market and the indexes, how much of the market closed below its HVL, the leading and lagging sectors, and where your watchlists' tickers closed against their levels. Name one or more lists, or say all of them. With several lists and none named, it asks which ones you mean, giving each list's name and ticker count. It briefs up to 50 tickers, and summarizes each list when there are more than 15.
 
-The server has eighteen read-only tools for Codex. The server describes their inputs itself, so the skills name the tools and leave the schemas out.
+The server has twenty read-only tools for Codex. The server describes their inputs itself, so the skills name the tools and leave the schemas out. A plugin update can arrive before the server's: each skill says what to do when a tool, an input or a field it names is not there yet.
 
 | Tool | Answers |
 | --- | --- |
@@ -47,22 +47,24 @@ The server has eighteen read-only tools for Codex. The server describes their in
 | `get_ticker_levels` | Quote, signals and gamma levels of 1 to 10 tickers. |
 | `get_gamma_exposure` | Gamma exposure of one ticker by strike and by expiry. |
 | `get_gamma_history` | Gamma exposure of one ticker session by session, over 20, 60, 120 or 250 sessions: the spot, the three levels and the call, put and net exposure. |
-| `get_greek_exposure` | One ticker's gamma, delta, vanna, charm, speed, zomma and color exposure with the change from the prior session, and gamma, vanna and charm exposure by strike and expiry. |
-| `get_greek_history` | The seven exposure totals of one ticker session by session, over 20, 60 or 120 sessions. |
+| `get_greek_exposure` | One ticker's gamma, delta, vanna, charm, speed, zomma and color exposure with the change from the prior session, and gamma, vanna and charm exposure by strike and expiry and at the 5 strikes where each is largest. |
+| `get_greek_history` | The seven exposure totals of one ticker session by session, over 20, 60 or 120 sessions, or one of them alone over up to 250. |
 | `get_contract_greeks` | The Greeks of single option contracts of one ticker, for up to 3 expirations: at the money, at a delta of 0.25 and at the strikes nearest a price. |
-| `get_volatility` | Implied volatility, implied price ranges and the volatility rank of one ticker, and on request its daily history. |
+| `get_greek_term` | One Greek of one ticker's option contracts across up to 40 expirations, at the money and at a delta of 0.25. |
+| `get_volatility` | Implied volatility, implied price ranges, the IV rank and the IV percentile of one ticker, and on request its daily history. |
+| `compare_volatility` | Implied volatility, implied moves over 5 and 21 sessions and the IV rank of 1 to 10 tickers, one row each. |
 | `get_market_overview` | Breadth, indexes, gainers and losers over a range. |
 | `get_sectors` | Sector moves over a range, and the stocks of one sector. |
-| `list_watchlists` | Your watchlists, with each ticker's latest close and change. |
-| `screen_tickers` | The stocks on one daily screen, such as negative gamma or RSI oversold, in the market or one sector. |
+| `list_watchlists` | Your watchlists, or one of them, with each ticker's latest close and change. |
+| `screen_tickers` | The stocks on one daily screen, such as negative gamma or RSI oversold, or on up to three at once, in the market, one sector or one of your watchlists. |
 | `get_market_gamma` | How many stocks closed above, below or at their HVL, above call resistance and below put support, for the market and each sector. |
 | `show_price_chart` | One ticker's daily prices as a chart over 1 month to 1 year, with its gamma levels. Answers with the key numbers and a link to the ticker's page. |
 | `show_gamma_chart` | One ticker's gamma exposure as a chart: key levels, by strike, regime, calls and puts, or the change from the session before. Answers with the key numbers and a link to the ticker's page. |
 | `show_volatility_chart` | One ticker's implied volatility as a chart: cone, track, range held, rank or term structure. Answers with the key numbers and a link to the ticker's page. |
-| `show_probability` | The Probability explorer for one ticker. Answers with the implied volatility, the 68% price range and the odds of closing above and below a target on a session up to 21 ahead, and a link to the explorer. Without a target it uses a price about 5% over the close. |
+| `show_probability` | The Probability explorer for one ticker. Answers with the implied volatility, the 68% price range the odds of closing above and below a target on a session up to 21 ahead or between two prices, the odds of touching the target by then, and a link to the explorer. Without a target it uses a price about 5% over the close. |
 | `show_gex_explorer` | The GEX explorer for one ticker over 20, 60, 120 or 250 sessions. Answers with the latest session's spot, levels and exposure, and a link to the explorer. |
 
-Every answer carries a `url` to the matching page on owlmastery.com. A nineteenth tool, `get_gex_history`, serves the GEX explorer card, and the model does not see it. All figures are one daily snapshot, computed after the US close.
+Every answer carries a `url` to the matching page on owlmastery.com. A twenty-first tool, `get_gex_history`, serves the GEX explorer card, and the model does not see it. All figures are one daily snapshot, computed after the US close.
 
 ## Fix a failed call
 
@@ -70,17 +72,22 @@ Every answer carries a `url` to the matching page on owlmastery.com. A nineteent
 | --- | --- | --- |
 | 401, or "unauthorized" | The connection was disconnected, or is not signed in. | Run `codex mcp login owlmastery`. |
 | 429, or "Too many requests" | The account went over its rate limit. | Wait a second and retry. |
-| A tool answers with an error message | The call timed out or the server failed. | Retry once. If it fails again, try later. |
+| `PRO_REQUIRED` | Owl Mastery Pro is not active on the account. The connection is fine. | Do not retry or sign in again. Renew at https://owlmastery.com/pricing, and the tools work again. |
+| "Something went wrong on the server", or "The call took too long" | The server failed or the call timed out. | Retry once. If it fails again, try later. |
+| Any other tool error | The input needs a change, such as an unknown ticker. | Do what the message says. |
 | `codex mcp list` has no `owlmastery` row | The plugin is not installed or is disabled. | Run `codex plugin list`, then install or enable it. |
 
 ## Test against localhost
 
-The bundled server URL is fixed. To test against a local app (`make frontend` serves `/mcp` and `/oauth` on `http://localhost:5173`), add a second server and turn the bundled one off:
+The bundled server URL is fixed, so a test needs a second server, and the bundled one off. Use the local stack of the Owl Mastery repository. Do not use `make backend` or `make frontend` for this: they follow the `.env` files, which can point at production. From that repository's root:
 
 ```bash
-codex mcp add owlmastery-local --url http://localhost:5173/mcp
-codex mcp login owlmastery-local
+make stack
+make stack-web
+tools/local-stack/stack.sh check --web
 ```
+
+The check prints the web address, `http://localhost:5173` by default, only when the web app and its API are this checkout's local stack. When it fails, stop. Then turn off the bundled production server, before you sign in anywhere:
 
 ```toml
 # ~/.codex/config.toml
@@ -88,7 +95,14 @@ codex mcp login owlmastery-local
 enabled = false
 ```
 
-Remove both when you are done. If you skip the plugin and want only the server, run `codex mcp add owlmastery --url https://owlmastery.com/mcp` and `codex mcp login owlmastery`, and copy the skills from this repository by hand.
+Then add the local server, at the address the check printed, and sign in with a local account:
+
+```bash
+codex mcp add owlmastery-local --url http://localhost:5173/mcp
+codex mcp login owlmastery-local
+```
+
+When you are done, run `codex mcp remove owlmastery-local`, take the `enabled = false` block out of the config, and stop the stack with `make stack-down`. If you skip the plugin and want only the server, run `codex mcp add owlmastery --url https://owlmastery.com/mcp` and `codex mcp login owlmastery`, and copy the skills from this repository by hand.
 
 ## What works where
 
