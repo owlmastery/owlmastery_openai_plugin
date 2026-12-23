@@ -5,56 +5,56 @@ description: "Use when the user asks how the US market or a sector did today, th
 
 # Read the market and the user's lists
 
-These tools read the Owl Mastery Overview page's snapshot, updated once a day after the US close. Date every answer, as [Date the answer](#date-the-answer) says. When the skill starts with a range as its argument, use that range.
+These tools read the Owl Mastery Overview page's snapshot, updated once a day after the US close. Use the range in the skill's argument when there is one.
 
 ## Choose the tools
 
-- **`get_market_overview`** for "how did the market do". Pass `range`, one of `1d` (the default), `1w`, `2w`, `1m`, `3m`, `6m`, `ytd` or `1y`. For this week or month pass `1w` or `1m`, call it the past week or month and give any `from` date: it runs back from the latest session, not from Monday or the 1st. No tool has week or month to date: say so when asked.
-- **`get_sectors`** for which sectors led or lagged, over the same ranges. Pass `sector` to list one sector's stocks, by its GICS name: tech is Information Technology, banks are Financials and healthcare is Health Care. While the answer has `nextOffset`, more stocks follow: for all, the worst or a missing one, call again with it as `offset`.
-- **`list_watchlists`** when the user asks about their own lists, Favorites or portfolio. Call it without arguments. Over 300 tickers, the error names each list with its id and count: pick from those, and pass one per call as `watchlist`, such as `id:4`. When the user names a list, answer for that one only. When they ask about all, answer for each, grouped by list. When they say "my watchlist" and several lists have tickers, or a name matches no list or more than one, ask which lists they mean: give each list's name and ticker count, and offer all of them as one choice. Use the client's question tool when it has one. With one list that has tickers, use it without asking.
+Call only the tools whose answer the user asked for. Which stocks in the market are on a screen, or how many closed above or below their levels, belongs to the `screen` skill.
+
+- **`get_market_overview`** for how the market did. For this week or month pass `1w` or `1m`, call it the past week or month and give any `from` date: it runs back from the latest session, not from Monday or the 1st. No tool has week or month to date: say so when asked.
+- **`get_sectors`** for which sectors led or lagged, over the same ranges. `sector` lists one sector's stocks, by its GICS name: tech is Information Technology, banks are Financials and healthcare is Health Care. While the answer has `nextOffset`, more stocks follow: for all, the worst or a missing one, call again with it as `offset`.
+- **`list_watchlists`** for the user's lists, Favorites or portfolio. Call it without arguments. Over 300 tickers, the error names each list with its id and count: pick from those, one per call as `watchlist`, such as `id:4`.
+  - The user names a list: answer for that one only. They ask about all: answer for each, grouped by list.
+  - They name none and one list has tickers: use it without asking.
+  - They name none and several have tickers, or the name matches no list or more than one: ask which. Give each list's name and ticker count, and offer all of them as one choice. Use the client's question tool when it has one.
 - **`screen_tickers`** with `watchlist` for which names of a list meet a condition.
-- **`get_ticker_levels`** for the levels of a list's tickers, or of movers the user wants to go deeper on. It takes up to 10 symbols, so read a longer list in batches.
-Do not call a tool whose answer the user did not ask for. For which stocks in the market are on a screen, or how many closed above or below their levels, use the `screen` skill.
+- **`get_ticker_levels`** for the levels of a list's tickers, or of movers the user wants to go deeper on, up to 10 symbols per call, so read a longer list in batches.
 
 ## Date the answer
 
-`get_market_overview` and `get_sectors` have one `asOf` date. `list_watchlists` has none: each ticker has its own `date`. In `get_ticker_levels` each ticker has `asOf` for its close and `gamma.date` for its levels, and in `screen_tickers` each row has `quoteDate` and `gammaDate`.
+`get_market_overview` and `get_sectors` have one `asOf`. In `list_watchlists` each ticker has its own `date`, in `get_ticker_levels` its `asOf` for the close and `gamma.date` for the levels, and in `screen_tickers` each row its `quoteDate` and `gammaDate`.
 
-- **All the dates are the same.** Give the date once.
-- **They differ.** Date each part or ticker. Say whether it is the close or only the levels that are older.
-- **Comparisons.** Compare moves, such as the best or the worst of a list, only between closes of the same session. List a ticker with an older close apart, with its date, and leave out a ticker with no quote.
+When all the dates are the same, give the date once. When they differ, date each part or ticker, and say whether the close or only the levels are older. Compare moves, such as the best or the worst of a list, only between closes of the same session: list a ticker with an older close apart, with its date, and leave out one with no quote.
 
 ## Read the result
 
-- A move runs from the close of the range's first session to the latest close. `changePct` is in percent.
-- Breadth leaves out the indexes.
-- The 52-week high and low counts exist on the one-day range only, and are null on the others.
-- A sector's average is equal-weight.
-- A watchlist ticker without a quote has a null `close` and `changePct`. Say so, never guess.
-- A watchlist with `portfolio` true holds a portfolio's tickers. The tools have no share counts or cost basis, so report no position sizes or gains.
-- The lists belong to the signed-in user. Report only what the user asked for, and do not copy list contents into places the user did not name.
+- A null `close` and `changePct` mean the ticker has no quote. Say so, never guess.
+- A list with `portfolio` true holds a portfolio's tickers, without share counts or cost basis: report no position sizes or gains.
+- The lists are private. Report only what the user asked for, and do not copy them into places the user did not name.
 
 ## Check a watchlist against its levels
 
-When the user asks which of their names meet a condition, such as below the HVL, make one `screen_tickers` call per list. Pass the condition as `screen`, `limit` 50, a second or third condition in `also`, and the list as `watchlist`: `id:4` when `list_watchlists` gave `id` 4, else the name, with no call first. Answer with a table of the `rows`: the close, the `level` and `value`, its distance in percent, or on an RSI screen the RSI. Give the count as `matched` of `covered`, and name the `notCovered` tickers, which lack the data. When `matched` is more than the `rows`, say how many matched and how many you show. Only when the user asks for all, check each ticker with `get_ticker_levels`.
+When the user asks which of their names meet a condition, such as below the HVL, make one `screen_tickers` call per list, with the condition as `screen`, a second or third in `also`, `limit` 50, and the list as `watchlist`: `id:4` when `list_watchlists` gave `id` 4, else the name as the user gave it, without calling `list_watchlists` first. Answer with a table of the `rows`: the close, the `level` and its distance in percent (`value`), or on an RSI screen the RSI. Give the count as `matched` of `covered`, and name the `notCovered` tickers, which lack the data. When `matched` is more than the `rows`, say how many matched and how many you show. Only when the user asks for all, read every ticker of the list with `get_ticker_levels`.
 
-For how a list sits against all its levels, use `get_ticker_levels` with `gamma.regime` and `gamma.distances`, each symbol once. A ticker with `gamma` null has no levels.
+For how a list sits against all its levels, use `get_ticker_levels` with `gamma.regime` and `gamma.distances`, each symbol once.
 
 ## Write the answer
 
-Give the `url` from each answer, the page on owlmastery.com that shows it. For the market, lead with the breadth and the indexes, then the sectors that led and lagged, then a few named movers. For a watchlist, lead with the list: each ticker's close and change, or the table of matches. Keep numbers in percent with their range. Say what the data is: a daily snapshot that describes what already happened. It is educational information, not investment advice, and does not predict the next session.
+For the market, lead with the breadth and the indexes, then the sectors that led and lagged, then a few named movers. For a watchlist, lead with each ticker's close and change, or the table of matches. Give each percent with its range, and the `url` of each answer, its page on owlmastery.com. Say that this is a daily snapshot of what already happened: educational information, not investment advice, and no prediction of the next session.
 
 ## When the server is older than this skill
 
-When an answer lacks a field below, or a tool or input is not in the tool list or is refused as unknown or unexpected, do this instead. Do not repeat the refused call:
+When an answer lacks a field below (missing, not null), or a tool or input is missing or refused as unknown or unexpected, do this instead. Do not repeat the refused call:
 
 - **`watchlist`:** read the list, then its tickers with `get_ticker_levels`, 10 per call, and check the condition on each.
-- **`gamma.regime`, `gamma.distances`:** a close below the HVL is negative gamma, and a distance is `(level / close - 1) × 100`.
+- **`gamma.regime`, `gamma.distances`:** a close below the HVL is the negative regime, and a distance is `(level / close - 1) × 100`.
 
 ## When the tools are missing or a call fails
 
-- **No Owl Mastery tool in this session.** The tools may only need loading: if the client loads tools on demand, look up `get_ticker_levels` by name first. If they are still missing, the user has not connected Owl Mastery. Do not use other data sources, and do not estimate any number. If the client offers an `authenticate` tool for Owl Mastery, call it to start the sign-in. Otherwise, in two or three sentences, give the steps for the user's client from `references/connect.md` and link https://owlmastery.com/connect. Answer the question once the tools appear. If they do not appear, the user asks again in a new conversation.
-- **`PRO_REQUIRED`.** Owl Mastery Pro is not active on the user's account. The connection is fine, so do not retry, call another Owl Mastery tool or start a sign-in. Give the user the pricing link from the error, and say the tools work again as soon as Pro is on.
-- **401 or unauthorized.** The user disconnected the app, or never signed in. Do the same as when no Owl Mastery tool is there.
-- **429, a call that took too long, or an error that says something went wrong.** Wait a second and retry once. If it fails again, tell the user the server failed, report what the other calls returned, and stop. Never fill a gap with an estimate.
-- **A tool error.** It says what to try next. An unknown-sector error lists the valid sector names. Pick one of them. An error that says the data is being rebuilt clears in a few seconds. Retry once.
+Never fill a gap with an estimate or another data source.
+
+- **No Owl Mastery tool in this session.** If the client loads tools on demand, look up `get_ticker_levels` by name first. If it is still missing, Owl Mastery is not connected. Call its `authenticate` tool if the client offers one. Otherwise give the steps for the user's client from `references/connect.md` in two or three sentences, and link https://owlmastery.com/connect. Answer once the tools appear. If they do not, the user asks again in a new conversation.
+- **401 or unauthorized.** There is no valid sign-in. Start one the same way, without the lookup.
+- **`PRO_REQUIRED`.** Owl Mastery Pro is not active on the account, and the connection is fine. Do not retry, call another Owl Mastery tool or start a sign-in. Give the pricing link from the error, and say the tools work again as soon as Pro is on.
+- **429, a timeout, or "something went wrong".** Wait a second and retry once. If it fails again, say the server failed, report what the other calls returned, and stop.
+- **Any other tool error.** Do what it says to try next. An unknown-sector error lists the valid names: pick one. An error that says the data is being rebuilt clears in a few seconds: retry once.

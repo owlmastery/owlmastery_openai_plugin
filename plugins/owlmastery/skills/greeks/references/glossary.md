@@ -20,9 +20,7 @@ From `get_greek_exposure` and `get_greek_history`. All are in dollars.
 
 **The dealer assumption.** Every exposure but DEX assumes dealers are long every call and short every put. Open interest does not show who holds each side, so this is a model, not an observation.
 
-**What has sides.** Only GEX, VEX and CEX have calls and puts, strikes and expiries. DEX, speed, zomma and color exposure are one net total each. When the user asks for one of those by strike, say Owl Mastery has the total alone.
-
-**Sums.** `topStrikes` has the 5 strikes of the whole chain with the largest `net` by size, for GEX, VEX and CEX apart. `strikes` are the strikes nearest the spot price, so the largest of them is the largest near spot only. `otherStrikes` sums the rest and can hold most of the exposure, and its `vex` and `cex` leave out strikes far from spot that lack a call or put value. `later` sums the expiries after those listed, and is null when none is left out. The totals are stored apart from these sums, so the two need not add up.
+**Sums.** `otherStrikes` sums the strikes not listed and can hold most of the exposure. Its `vex` and `cex` leave out strikes far from spot that lack a call or put value. `later` is null when no expiry is left out.
 
 ## Contract Greeks
 
@@ -51,14 +49,11 @@ From `get_contract_greeks`, and one Greek at a time from `get_greek_term`. Each 
 - **`forward` is null** when none is stored for the expiration, and spot stands in for it.
 - **`atm`** is the call and the put at the strike nearest the forward, or nearest spot without one. `atm` and `delta25` are read over every stored strike, so they can lie outside `lo` and `hi`.
 - **`delta25`** is the call at a delta of 0.25 and the put at -0.25, read between the two listed strikes around it, so its strike can lie between two listed ones. A side is null when those strikes are more than 0.2 of delta apart. Vanna, charm, vomma and ultima cross zero next to the forward, so read them here and not at the money.
-- **`lo` and `hi`** are the lowest and highest strike that `strikes` was picked from, about 20% of spot each side. A strike outside them is never in `strikes`, and asking for one returns the strikes at that edge.
 - **`listed` and `listedLater`.** `listed` has the first 80 expirations, nearest first, and `listedLater` counts the ones after them. An expiration in `listed` has its contracts in `chains` only when the call asked for it or the server picked it.
 
 ## Missing numbers
 
-- A null is a number the database does not hold. It is never zero.
-- `available: false` in `get_greek_exposure` means the session has gamma alone. Every total is null, `gex` too, and only the `gex` sums by strike and expiry and `topStrikes.gex` are answered.
-- `available: false` in `get_contract_greeks` or `get_greek_term` means there are no contract Greeks yet, and `chains`, `listed` and `term` are empty.
+- With `available: false`, `chains`, `listed` and `term` of the contract tools are empty.
 - `get_greek_history` has no such flag. Its totals are null on a session without them, and a session without options data has no row, so there can be fewer rows than the period.
 
 ## Limits to carry into an answer

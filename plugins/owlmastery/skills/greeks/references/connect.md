@@ -13,7 +13,3 @@ The user needs an account on owlmastery.com to sign in, and Owl Mastery Pro when
 ## After a 401
 
 A 401 means the client holds no valid sign-in: the user disconnected it in Profile, or it never signed in. Connecting again with the steps above fixes it. A client that cannot sign in in a browser sends an API key instead, as the header `Authorization: Bearer <key>`. The user creates the key under Profile, API keys. A key works for 14 days, and after that the user creates a new one.
-
-## After PRO_REQUIRED
-
-Pro is not active on the account. Give the user the pricing link from the error and stop calling the tools. The connection stays, and it works again as soon as Pro is on. Do not sign in again.

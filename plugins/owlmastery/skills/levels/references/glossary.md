@@ -22,8 +22,8 @@ Dollars of delta (hedging) exposure per $1 move in the underlying. Calls count a
 
 ## Regimes
 
-- **Positive gamma** (close above HVL, positive net GEX). Dealers are assumed net long gamma. Their hedging leans against moves, selling as price rises and buying as it falls. It can come with smaller daily ranges.
-- **Negative gamma** (close below HVL, negative net GEX). Dealers are assumed net short gamma. Their hedging goes with moves, which can make them larger and faster.
+- **Positive gamma** (close above HVL). Dealers are assumed net long gamma. Their hedging leans against moves, selling as price rises and buying as it falls. It can come with smaller daily ranges.
+- **Negative gamma** (close below HVL). Dealers are assumed net short gamma. Their hedging goes with moves, which can make them larger and faster.
 
 The site names the regime by the close against the HVL alone, and `gamma.regime` does the same. Net GEX can have the other sign, such as a close above the HVL with negative net GEX. Then give the regime by the HVL and say the net exposure has the other sign.
 
