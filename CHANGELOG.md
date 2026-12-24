@@ -2,9 +2,11 @@
 
 ## 0.13.2 (2026-12-24)
 
+- New skill `report`: say once what your report has, such as "I always want a report with SPX and NDX against their levels, my Semis list and the biggest movers". From then on "give me my report" writes it with the latest data, in any AI app you connect. Say "add…" or "leave out…" to change it.
 - New skill `memory`: say "remember that I mostly trade weekly SPX options" and every AI app you connect can read it. Ask what Owl Mastery remembers about you, change a note, or forget one or all. Forgetting everything asks for a yes first.
-- A note is saved only when you ask, and the answer repeats the words saved. It holds up to 20 notes of 160 characters, and no passwords or links. See them on your profile page under **Memory in AI apps**.
-- On a server without `update_memory`, the skill links the profile page.
+- Longer texts are saved as files, in folders like `reports/weekly`, and can point to each other with `[[reports/semis]]`. A chat sees the names and opens a file only when needed.
+- Memory holds 20 notes of 160 characters and 30 files of 4,000, and no passwords or links. See them on your profile page under **Memory in AI apps**.
+- On an older server, the skills say what is not there yet.
 
 ## 0.13.1 (2026-12-24)
 
