@@ -1,6 +1,6 @@
 # Connect Owl Mastery
 
-The user needs an account on owlmastery.com to sign in, and Owl Mastery Pro when the site requires it: the consent page then offers Pro in place of Allow. The client opens the Owl Mastery sign-in page in the browser; the user signs in and selects Allow. The connection reads market data and the user's watchlists, and cannot change anything. It stays connected until the user disconnects it under Profile, Connected apps on owlmastery.com. The page https://owlmastery.com/connect has the same steps.
+The user needs an account on owlmastery.com to sign in, and Owl Mastery Pro when the site requires it: the consent page then offers Pro in place of Allow. The client opens the Owl Mastery sign-in page in the browser; the user signs in and selects Allow. The connection reads market data and the user's watchlists. It can change the lists only if the user ticks the box for it on that page, which offers it to Claude, ChatGPT, Claude Code and Codex, and each change still waits for the user to confirm it. It stays connected until the user disconnects it under Profile, Connected apps on owlmastery.com. The page https://owlmastery.com/connect has the same steps.
 
 ## Steps by client
 

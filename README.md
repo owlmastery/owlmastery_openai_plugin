@@ -1,6 +1,6 @@
 # Owl Mastery for Codex
 
-A Codex plugin and marketplace that connect Codex to the Owl Mastery MCP server. The server gives Codex read-only access to Owl Mastery's daily gamma levels, option Greeks, implied volatility and market data for US stocks and indexes. The plugin adds five skills that teach Codex how to read that data.
+A Codex plugin and marketplace that connect Codex to the Owl Mastery MCP server. The server gives Codex read access to Owl Mastery's daily gamma levels, option Greeks, implied volatility and market data for US stocks and indexes. It can also change your watchlists, if you tick the box for it when you connect, and each change is saved only after you confirm it. The plugin adds six skills that teach Codex how to use it.
 
 **Status.** The server answers at `https://owlmastery.com/mcp` and signs you in with your Owl Mastery account through OAuth. To test against a local API, see [Test against localhost](#test-against-localhost).
 
@@ -38,6 +38,7 @@ Run `codex mcp list`. The `owlmastery` row shows `enabled` under Status, and `No
 - **Skill `market`.** Summarizes breadth, indexes, movers, sectors and your watchlists, and screens a watchlist for the names that meet a condition, such as below their HVL or oversold.
 - **Skill `screen`.** Lists the stocks on one, two or three of the daily screens at once, such as negative gamma, near put support, RSI oversold or the most volatile, in the market or one sector, and counts how many stocks closed above or below their levels.
 - **Skill `brief`.** One brief of the last session: the market and the indexes, how much of the market closed below its HVL, the leading and lagging sectors, and where your watchlists' tickers closed against their levels. Name one or more lists, or say all of them. With several lists and none named, it asks which ones you mean, giving each list's name and ticker count. It briefs up to 50 tickers, and summarizes each list when there are more than 15.
+- **Skill `lists`.** Creates or renames a watchlist, or adds or removes tickers, with `change_watchlist` (a preview) and `apply_watchlist_change` (the save). It saves a change only after you confirm its preview. Both tools exist only on a connection you allowed to change your lists. Codex can also ask before a tool that writes; do not set it to always allow `apply_watchlist_change`.
 
 The server has twenty read-only tools for Codex. The server describes their inputs itself, so the skills name the tools and leave the schemas out. A plugin update can arrive before the server's: each skill says what to do when a tool, an input or a field it names is not there yet.
 
@@ -144,6 +145,7 @@ plugins/owlmastery/
   skills/market/                    SKILL.md and references/connect.md
   skills/screen/                    SKILL.md and references/connect.md
   skills/brief/                     SKILL.md and references/connect.md
+  skills/lists/                     SKILL.md and references/connect.md
   LICENSE                           the same license, shipped with the plugin
 LICENSE                             proprietary, all rights reserved
 ```

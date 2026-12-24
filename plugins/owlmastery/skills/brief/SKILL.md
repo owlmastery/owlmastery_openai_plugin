@@ -25,13 +25,13 @@ Call these all at once where the client allows it:
 3. **`get_market_gamma`**.
 4. **`get_ticker_levels`** with the lists' tickers, in the order of the lists, each symbol once, 10 per call. Remember every list a symbol is on.
 
-Brief at most 50 tickers. With more, brief the first 50 and name the lists left out. For each of those, `screen_tickers` with its id as `watchlist`, `screen` `negative-gamma` and `limit` 1 counts how many closed below their HVL: `matched` of `covered`.
+Brief at most 50 tickers. With more, brief the first 50 in list order, name every list left out or cut, and say how many tickers of a cut list the brief covers. For each of those lists, `screen_tickers` with its id as `watchlist`, `screen` `negative-gamma` and `limit` 1 counts how many closed below their HVL: `matched` of `covered`.
 
 ## Write the brief
 
 Give the session date once, at the top, when every `asOf` and `gamma.date` is the same. Otherwise put its own date next to each part or ticker from another session, and say whether its close or only its levels are older (`gamma.stale`). Then, in this order:
 
-1. **Market.** Breadth (how many stocks rose, fell or stayed flat, without the indexes), the indexes' moves, two or three named movers, and the 52-week highs and lows, which exist on the one-day range only.
+1. **Market.** Breadth (how many stocks rose, fell or stayed flat), the indexes' moves, two or three named movers, and on `1d` the 52-week highs and lows. With another range, say that the gamma counts and the watchlist's changes are of the last session alone.
 2. **Gamma.** The share of tickers with levels that closed below their HVL, as "N of M", from `market.below` and `market.withGamma`, and the counts above call resistance and below put support. Name the two sectors with the largest share, `below` of `withGamma`. Leave out a sector whose `withGamma` is 0.
 3. **Sectors.** The two that led and the two that lagged, by `avgPct`.
 4. **Watchlists.** In `gamma.distances`, flag a ticker when `callResistance`, `hvl` or `putSupport` is within 1% either way, `callResistance` is below 0, or `putSupport` is above 0.

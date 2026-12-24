@@ -1,6 +1,6 @@
 ---
 name: greeks
-description: "Use when the user names a US stock, ETF or index and asks about vanna, charm or delta exposure (VEX, CEX, DEX), speed, zomma or color exposure, what dealers have to buy or sell if volatility (vol, IV) falls or rises or as time passes, how these changed, gamma by strike on a past date, or the Greeks of an option contract: the delta, gamma, theta, vega or rho of a call or put, or one of them by expiry, such as vega by expiry. Not for gamma levels, the latest GEX, call wall, put wall, implied volatility or expected moves (use the levels skill), market-wide questions (market skill), screens (screen skill), a daily brief (brief skill), writing code, or recommending a trade. Reads Owl Mastery's daily data, even if the user does not name it: seven exposure totals over up to 250 sessions, gamma, vanna and charm also by strike and expiry."
+description: "Use when the user names a US stock, ETF or index and asks about vanna, charm or delta exposure (VEX, CEX, DEX), speed, zomma or color exposure, what dealers have to buy or sell if volatility (vol, IV) falls or rises or as time passes, how these changed, gamma on a past date, which strikes or expiries hold the most gamma exposure in the whole chain, or the Greeks of an option contract: the delta, gamma, theta, vega or rho of a call or put, or one of them by expiry, such as vega by expiry. Not for gamma levels, the latest total GEX, call wall, put wall, implied volatility or expected moves (use the levels skill), market-wide questions (market skill), screens (screen skill), a daily brief (brief skill), writing code, or recommending a trade. Reads Owl Mastery's daily data, even if the user does not name it: seven exposure totals over up to 250 sessions, gamma, vanna and charm also by strike and expiry."
 ---
 
 # Read a ticker's Greeks
@@ -53,11 +53,10 @@ Then check:
 
 - **A null is a number the database does not hold.** Never report it as zero, estimate it or work it out from other fields.
 - **`available` is false in `get_greek_exposure`.** That session has gamma alone, by strike and expiry and in `topStrikes.gex`, and every total is null, `gex` too. Say the other Greeks are not stored for it. For the gamma total, take `net` from the `get_gamma_history` row with the same `date`, with enough `sessions` to reach it, up to 250. With no such row, say the total is not available. Never use another session's.
-- **`available` is false in `get_contract_greeks` or `get_greek_term`.** The ticker has no contract Greeks yet. Say so.
-- **The largest strikes are in `topStrikes`.** `strikes` are the nearest to spot, so its biggest is only the largest near spot. When `later` is larger than the listed expiries together, say most of the exposure sits at later expiries.
+- **The largest strikes are in `topStrikes`.** `strikes` are the nearest to spot, so its biggest is only the largest near spot. When `later` has a larger magnitude than the net sum of the listed expiries, say that more of the net exposure sits at later expiries.
 - **Only gamma, vanna and charm have calls and puts, strikes and expiries.** The other exposures are one net total each, and DEX is not a dealer position: do not say dealers are long or short that amount.
 - **Totals and sums** are stored apart and need not add up. Do not correct one with the other.
-- **Contract values are per share**, not a dealer exposure. Multiply by 100 only when the user asks for a whole standard contract, and say so.
+- **Contract values are per share**, not a dealer exposure. Multiply by 100 only when the user asks for a whole standard contract, and say so, but never `lambda`, `iv` or `oi`.
 - **Theta, charm and veta are rates** per calendar day at this instant. Never multiply one over several days or a weekend.
 - **`changePct`** is in percent of the size of the prior total. When a total crossed zero, give the two values and say the sign changed.
 - **`iv30` and `iv`** are yearly fractions: 0.25 is 25%.
@@ -74,7 +73,7 @@ When an answer lacks a field below (missing, not null), or a tool or input is mi
 
 | Missing | Do this |
 | --- | --- |
-| `topStrikes` | When `otherStrikes` is larger than the sum of `strikes`, say most of the exposure sits at strikes the tool does not list. Never call a listed strike the largest of all |
+| `topStrikes` | When `otherStrikes` has a larger magnitude than the net sum of `strikes`, say that more of the net exposure sits at strikes the tool does not list. Never call a listed strike the largest of all |
 | `exposure` | Call without it: net totals in `days`, over at most 120 sessions, where the history then stops |
 | `get_greek_term` | `get_contract_greeks` without `expirations`, and `atm` and `delta25` of its three chains. Say it covers those three alone |
 

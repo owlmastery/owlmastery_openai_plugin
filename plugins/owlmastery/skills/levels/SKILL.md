@@ -1,6 +1,6 @@
 ---
 name: levels
-description: "Use when the user names a US stock, company, ETF or index, such as NVDA, SPY or SPX, or a few to compare, and asks for its key or gamma levels, gamma regime, call wall, put wall, call resistance, put support, gamma flip, zero gamma, HVL, GEX, 0DTE levels, whether it is in negative gamma or dealers are long or short gamma, its price or how it did over a period, implied volatility (IV), IV rank, skew, expected or implied move or range, the odds it hits or closes above, below or between prices, or how its gamma exposure changed, or wants one of these charted. Not for which stocks meet a condition (use the screen skill), the market, sectors or watchlists (market skill), a daily brief (brief skill), vanna, charm, delta exposure, what dealers would trade if volatility falls or as time passes, or an option contract's delta, gamma, theta or vega (greeks skill), writing code, or recommending a trade. Reads Owl Mastery's daily data, even if the user does not name it."
+description: "Use when the user names a US stock, company, ETF or index, such as NVDA, SPY or SPX, or a few to compare, and asks for its key or gamma levels, gamma regime, call wall, put wall, call resistance, put support, gamma flip, zero gamma, HVL, latest GEX, 0DTE levels, whether it is in negative gamma or dealers are long or short gamma, its price or how it did over a period, implied volatility (IV), IV rank, skew, expected or implied move or range, the odds it hits or closes above, below or between prices, or how its gamma exposure changed, or wants one of these charted. Not for which stocks meet a condition (use the screen skill), the market, sectors or watchlists (market skill), a daily brief (brief skill), vanna, charm, delta exposure, what dealers would trade if volatility falls or as time passes, or an option contract's delta, gamma, theta or vega (greeks skill), writing code, or recommending a trade. Reads Owl Mastery's daily data, even if the user does not name it."
 ---
 
 # Read a ticker's levels
@@ -19,15 +19,15 @@ Call the tools in the row that matches, and no others. When a question spans row
 | Its price, or how it did over 1, 3 or 6 months, the year to date or 1 year | `show_price_chart` |
 | How it did today, this week, over 2 weeks or over 5 years | See [Periods the price chart lacks](#periods-the-price-chart-lacks) |
 | Its implied volatility, expected move or price range | `show_volatility_chart`. Add `get_volatility` only for the IV rank, the term structure, the skew, the 1-, 5- or 10-session ranges, how many past ranges held, or the history |
-| The odds that it hits or touches a price, or closes above, below or between prices | One `show_probability` call: it has both kinds of odds |
+| The odds that it hits or touches a price, or closes above, below or between prices | One `show_probability` call per target: it has both kinds of odds |
 | How its gamma exposure or levels changed over past sessions | `show_gex_explorer` and `get_gamma_history`, with the same period |
-| Which strikes or expiries hold its exposure | `get_gamma_exposure` |
+| Its latest exposure by expiry, or by strike near the spot price | `get_gamma_exposure` |
 | Two to ten tickers compared by levels, regime or price | One `get_ticker_levels` call with every symbol, no charts |
 | Two to ten tickers compared by implied move, implied volatility, IV rank or skew | One `compare_volatility` call with every symbol, no charts. For tomorrow or two weeks, use `get_volatility` instead, as [Compare tickers](#compare-tickers) says |
 
-Pass one ticker per `show_` call. Market-wide, sector and watchlist questions belong to the `market` skill, stocks that match a condition to `screen`, and gamma by strike or expiry on a past session to `greeks`. Never give the latest session's exposure for a past date.
+Pass one ticker per `show_` call. Market-wide, sector and watchlist questions belong to the `market` skill, stocks that match a condition to `screen`, and gamma on a past session, or the largest strikes or expiries of the whole chain, to `greeks`. Never give the latest session's exposure for a past date.
 
-- **`get_gamma_exposure`** lists the strikes nearest the spot price, not the largest. Compare their sum with `total`, which covers every strike, before you say where the exposure sits, and call the biggest one the largest near the spot price. For the largest of the whole chain, use the `greeks` skill. `spot` is the close of `spotDate`: name that date when it is not `date`.
+- **`get_gamma_exposure`** lists the strikes nearest the spot price, not the largest. Compare their sum with `total`, which covers every strike, before you say where the exposure sits, and call the biggest one the largest near the spot price. `spot` is the close of `spotDate`: name that date when it is not `date`.
 - **`get_volatility`**: pass `history` only for volatility over time, such as whether it is rising or overstated the moves that followed.
 
 ## Pick the options
@@ -35,7 +35,7 @@ Pass one ticker per `show_` call. Market-wide, sector and watchlist questions be
 Leave `range`, `view` and `chart` at their defaults unless the user names another.
 
 - **Gamma history:** `period` in `show_gex_explorer` and `sessions` in `get_gamma_history` are each 20, 60, 120 or 250, with different defaults. Always pass the same value to both: the shortest that covers the question, or 60 when the user names none.
-- **Odds:** Pass `targetTo` too when the user names two prices. Pass `date` for a day the user names, or `sessions`, 1 to 21, for a length of time: a week is 5, a month 21. Never pass both. An error for a day without trading names the sessions around it: call once more with the one before, and say so. Label the odds with the session the answer names.
+- **Odds:** Pass `targetTo` too when the user asks for a close between two prices. Pass `date` for a day the user names, or `sessions`, 1 to 21, for a length of time: a week is 5, a month 21. Never pass both. An error for a day without trading names the sessions around it: call once more with the one before, and say so. Label the odds with the session the answer names.
 
 ## Periods the price chart lacks
 
@@ -49,16 +49,16 @@ When no answer has the ticker or period, as for an ETF such as SPY over a week, 
 
 ## Read the result
 
-State the session. A `show_` result has it in `date`. In `get_ticker_levels`, `asOf` dates the price and `gamma.date` the levels: give both when they differ, and when `gamma.stale` is true say the levels are older than the close. When `asOf` is before `latestSession`, say the ticker has no price for the latest session. When it is more than one weekday before today, say which session the data is from.
+State the session. A `show_` result has it in `date`, and `show_price_chart` dates its levels apart, in `gammaDate`. In `get_ticker_levels`, `asOf` dates the price and `gamma.date` the levels: give both when they differ, and when `gamma.stale` is true say the levels are older than the close. When `asOf` is before `latestSession`, say the ticker has no price for the latest session. When it is more than one weekday before today, say which session the data is from.
 
 Put the close next to each level, with its distance from `gamma.distances`. Only for a level it lacks, such as a `front` level, work it out: `(level / close - 1) × 100`. Then check:
 
-- **Nulls.** `gamma` null: the ticker has no options data, so report its price and signals and say it has no levels. `gamma.total`, or `net` in `get_gamma_history`, null: the net exposure is not known, never 0. Any other null, or empty `ranges`: report what is there and name what is missing.
+- **Nulls.** `gamma` null: the ticker has no gamma levels, so say so and report its price and signals. `gamma.total`, or `net` in `get_gamma_history`, null: the net exposure is not known, never 0. Any other null, or empty `ranges`: report what is there and name what is missing.
 - **`notFound` lists symbols.** Run each through `search_tickers` before you say it does not exist.
 - **IV rank and IV percentile.** `rank.ivRank` and `rank.percentile` are two numbers: never call one the other. Both cover the last `rank.sessions` sessions, at most 92 and not 52 weeks: say so.
 - **How many ranges held.** `rank.insidePct` percent of `rank.rangeScored` past ranges, where about 68 is what the range promises.
 - **Ranges.** Name the session each one is for, `until`.
-- **Units.** Volatilities are yearly fractions: 0.25 is 25%. `ret21` is a fraction too: 0.05 is 5%.
+- **Units.** Volatilities are yearly fractions: 0.25 is 25%. Only the `volatility` signal of `get_ticker_levels` is in percent already: 25 is 25%. `ret21` is a fraction: 0.05 is 5%.
 - **The gamma wall is call resistance.** It is the same strike, not a second confirmation.
 - **`front` levels** are those of the nearest expiry alone, the one 0DTE traders watch. They stop mattering once it passes.
 - **`history` rows.** Oldest first. `rv21` and `ret21` are the volatility and the return of the 21 sessions that followed, so the last 21 rows lack both. Compare `iv21` with `rv21` only on rows that have both, and say how many.
@@ -67,14 +67,14 @@ For what a level means, how it is computed or which field holds a volatility fig
 
 ## Answer from a chart tool
 
-- **Do not mention the chart's display**, neither that it is shown nor that it may not be. Give the key numbers, so the answer stands alone in a terminal.
+- **Give the key numbers**, so the answer stands alone without the chart.
 - **A touch is not a close.** `touch` is the chance that the price trades at the target at any time up to that session's close. `above`, `below` and `between` are for the close alone, and `between` does not mean staying there. For hit, touch or reach, lead with the touch odds, then those of the close. For a close, give those of the close. State the target and the session, and say the model is log-normal with no drift. Never work out other odds yourself.
 - **Odds out of range.** When the error names the explorer's range, tell the user and offer a price inside it. For a date more than 21 sessions ahead, say the odds stop at 21 sessions.
 - **`show_gex_explorer` answers the latest session.** Describe the change from the dated `get_gamma_history` rows.
 
 ## Describe the regime
 
-`gamma.regime` compares the close with the HVL alone: `positive` above, `negative` below, `at` on it. Above it, dealer hedging is assumed to lean against moves, which can come with tighter ranges. Below it, hedging is assumed to go with them, which can make moves larger and faster. Rallies may slow at call resistance. Declines may slow at put support, or speed up once price breaks it. None of this says where price will go.
+`gamma.regime` compares the close with the HVL alone. Above it, dealer hedging is assumed to lean against moves, which can come with tighter ranges. Below it, hedging is assumed to go with them, which can make moves larger and faster. Rallies may slow at call resistance. Declines may slow at put support, or speed up once price breaks it. None of this says where price will go.
 
 Owl Mastery publishes no gamma flip or zero gamma level: answer with the HVL, its closest level. For the call wall or resistance give call resistance, and for the put wall or support give put support. Say that other sites may compute theirs differently.
 
@@ -99,10 +99,10 @@ When an answer lacks a field below (missing, not null), or a tool or input is mi
 | --- | --- |
 | `gamma.distances`, `regime`, `stale` | Use the distance formula, compare the close with the HVL, and `gamma.date` with `asOf` |
 | `compare_volatility` | One `get_volatility` call per ticker, as for tomorrow, taking the row of `ranges` with `sessions` 5 for a week or 21 for a month |
-| `rank.ivRank` | `(implied.h21 - rank.low) / (rank.high - rank.low) × 100`, and say you derived it. Not available without all three, or when `high` is not above `low` |
+| `rank.ivRank` | `(implied.h21 - rank.low) / (rank.high - rank.low) × 100`, or 50 when `high` equals `low`, and say you derived it. Not available without all three |
 | `rank.insidePct` | `get_volatility` with `history` 92: `rank.inside` of the rows that have both `iv21` and `ret21`, never of `rank.scored`. Not available with no such row |
 | `date` | Count the trading days after the latest session up to that day, without weekends and market holidays, as `sessions`. If the answer names another session, correct the count once |
-| `touch` | Give the odds of the close, and say without a number that touching the price earlier is more likely |
+| `touch` | Give the odds of closing beyond the price, and say without a number that touching it is more likely |
 | `targetTo` | Call once per price with the same `sessions`, and subtract the odds above the higher price from those above the lower one. Say about |
 
 ## When the tools are missing or a call fails

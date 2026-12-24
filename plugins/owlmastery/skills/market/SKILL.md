@@ -1,6 +1,6 @@
 ---
 name: market
-description: "Use when the user asks how the US market or a sector did today, this week or this month, for a market recap, breadth (advancers and decliners), the indexes together, the biggest movers, gainers or losers, or which sectors led or lagged, or asks about their own watchlist, Favorites or portfolio, including a screen or scan of it: which of its names are below their HVL, in negative gamma, near a level or oversold. Not for one or a few named tickers, or one index or ETF such as SPY (use the levels skill), which stocks in the market are in negative gamma or on another screen, or how many closed below their HVL (screen skill), a daily brief of the market and the watchlist together (brief skill), writing code, or recommending a trade. Reads Owl Mastery's daily data, even if the user does not name it."
+description: "Use when the user asks how the US market or a sector did today, this week or this month, for a market recap, breadth (advancers and decliners), the indexes together, the biggest movers, gainers or losers, or which sectors led or lagged, or asks what is in their own watchlist, Favorites or portfolio or how it did, including a screen or scan of it: which of its names are below their HVL, in negative gamma, near a level or oversold. Not for changing a list (lists skill), one or a few named tickers, or one index or ETF such as SPY (use the levels skill), which stocks in the market are in negative gamma or on another screen, or how many closed below their HVL (screen skill), a daily brief of the market and the watchlist together (brief skill), writing code, or recommending a trade. Reads Owl Mastery's daily data, even if the user does not name it."
 ---
 
 # Read the market and the user's lists
@@ -24,17 +24,16 @@ Call only the tools whose answer the user asked for. Which stocks in the market 
 
 `get_market_overview` and `get_sectors` have one `asOf`. In `list_watchlists` each ticker has its own `date`, in `get_ticker_levels` its `asOf` for the close and `gamma.date` for the levels, and in `screen_tickers` each row its `quoteDate` and `gammaDate`.
 
-When all the dates are the same, give the date once. When they differ, date each part or ticker, and say whether the close or only the levels are older. Compare moves, such as the best or the worst of a list, only between closes of the same session: list a ticker with an older close apart, with its date, and leave out one with no quote.
+When all the dates are the same, give the date once. When they differ, date each part or ticker, and say whether the close or only the levels are older. Compare moves, such as the best or the worst of a list, only between closes of the same session: list a ticker with an older close apart, with its date. A null `close` is no quote: leave the ticker out and say so.
 
 ## Read the result
 
-- A null `close` and `changePct` mean the ticker has no quote. Say so, never guess.
 - A list with `portfolio` true holds a portfolio's tickers, without share counts or cost basis: report no position sizes or gains.
 - The lists are private. Report only what the user asked for, and do not copy them into places the user did not name.
 
 ## Check a watchlist against its levels
 
-When the user asks which of their names meet a condition, such as below the HVL, make one `screen_tickers` call per list, with the condition as `screen`, a second or third in `also`, `limit` 50, and the list as `watchlist`: `id:4` when `list_watchlists` gave `id` 4, else the name as the user gave it, without calling `list_watchlists` first. Answer with a table of the `rows`: the close, the `level` and its distance in percent (`value`), or on an RSI screen the RSI. Give the count as `matched` of `covered`, and name the `notCovered` tickers, which lack the data. When `matched` is more than the `rows`, say how many matched and how many you show. Only when the user asks for all, read every ticker of the list with `get_ticker_levels`.
+When the user asks which of their names meet a condition, such as below the HVL, make one `screen_tickers` call per list, with the condition as `screen`, a second or third in `also`, `limit` 50, and the list as `watchlist`: `id:4` when `list_watchlists` gave `id` 4, else the name as the user gave it, without calling `list_watchlists` first. Answer with a table of the `rows`: the close, the `level` and its distance in percent (`value`), or the screen's own figure, such as the RSI or half the 1-day range. Give the count as `matched` of `covered`, and name the `notCovered` tickers, which lack the data. When `matched` is more than the `rows`, say how many matched and how many you show. Only when the user asks for all, read every ticker of the list with `get_ticker_levels`.
 
 For how a list sits against all its levels, use `get_ticker_levels` with `gamma.regime` and `gamma.distances`, each symbol once.
 

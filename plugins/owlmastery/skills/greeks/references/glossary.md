@@ -43,7 +43,7 @@ From `get_contract_greeks`, and one Greek at a time from `get_greek_term`. Each 
 
 - **Rates per day.** Theta, charm and veta are rates at this instant, not the change by tomorrow. In the last days before expiry the price cannot fall by a whole day of theta, and veta can be larger than the vega itself. Never multiply one over several days or a weekend.
 - **An index** (SPX, NDX, RUT, VIX). Its options are valued on each expiration's forward, the price put-call parity implies.
-  - Delta, gamma and vanna are per 1 point of that forward, not of spot.
+  - Delta and gamma are per 1 point of that forward, not of spot, and vanna is how much that delta changes when implied volatility rises 1 point.
   - Epsilon is per 1 point of the yield that put-call parity implies, not of a dividend yield.
   - Theta and charm hold the forward as time passes, so they differ from a broker's figures, and charm can have the other sign.
 - **`forward` is null** when none is stored for the expiration, and spot stands in for it.
