@@ -1,6 +1,6 @@
 # Owl Mastery for Codex
 
-A Codex plugin and marketplace that connect Codex to the Owl Mastery MCP server. The server gives Codex read access to Owl Mastery's daily gamma levels, option Greeks, implied volatility and market data for US stocks and indexes. ETFs are not covered. It can also change your watchlists, if you tick the box for it when you connect, and each change is saved only after you confirm it. The plugin adds eight skills that teach Codex how to use it.
+A Codex plugin and marketplace that connect Codex to the Owl Mastery MCP server. The server gives Codex read access to Owl Mastery's daily gamma levels, option Greeks, implied volatility and market data for US stocks and indexes. ETFs are not covered. It can also change your watchlists, if you tick the box for it when you connect, and each change is saved only after you confirm it. The plugin adds nine skills that teach Codex how to use it.
 
 **Status.** The server answers at `https://owlmastery.com/mcp` and signs you in with your Owl Mastery account through OAuth. To test against a local API, see [Test against localhost](#test-against-localhost).
 
@@ -42,9 +42,9 @@ Run `codex mcp list`. The `owlmastery` row shows `enabled` under Status, and `No
 - **Skill `learn`.** Explains a term in Owl Mastery's own words, shows it on one real ticker and links its Learn guide. Asked for a lesson or a quiz, it also writes three questions with their answers. It answers the question that the **Explain this** button on a chart card sends to the chat. The definitions ship with the plugin, so an explanation works before you connect.
 - **Skill `start`.** A short tour after you install: it checks the sign-in, says what the data is, asks whether you are new to this, invest in stocks or trade options, and shows one example and three questions to try.
 
-Every skill follows the settings you save under **Answers in AI apps** on your Owl Mastery profile page: a default list, short or full answers, and plain or expert words. What you ask in the chat comes first, and the plugin only reads them.
+**Your settings.** Suggested next questions, charts on or off, short or full answers, plain or expert words, how far ahead odds look, and a default list. Change them with the `config` skill (`$config`, or pick it with `/skills`), by asking in the chat ("stop suggesting"), or under **Answers in AI apps** on your Owl Mastery profile page. They are saved in your account, so every connected app follows them. What you ask in the chat comes first.
 
-The server has twenty-one read-only tools for Codex. The server describes their inputs itself, so the skills name the tools and leave the schemas out. A plugin update can arrive before the server's: each skill says what to do when a tool, an input or a field it names is not there yet. The last four rows of the table are such tools.
+The server has twenty-one read-only tools for Codex, and `update_preferences`, which saves your answer settings. The server describes their inputs itself, so the skills name the tools and leave the schemas out. A plugin update can arrive before the server's: each skill says what to do when a tool, an input or a field it names is not there yet. The last four rows of the table are such tools.
 
 | Tool | Answers |
 | --- | --- |
@@ -60,7 +60,8 @@ The server has twenty-one read-only tools for Codex. The server describes their 
 | `compare_volatility` | Implied volatility, implied moves over 5 and 21 sessions and the IV rank of 1 to 10 tickers, one row each. |
 | `get_market_overview` | Breadth, indexes, gainers and losers over a range. |
 | `get_sectors` | Sector moves over a range, and the stocks of one sector. |
-| `get_preferences` | The default list, the answer length and the wording you saved on your profile page. |
+| `get_preferences` | How you want answers, as saved in your account. |
+| `update_preferences` | Saves how you want answers, when you ask for a change. The only tool in this table that writes. |
 | `list_watchlists` | Your watchlists, or one of them, with each ticker's latest close and change. |
 | `screen_tickers` | The stocks on one daily screen, such as negative gamma or RSI oversold, or on up to three at once, in the market, one sector or one of your watchlists. |
 | `get_market_gamma` | How many stocks closed above, below or at their HVL, above call resistance and below put support, for the market and each sector. |

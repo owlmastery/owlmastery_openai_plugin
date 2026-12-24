@@ -9,9 +9,9 @@ The tools return one snapshot per ticker and session, computed once a day after 
 
 ## Choose the tools
 
-Call `search_tickers` first for a company name or an unsure symbol. If several match, ask which one. Pass a symbol without a leading `$` and a share class with a dot, such as BRK.B. When you correct a symbol yourself, begin the answer with which one you used.
+Call `search_tickers` first for a company name or unsure symbol; if several match, ask which. Pass symbols without `$` and share classes with a dot (BRK.B). If you fix a symbol, start by naming the one used.
 
-Owl Mastery covers no ETFs. For SPY, QQQ, IWM, DIA or another ETF, say so and call no tool for it. For SPY offer SPX, for QQQ NDX and for IWM RUT: the index it tracks, a different instrument. Never give an index's numbers as the ETF's.
+Owl Mastery has no ETFs. For SPY, QQQ, IWM, DIA, or any ETF, say so and call no tool for it. Offer the tracked index instead (SPX for SPY, NDX for QQQ, RUT for IWM), a separate instrument. Never give index numbers as the ETF's.
 
 Call the tool in the row that matches, and no others. When the user's own message says chart, plot, graph or draw, and names gamma, vanna or charm, that is `show_greeks`, also by strike or expiry, and not `get_greek_exposure`: it answers with the numbers too.
 
@@ -32,18 +32,18 @@ Make at most three Greeks calls per question, for at most three tickers: read th
 - **`get_greek_history`.** `sessions` is the shortest that covers the question, or 20 when the user names none. A month is 20, and a year 250, which needs `exposure`, such as `vex`. For a longer period, say the history stops there.
 - **`get_contract_greeks`.** Pass `expirations` when the user names one, and the strike they name as `around`.
 - **`get_greek_term`.** It has the call and put at the money and at 25 delta, no other strike, and one root per date: name it. `later` counts the expirations not listed.
-- **`get_open_interest`.** Pass `expiration` when the user names one, by the rules for a contract below. It has no `listed`: read `expirations` instead, the nearest 12, and a later one only when you name it. So pass a later exact date and read the answer before you say it is not there, and for a rough one past those 12 take the date from `listed` of `get_contract_greeks`. It has the latest valued session only: for a past one, say so.
+- **`get_open_interest`.** Pass a named `expiration` per contract rules below. No `listed`; read `expirations` (nearest 12, plus any later one you pass). Pass a later exact date and read the answer before saying it is missing; for a rough date past those 12, take it from `get_contract_greeks` `listed`. Latest valued session only; say so for a past one.
 
 ## Answer for the contract the user asked for
 
 Never give another expiration, root or strike as if it were the one asked for. If you offer another, say first that the one asked for is not there, then name the one you give.
 
-- **An exact expiration the ticker does not list.** The error says so. Tell the user, then call once without `expirations` and name the nearest dates in `listed` to pick from.
-- **A rough expiration, such as "in about a month".** Call without `expirations` and pick the nearest date in `listed`. When it is not in `chains`, call again with it. Say which one you used.
-- **`listedLater` above 0.** The chain has that many more expirations after the last one in `listed`. Pass a later date and read the answer before you say it is not listed.
-- **Two roots on one date.** SPX options have the roots SPX (monthly) and SPXW (weekly), which can expire on the same day. When the user's words name the root, such as weekly, pass `ROOT:YYYY-MM-DD` in the first call, such as `SPXW:2027-01-15`, and name the root in the answer. Otherwise pass the date alone, and when an error names two roots, ask which one: do not pick. Without `expirations` the server picks a root itself, so name each chain's `root` when `listed` has two for its date.
-- **A strike outside `lo` to `hi`**, about 20% of spot each side. The answer has the strikes at that edge instead. Say the strike is outside the range Owl Mastery answers, and do not give the edge strike in its place.
-- **A strike between `lo` and `hi` that is missing, with `around` set to it.** The chain does not have it for that expiration. Say so, then give the nearest one by name.
+- **Unlisted exact expiration.** The error says so. Tell the user, call once without `expirations`, and offer the nearest `listed` dates.
+- **Rough expiration (e.g., "in about a month").** Call without `expirations`, pick the nearest `listed` date, call again with it if missing from `chains`, and name it.
+- **`listedLater` > 0.** That many expirations follow the last in `listed`. Pass a later date and read the answer before saying it is unlisted.
+- **Two roots on one date.** SPX options use SPX (monthly) and SPXW (weekly), which can share an expiry. If the user names the root (e.g., weekly), pass `ROOT:YYYY-MM-DD` first (e.g., `SPXW:2027-01-15`) and name it. Otherwise pass only the date; if an error names two roots, ask, do not pick. Without `expirations`, the server picks one, so name each chain's `root` when `listed` has two for its date.
+- **Strike outside `lo` to `hi`** (about ±20% of spot): results return edge strikes instead. Say the strike is outside Owl Mastery's range; do not give the edge strike instead.
+- **Missing strike between `lo` and `hi` with `around` set to that strike:** that expiration lacks it. Say so, then give the nearest strike by name.
 
 ## Read the result
 
@@ -57,7 +57,7 @@ Read `references/glossary.md` before you write the answer: it has the unit and t
 Then check:
 
 - **A null is a number the database does not hold.** Never report it as zero, estimate it or work it out from other fields.
-- **`available` is false in `get_greek_exposure`.** That session has gamma alone, by strike and expiry and in `topStrikes.gex`, and every total is null, `gex` too. Say the other Greeks are not stored for it. For the gamma total, call `get_gamma_history` too, with enough `sessions` to reach that date, up to 250, and take `net` from the row with the same `date`. Never add up the strikes instead. With no such row, say the total is not available. Never use another session's.
+- **`available` is false in `get_greek_exposure`.** Only gamma exists (strike, expiry, `topStrikes.gex`); all totals are null, `gex` too. Say other Greeks are not stored for it. For total gamma, call `get_gamma_history` with enough `sessions` (up to 250) to reach that date and take `net` for that `date`, never sum strikes. If no row matches, say the total is unavailable; never use another session's.
 - **The largest strikes are in `topStrikes`.** `strikes` are the nearest to spot, so its biggest is only the largest near spot. When `later` has a larger magnitude than the net sum of the listed expiries, say that more of the net exposure sits at later expiries.
 - **Only gamma, vanna and charm have calls and puts, strikes and expiries.** The other exposures are one net total each, and DEX is not a dealer position: do not say dealers are long or short that amount.
 - **Totals and sums** are stored apart and need not add up. Do not correct one with the other.
@@ -66,23 +66,25 @@ Then check:
 - **`changePct`** is in percent of the size of the prior total. When a total crossed zero, give the two values and say the sign changed.
 - **`iv30` and `iv`** are yearly fractions: 0.25 is 25%. `iv30` here is of the listed expiry nearest 30 trading days. The `iv30` of `get_volatility` is another figure, so the two differ: never mix them.
 - **`mark`** is the option's price per share at that session, not a live quote. `oi` is its open interest in contracts.
-- **Max pain and the put/call ratio.** `maxPain` is of one expiration, never of the ticker: with none named, give the nearest one's, with its date. It is the strike where that expiration's options would pay out the least, not a forecast. `putCallRatio` divides put by call open interest, not volume. When an expiration's `missing` is above 0, its open interest is incomplete, and both are null. When `totals.missing` is above 0, the ratio and the sums in `totals` are partial, because they leave that many contracts out: say so.
+- **Max pain and put/call ratio.** `maxPain` is for one expiration, never the ticker (if unnamed, give the nearest with its date): the strike of lowest option payout, not a forecast. `putCallRatio` divides put by call open interest, not volume. If an expiration's `missing` > 0, its open interest is incomplete and both are null. If `totals.missing` > 0, say `totals` sums and ratio are partial, omitting that many contracts.
 - **What `get_open_interest` covers.** `totals`, and `strikes` without an `expiration`, sum every expiration after `date`, and `expirations` lists the nearest 12, plus the one you named when it is later. Name the adjusted roots in `skippedRoots` as left out. `available` false: Owl Mastery does not hold open interest yet, so say that.
 
 ## Write the answer
 
-Give the ticker, its spot price and the session date, then what the user asked for: the total with its unit, sign and change, the largest strikes or expiries when asked where it sits, or the contracts in a short table with strike, expiration and side. Say in one or two sentences what the sign means. For any exposure but DEX, say once that dealers are assumed long every call and short every put, a model and not an observation. Add the `url` of each answer.
+Give ticker, spot price, session date, and what was asked: total (unit, sign, change), largest strikes or expiries if asked where it sits, or a short contract table (strike, expiration, side). Explain the sign in 1-2 sentences. For all exposures except DEX, say once that dealers are assumed long every call and short every put, a model, not an observation. Add each answer's `url`.
 
 Shorten exposures to thousands, millions or billions of dollars. Use the site's wording: hedging "may" or "tends to" add to a move or damp it. An exposure is a sensitivity, not a forecast, and says nothing about where price will go. The numbers are educational information, not investment advice. If the user asks whether to buy or sell, or which option to pick, say so and do not recommend a trade.
 
 ## Follow the saved preferences
 
-When `get_preferences` is among the tools, call it once in a conversation, beside your first call. It does not count toward any limit on calls in this skill. What the user says in the chat comes first, and a null means they chose nothing.
+When `get_preferences` is among the tools, call it once in a conversation, beside your first call; it counts toward no limit in this skill. What the user says in the chat comes first, and null means no choice. If the tool is missing or fails, go on without it and do not mention it.
 
-- **`answerLength`:** for `short`, give the figures asked for and one sentence on what they mean, with the date and the link. For `full`, answer as this skill describes.
-- **`wording`:** for `plain`, use everyday words and explain each market term the first time, in a few words when the answer is short. For `expert`, use the terms without explaining them.
+- **`answerLength`:** `short` gives the asked figures, one sentence on their meaning, date, and link; `full` answers as this skill describes.
+- **`wording`:** `plain` uses everyday words and explains each market term first time (briefly if short); `expert` leaves terms unexplained.
+- **`charts`:** `off` replaces a `show_` tool with one returning the same numbers; keep `show_` if no other has them or a chart is requested.
+- **`suggestions`:** only for `on`, and not after a short answer or a single figure, end with "Next, reply with a number:" and three short numbered questions these tools can answer, using numbers from this answer, such as "1. What are the odds NVDA touches $200 this month?". Never suggest a trade, and never use a question tool for this: it can hide the answer. A reply of only 1, 2 or 3 asks that question.
 
-No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. When the tool is missing or its call fails, go on without it and do not mention it. The user changes these on their Owl Mastery profile page, not here.
+No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. When the user asks to change a preference, call `update_preferences` with only that and give its `message`. Without that tool, link https://owlmastery.com/profile.
 
 ## When the server is older than this skill
 
@@ -100,9 +102,9 @@ When an answer lacks a field below (missing, not null), or a tool or input is mi
 
 Never fill a gap with an estimate or another data source.
 
-- **`get_ticker_levels` is there and a tool named here is not**, after you looked up both by name when the client loads tools on demand. Owl Mastery is connected, and its server does not serve that yet, such as max pain without `get_open_interest` or any Greek without `get_greek_exposure`. Say so in one sentence, without connect steps or a new session. Answer what the other tools cover, such as gamma exposure on the latest session. For a past session `get_gamma_history` has the gamma total, and nothing has it by strike.
-- **No Owl Mastery tool in this session.** If the client loads tools on demand, look up `get_ticker_levels` by name first. If it is still missing, Owl Mastery is not connected. Call its `authenticate` tool if the client offers one. Otherwise give the steps for the user's client from `references/connect.md` in two or three sentences, and link https://owlmastery.com/connect. Answer once the tools appear. If they do not, the user asks again in a new conversation.
-- **401 or unauthorized.** There is no valid sign-in. Start one the same way, without the lookup.
-- **`PRO_REQUIRED`.** Owl Mastery Pro is not active on the account, and the connection is fine. Do not retry, call another Owl Mastery tool or start a sign-in. Give the pricing link from the error, and say the tools work again as soon as Pro is on.
-- **429, a timeout, or "something went wrong".** Wait a second and retry once. If it fails again, say the server failed, report what the other calls returned, and stop.
+- **`get_ticker_levels` exists but a tool here is missing** (after looking up both by name if tools load on demand): Owl Mastery is connected, but its server lacks that yet (e.g., max pain without `get_open_interest`, Greeks without `get_greek_exposure`). Say so in one sentence, no connect steps or new session. Answer what other tools cover (e.g., latest gamma exposure). For a past session, `get_gamma_history` has total gamma, and nothing has it by strike.
+- **No Owl Mastery tool in this session.** If tools load on demand, look up `get_ticker_levels` by name first. If still missing, Owl Mastery is not connected: call `authenticate` if offered, or give the user's client steps from `references/connect.md` in 2-3 sentences and link https://owlmastery.com/connect. Answer once tools appear; if not, have the user ask again in a new conversation.
+- **401 or unauthorized.** No valid sign-in. Start sign-in the same way, without the lookup.
+- **`PRO_REQUIRED`.** Connection is fine, but Owl Mastery Pro is off. Do not retry, call other Owl Mastery tools, or sign in. Give the error's pricing link and say tools work again once Pro is on.
+- **429, timeout, or "something went wrong".** Wait a second and retry once. If it fails again, say the server failed, report other results, and stop.
 - **Any other tool error.** Do what it says to try next, such as `search_tickers` for an unknown ticker. If it says the ticker has no Greek exposures or no data, say so, with the first session it names, report what the other tools returned, and do not retry.

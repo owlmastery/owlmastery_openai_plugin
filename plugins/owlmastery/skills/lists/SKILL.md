@@ -5,43 +5,43 @@ description: "Use when the user wants to change their stock watchlists or Favori
 
 # Change the user's watchlists
 
-When the user asks to delete or reorder a list, or to change a portfolio, no tool does it: say so, link where it is done as in [What it cannot do](#what-it-cannot-do), and call nothing.
+No tool deletes or reorders lists or edits portfolios: say so, link the page from [What it cannot do](#what-it-cannot-do), and call nothing.
 
-Every other change takes two steps with the user between them, a single ticker included. No wording of the request skips the second step.
+Every other change takes two steps with user confirmation between them, even for one ticker. No request wording skips step 2.
 
 ## 1. Preview
 
 - Call `change_watchlist` with one `action`: `create`, `rename`, `add` or `remove`. It saves nothing.
-- For `rename`, `add` and `remove`, pass the list as `watchlist`, by its name or as `id:4`. When the user did not say which list, call `list_watchlists`: use the only one, or ask which. For `create` without a name, ask for one.
-- Use `search_tickers` for a company name. An unknown ticker refuses the whole change: name it, look it up with `search_tickers`, and ask the user which match they mean or whether to go on without it.
-- Put only tickers the user named, or saw in your answer and chose, in the change. Never add one on your own.
+- For `rename`, `add`, or `remove`, pass `watchlist` by name or `id:4`. If unspecified, call `list_watchlists`: use the sole list, or ask which. For `create` without a name, ask for one.
+- Use `search_tickers` for company names. An unknown ticker rejects the whole change: name it, call `search_tickers`, and ask which match they want or to go on without it.
+- Include only tickers the user named or chose from your answer. Never add any yourself.
 - Preview one change at a time. Two changes need two confirmations.
 
 ## 2. Confirm
 
 Read `confirmIn` in the answer.
 
-- **`chat`:** show the `summary`, the tickers in `changed` and those in `unchanged`, say that nothing is saved yet, and ask the user to confirm. End your turn there. Call `apply_watchlist_change` with the `change` code only when the user's next message says yes to this preview. The first request is not a yes, nor is "add these and do not ask". After any other answer, save nothing. If they want something else, preview that.
-- **`card`:** only the Confirm button on the card saves it. Give the `summary`, and say that nothing is saved until the user presses Confirm. A yes in the chat does not save it: say so. Do not call `apply_watchlist_change`. If the user sees no card, give them the `url` to make the change on owlmastery.com.
+- **`chat`:** show `summary`, `changed`, and `unchanged` tickers, say nothing is saved yet, ask to confirm, and end your turn. Call `apply_watchlist_change` with the `change` code only if the user's next message says yes to this preview. Neither the first request nor "add these and do not ask" counts as yes. After any other reply, save nothing; preview any new request.
+- **`card`:** only the card's Confirm button saves it. Give `summary` and say nothing saves until they press Confirm; a chat yes does not save it (say so). Never call `apply_watchlist_change`. If no card appears, give `url` to edit on owlmastery.com.
 
-A preview ends after 10 minutes. When it has ended, or the list has changed since, and the user still wants the change, preview again and ask again.
+Previews expire in 10 minutes. If expired or the list changed since, and the user still wants it, preview and ask again.
 
 ## 3. Report
 
-After `saved: true` or `already: true`, or once the user or the card says it is saved, say in one sentence what changed, and give the `url`. With `already`, `tickers` is empty, but the list is not. Never say a change is saved before that. If the user declined, say that nothing was saved.
+Only after `saved: true`, `already: true`, or the user/card confirms it saved, report the change in one sentence and give `url`. Never claim it saved earlier. With `already`, `tickers` is empty, not the list. If declined, say nothing was saved.
 
 ## Follow the saved preferences
 
-When `get_preferences` is among the tools and you have to ask which list, call it once and offer its `watchlist` first. Never change that list because it is saved: the user names the list. Its `answerLength` and `wording` never shorten a preview, a question or a report. When the tool is missing or its call fails, go on without it and do not mention it.
+If `get_preferences` is available and you must ask which list, call it once and offer its `watchlist` first. Never edit a list just because it is saved; the user must name it. `answerLength` and `wording` never shorten a preview, question, or report. If missing or failing, go on without mentioning it.
 
 ## What it cannot do
 
-Deleting a list, or changing the order of the lists, is done on https://owlmastery.com/lists, and a portfolio on the Portfolio page. Favorites cannot be renamed. A list holds 100 tickers at most, and its name 24 characters.
+Delete or reorder lists on https://owlmastery.com/lists; manage portfolios on the Portfolio page. Favorites cannot be renamed. Limits: 100 tickers per list, 24 characters per name.
 
 ## When the tools are missing or a call fails
 
-- **`list_watchlists` is there and `change_watchlist` is not**, after you looked up both by name when the client loads tools on demand. This connection only reads. The user can make the change on https://owlmastery.com/lists. To allow changes, they disconnect the app under Profile, Connected apps, connect it again as in `references/connect.md`, and tick the box that lets it change their lists. An API key cannot change lists.
-- **No Owl Mastery tool after that lookup, or a 401.** Owl Mastery is not connected. Call its `authenticate` tool if the client offers one, otherwise give the steps for the user's client from `references/connect.md` and link https://owlmastery.com/connect. Say which box to tick to allow changes.
+- **`list_watchlists` exists, `change_watchlist` does not** (after looking up both by name if tools load on demand). Connection is read-only. They can edit on https://owlmastery.com/lists, or allow changes by disconnecting under Profile > Connected apps, reconnecting via `references/connect.md`, and ticking the box to allow list changes. API keys cannot change lists.
+- **No Owl Mastery tool after lookup, or 401.** Not connected. Call `authenticate` if offered; otherwise give the client's steps from `references/connect.md` and link https://owlmastery.com/connect. In either case, say which box to tick for changes.
 - **`PRO_REQUIRED`.** Give the pricing link from the error and stop.
-- **429, a timeout, or "something went wrong".** Wait a second and retry that call once, with the same code for `apply_watchlist_change`: a change is never saved twice. If `apply_watchlist_change` fails again, say you do not know whether the change was saved, link https://owlmastery.com/lists to check, and stop. If another call fails again, say that nothing was saved, and stop.
+- **429, timeout, or "something went wrong".** Wait 1 second and retry once (reuse the same code for `apply_watchlist_change`; changes never save twice). If `apply_watchlist_change` fails again, say you do not know if it saved, link https://owlmastery.com/lists to check, and stop. If another call fails again, say nothing was saved and stop.
 - **Any other error.** Nothing was saved. Do what the message says.

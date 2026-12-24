@@ -9,13 +9,13 @@ These tools read one daily snapshot, built after the US close. Nothing changes w
 
 ## Pick the lists
 
-Call `list_watchlists` first, and `get_preferences` beside it when it is among the tools. When the lists hold more than 300 tickers, its error names each with its id and count: pick from those, then call it once per list with its id as `watchlist`, such as `id:4`.
+Call `list_watchlists` first, plus `get_preferences` if available. Over 300 tickers, the error names each list's id and count: pick from those and call once per list with its id as `watchlist` (e.g., `id:4`).
 
-- **The user names lists:** brief those. Match names loosely; case does not matter.
-- **They ask for all:** brief every list that has tickers: Favorites (`isDefault` true), then portfolios (`portfolio` true), then the others in the order returned.
-- **They name none and saved a list in their preferences:** brief that one. If it is gone or empty, say so and go on as if none were saved.
-- **They name none, saved none, and one list has tickers:** brief it without asking. **None has:** brief the market alone and say in one line that there is no list to brief.
-- **They name none, saved none, and several have tickers, or a name matches no list or more than one:** ask which to brief before you call anything else. Give each list's name and ticker count, and offer all of them as one choice. Use the client's question tool when it has one.
+- **Named lists:** brief them (match loosely, case-insensitive).
+- **All lists:** brief every non-empty list: Favorites (`isDefault` true), then portfolios (`portfolio` true), then others in returned order.
+- **None named, one saved in preferences:** brief it. If gone or empty, say so and treat as unsaved.
+- **None named, none saved, one non-empty list:** brief it without asking. **None non-empty:** brief the market alone and say in one line there is no list to brief.
+- **None named, none saved, several non-empty, or a name matches none or more than one:** ask which before other calls. Give each name and ticker count, offer all as one choice, and use the client's question tool if available.
 
 ## Gather
 
@@ -30,30 +30,30 @@ Brief at most 50 tickers. With more, brief the first 50 in list order, name ever
 
 ## Write the brief
 
-Give the session date once, at the top, when every `asOf` and `gamma.date` is the same. Otherwise put its own date next to each part or ticker from another session, and say whether its close or only its levels are older (`gamma.stale`). Then, in this order:
+Give the session date once at the top if every `asOf` and `gamma.date` matches. Otherwise date each off-session part or ticker and say whether its close or only levels are older (`gamma.stale`). Then, in order:
 
-1. **Market.** Breadth (how many stocks rose, fell or stayed flat), the indexes' moves, two or three named movers, and on `1d` the 52-week highs and lows. With another range, say that the gamma counts and the watchlist's changes are of the last session alone.
-2. **Gamma.** The share of tickers with levels that closed below their HVL, as "N of M", from `market.below` and `market.withGamma`, and the counts above call resistance and below put support. Name the two sectors with the largest share, `below` of `withGamma`. Leave out a sector whose `withGamma` is 0.
+1. **Market.** Breadth (rose, fell, flat counts), index moves, two or three named movers, and 52-week highs/lows on `1d`. For other ranges, say gamma counts and watchlist changes cover the last session only.
+2. **Gamma.** Share of tickers with levels that closed below HVL as "N of M" (`market.below` of `market.withGamma`), plus counts above call resistance and below put support. Name the two sectors with the highest `below` of `withGamma` share; omit sectors where `withGamma` is 0.
 3. **Sectors.** The two that led and the two that lagged, by `avgPct`.
-4. **Watchlists.** In `gamma.distances`, flag a ticker when `callResistance`, `hvl` or `putSupport` is within 1% either way, `callResistance` is below 0, or `putSupport` is above 0.
-   - **15 tickers or fewer:** one table: symbol, its lists when more than one is briefed, close, change in percent, above, below or at the HVL (`gamma.regime`), and the nearest level with its distance. Mark the flagged tickers.
-   - **More than 15:** one line per list, such as "Semis (8 tickers): 5 below the HVL, 2 flagged, best NVDA +3.1%, worst AMD −2.0%". Then one table of the flagged tickers only, with their lists.
-   - Take the best and the worst only from quotes of the same session. List a ticker with an older close apart, with its date.
-   - A ticker on several lists has one row in a table. A null `close` is no quote, a null `gamma` no levels, and a `notFound` symbol no data: say so, never guess.
-   - End with the names of the lists briefed, and say the user can name a list to brief only that one.
+4. **Watchlists.** In `gamma.distances`, flag tickers with `callResistance`, `hvl`, or `putSupport` within 1% either way, `callResistance` below 0, or `putSupport` above 0.
+   - **15 or fewer:** one table: symbol, lists (if multiple briefed), close, % change, above/below/at HVL (`gamma.regime`), nearest level and distance. Mark flagged tickers.
+   - **Over 15:** one line per list, e.g. "Semis (8 tickers): 5 below the HVL, 2 flagged, best NVDA +3.1%, worst AMD −2.0%". Then one table of flagged tickers only, with their lists.
+   - Pick best and worst only from same-session quotes. List older-close tickers separately with their dates.
+   - Give multi-list tickers one table row. Null `close` = no quote, null `gamma` = no levels, `notFound` = no data: say so, never guess.
+   - End by naming briefed lists and saying the user can name one to brief alone.
 5. **Links.** The `url` of each page the answers gave.
 
-Keep the text outside the tables under about 250 words. The lists are private: report only what the brief needs. If the brief leans on it, say once that below the HVL dealer hedging is assumed to go with moves, which may mean larger ones, and above it to lean against them, and that neither side says where price goes next. End with one sentence: the brief describes the last session from a daily snapshot, is educational information, not investment advice, and does not predict the next session. Never recommend a trade, an entry, a stop or a target.
+Keep non-table text under about 250 words. Lists are private: report only what the brief needs. If used, say once that below HVL dealer hedging is assumed to go with moves (may mean larger ones), above HVL to lean against them, and neither says where price goes next. End with one sentence: the brief covers the last session from a daily snapshot, is educational information, not investment advice, and does not predict the next session. Never recommend a trade, entry, stop, or target.
 
 ## Follow the saved preferences
 
-When `get_preferences` is among the tools, call it once in a conversation, beside your first call. It does not count toward any limit on calls in this skill. What the user says in the chat comes first, and a null means they chose nothing.
+If `get_preferences` is available, call it once per conversation beside your first call; it counts toward no skill limit. Chat instructions override it; null means no choice. If missing or failing, continue without mentioning it.
 
-- **`watchlist`:** the list to brief when the user names none. Say which one you used.
-- **`answerLength`:** for `short`, keep the four parts, with one or two lines each and only the flagged tickers in the table. For `full`, write the brief as this skill describes.
-- **`wording`:** for `plain`, use everyday words and explain each market term the first time, in a few words when the answer is short. For `expert`, use the terms without explaining them.
+- **`watchlist`:** list to brief if unnamed. Say which you used.
+- **`answerLength`:** `short`: keep all four parts, one or two lines each, flagged tickers only in the table. `full`: write the brief as this skill describes.
+- **`wording`:** `plain`: everyday words, explaining each market term on first use (briefly if short). `expert`: use terms without explaining.
 
-No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. When the tool is missing or its call fails, go on without it and do not mention it. The user changes these on their Owl Mastery profile page, not here.
+No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. When the user asks to change a preference, call `update_preferences` with only that and give its `message`. Without that tool, link https://owlmastery.com/profile.
 
 ## When the server is older than this skill
 
@@ -66,8 +66,8 @@ When an answer lacks a field below (missing, not null), or a tool or input is mi
 
 Never fill a gap with an estimate or another data source.
 
-- **No Owl Mastery tool in this session.** If the client loads tools on demand, look up `get_ticker_levels` by name first. If it is still missing, Owl Mastery is not connected. Call its `authenticate` tool if the client offers one. Otherwise give the steps for the user's client from `references/connect.md` in two or three sentences, and link https://owlmastery.com/connect. Answer once the tools appear. If they do not, the user asks again in a new conversation.
-- **401 or unauthorized.** There is no valid sign-in. Start one the same way, without the lookup.
-- **`PRO_REQUIRED`.** Owl Mastery Pro is not active on the account, and the connection is fine. Do not retry, call another Owl Mastery tool or start a sign-in. Give the pricing link from the error, and say the tools work again as soon as Pro is on.
-- **429, a timeout, or "something went wrong".** Wait a second and retry once. If it fails again, say the server failed, report what the other calls returned, and stop.
+- **No Owl Mastery tool in this session.** If the client loads tools on demand, look up `get_ticker_levels` by name first. If still missing, Owl Mastery is disconnected: call `authenticate` if offered, else give the client's steps from `references/connect.md` in two or three sentences and link https://owlmastery.com/connect. Answer once tools appear; else the user asks again in a new conversation.
+- **401 or unauthorized.** No valid sign-in. Start one the same way, without the lookup.
+- **`PRO_REQUIRED`.** Connection is fine, but Owl Mastery Pro is inactive. Do not retry, call another Owl Mastery tool, or start a sign-in. Give the error's pricing link and say tools resume once Pro is on.
+- **429, a timeout, or "something went wrong".** Wait a second, retry once. If it fails again, say the server failed, report other calls' results, and stop.
 - **Any other tool error.** Do what it says to try next, once. When one part of the brief fails, write the other parts and say which one is missing.

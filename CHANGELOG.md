@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.1 (2026-12-24)
+
+- New skill `config`: shows your settings and changes them. You can also just ask, such as "stop suggesting" or "no charts".
+- Answers on levels, Greeks, screens and the market can end with three numbered questions to ask next. Reply with a number, or turn them off.
+- New settings: charts on or off, and how far ahead odds and expected moves look.
+- "Should I buy?" gets the levels, without a list of what to weigh.
+- Shorter skills with the same rules.
+
 ## 0.12.0 (2026-12-24)
 
 - Questions about one option contract, its price, implied volatility or open interest, go to the `greeks` skill.

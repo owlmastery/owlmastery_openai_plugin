@@ -1,0 +1,5 @@
+interface:
+  display_name: "Owl Mastery settings"
+  short_description: "Suggestions, charts, length and words"
+policy:
+  allow_implicit_invocation: false
