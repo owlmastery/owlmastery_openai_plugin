@@ -41,11 +41,14 @@ Run `codex mcp list`. The `owlmastery` row shows `enabled` under Status, and `No
 - **Skill `brief`.** One brief of the last session, or of the past week: SPX and NDX against their levels, the market, how much of it closed below its HVL, the leading and lagging sectors, and where your watchlists' tickers closed against their levels. Name one or more lists, or say all of them. With none named it takes your default list or your only list, else it asks which, with each list's name and ticker count. Over 15 tickers it gives a line per list and a table of the names at a level. It also gives you a text to paste into a scheduled task. A scheduled run asks nothing: it takes the list you named, else your default list, Favorites or the first list with tickers, and never another list in place of one you named. With a server that lacks the list card, it briefs up to 50 tickers.
 - **Skill `lists`.** Creates or renames a watchlist, or adds or removes tickers, with `change_watchlist` (a preview) and `apply_watchlist_change` (the save). It saves a change only after you confirm its preview. Deleting a list and changing the order of lists are done on owlmastery.com, and the skill links the page. Both tools exist only on a connection you allowed to change your lists. Codex can also ask before a tool that writes; do not set it to always allow `apply_watchlist_change`.
 - **Skill `learn`.** Explains a term in Owl Mastery's own words, shows it on one real ticker and links its Learn guide. A lesson adds three questions with their answers; a quiz waits for yours. It also answers the question that the **Explain this** button on a chart card sends to the chat. The definitions ship with the plugin, so an explanation works before you connect.
+- **Skill `memory`.** Keeps short notes about your trading, such as "I mostly trade weekly SPX options", in your Owl Mastery account, where every AI app you connect reads them. It lists them, changes one or forgets them. Codex also opens it when you say "remember that…" about your trading.
 - **Skill `start`.** A short tour after you install: it checks the sign-in, says what the data is, asks whether you are new to this, invest in stocks or trade options, and shows one example and three questions to try.
 
 **Your settings.** Suggested next questions, charts on or off, short or full answers, plain or expert words, how far ahead odds look, and a default list. Change them with the `config` skill (`$config`, or pick it with `/skills`), by asking in the chat ("stop suggesting"), or under **Answers in AI apps** on your Owl Mastery profile page. They are saved in your account, so every connected app follows them. What you ask in the chat comes first.
 
-The server has twenty-five read-only tools for Codex, and `update_preferences`, which saves your answer settings. A newer server adds two, the last two rows of the table. The server describes their inputs itself, so the skills name the tools and leave the schemas out. A plugin update can arrive before the server's: each skill says what to do when a tool, an input or a field it names is not there yet.
+**Your memory.** Short notes about your trading that every AI app you connect can read. Say "remember that…" or "what does Owl Mastery remember about me?", or open the `memory` skill (`$memory`, or pick it with `/skills`), or open **Memory in AI apps** on your Owl Mastery profile page. They are saved in your account, apart from the memory of Claude, ChatGPT or Codex, and each app asks or tells you what it saves.
+
+The server has twenty-five read-only tools for Codex, `update_preferences`, which saves your answer settings, and `update_memory`, which saves your notes. A newer server adds two, the last two rows of the table. The server describes their inputs itself, so the skills name the tools and leave the schemas out. A plugin update can arrive before the server's: each skill says what to do when a tool, an input or a field it names is not there yet.
 
 | Tool | Answers |
 | --- | --- |
@@ -61,8 +64,9 @@ The server has twenty-five read-only tools for Codex, and `update_preferences`, 
 | `compare_volatility` | Implied volatility, implied moves over 5 and 21 sessions and the IV rank of 1 to 10 tickers, one row each. |
 | `get_market_overview` | Breadth, indexes, gainers and losers over a range. |
 | `get_sectors` | Sector moves over a range, and the stocks of one sector. |
-| `get_preferences` | How you want answers, as saved in your account. |
-| `update_preferences` | Saves how you want answers, when you ask for a change. The only tool in this table that writes. |
+| `get_preferences` | How you want answers and your notes, as saved in your account. |
+| `update_preferences` | Saves how you want answers, when you ask for a change. |
+| `update_memory` | Saves, changes or forgets your notes, when you ask. This and `update_preferences` are the only tools in this table that write. |
 | `list_watchlists` | Your watchlists, or one of them, with each ticker's latest close and change. |
 | `screen_tickers` | The stocks on one daily screen, such as negative gamma or RSI oversold, or on up to three at once, in the market, one sector or one of your watchlists. |
 | `get_market_gamma` | How many stocks closed above, below or at their HVL, above call resistance and below put support, for the market and each sector. |
@@ -163,6 +167,7 @@ plugins/owlmastery/
   skills/learn/                     SKILL.md, references/terms.md (generated) and references/connect.md
   skills/start/                     SKILL.md and references/connect.md
   skills/config/                    SKILL.md and agents/openai.yaml, opened only by $config
+  skills/memory/                    SKILL.md
   LICENSE                           the same license, shipped with the plugin
 CHANGELOG.md                        what each version changed
 LICENSE                             proprietary, all rights reserved

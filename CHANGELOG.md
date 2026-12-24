@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.2 (2026-12-24)
+
+- New skill `memory`: say "remember that I mostly trade weekly SPX options" and every AI app you connect can read it. Ask what Owl Mastery remembers about you, change a note, or forget one or all. Forgetting everything asks for a yes first.
+- A note is saved only when you ask, and the answer repeats the words saved. It holds up to 20 notes of 160 characters, and no passwords or links. See them on your profile page under **Memory in AI apps**.
+- On a server without `update_memory`, the skill links the profile page.
+
 ## 0.13.1 (2026-12-24)
 
 - "Shorter" or "no chart" changes only that answer. Say "always short" or "stop suggesting" to save it for every app.
