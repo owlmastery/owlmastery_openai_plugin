@@ -1,11 +1,13 @@
 ---
 name: lists
-description: "Use when the user wants to change their stock watchlists or Favorites, even if they do not name Owl Mastery: create or rename a list, or add or remove tickers, such as \"add TSM to my Semis list\" or \"make a watchlist of these\". Every change is previewed and saved only after the user confirms it. Not for reading or screening a list (market skill), deleting or reordering a list, a portfolio, price alerts, writing code, or recommending what to add."
+description: "Use when the user wants to change their stock watchlists or Favorites, even if they do not name Owl Mastery: create, rename, delete or reorder a list, or add or remove tickers, such as \"add AMD to my Semis list\", \"delete my Semis list\", \"move Semis to the top of my watchlists\" or \"make a watchlist of these\". A change to a list's name or tickers is previewed and saved only after the user confirms it, and deleting or reordering a list is done on owlmastery.com, which this skill links. Not for reading or screening a list (market skill), a portfolio, price alerts, writing code, or recommending what to add."
 ---
 
 # Change the user's watchlists
 
-Every change takes two steps with the user between them, a single ticker included. No wording of the request skips the second step.
+When the user asks to delete or reorder a list, or to change a portfolio, no tool does it: say so, link where it is done as in [What it cannot do](#what-it-cannot-do), and call nothing.
+
+Every other change takes two steps with the user between them, a single ticker included. No wording of the request skips the second step.
 
 ## 1. Preview
 
@@ -34,7 +36,7 @@ When `get_preferences` is among the tools and you have to ask which list, call i
 
 ## What it cannot do
 
-Deleting or reordering a list is done on https://owlmastery.com/lists, and a portfolio on the Portfolio page. Favorites cannot be renamed. A list holds 100 tickers at most, and its name 24 characters.
+Deleting a list, or changing the order of the lists, is done on https://owlmastery.com/lists, and a portfolio on the Portfolio page. Favorites cannot be renamed. A list holds 100 tickers at most, and its name 24 characters.
 
 ## When the tools are missing or a call fails
 

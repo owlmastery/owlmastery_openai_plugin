@@ -21,7 +21,7 @@ Start with what the term tells the reader, in one sentence. Then the definition,
 
 ## Show it on one ticker
 
-Use the ticker the user names, or SPX. When Owl Mastery does not have the one they name, say so and use SPX. Call `search_tickers` first for a company name. Make one data call, and at most one `show_` call when the picture is the explanation:
+Use the ticker the user names, or SPX. When Owl Mastery does not have the one they name, such as an ETF, say so and use SPX. Call `search_tickers` first for a company name. Make one data call, and at most one `show_` call when the picture is the explanation:
 
 | The term is about | Call |
 | --- | --- |
@@ -31,6 +31,7 @@ Use the ticker the user names, or SPX. When Owl Mastery does not have the one th
 | IV rank or percentile, skew, the term structure | `get_volatility` |
 | Vanna, charm, delta or another exposure | `get_greek_exposure` with `strikes` 1 and `expirations` 1 |
 | Delta, gamma, theta, vega or rho of one option, moneyness | `get_contract_greeks` |
+| Open interest, max pain, the put/call ratio by open interest | `get_open_interest`, and one expiration's `maxPain` with its date. Where the file says Owl Mastery does not compute the number, leave that sentence out when the tool answers it |
 | The odds of a price | `show_probability` with the price the user named. Without one, `get_ticker_levels` first, and a price near its close |
 
 Take one or two numbers from the answer and read them aloud, as in "AAPL closed at 344 and its HVL is 335, so it closed on the calmer side". Give the session date and the `url`. Read these with care:
@@ -40,7 +41,7 @@ Take one or two numbers from the answer and read them aloud, as in "AAPL closed 
 - **Volatilities** are yearly fractions: 0.25 is 25%.
 - **Greeks of one contract** are per share, and theta and charm per day.
 
-A null is a number Owl Mastery does not have, never 0. When there is no number for the term, as for max pain or a put/call ratio, or the call fails, explain without an example and say so. Never make one up, and do not swap in another number.
+A null is a number Owl Mastery does not have, never 0. When there is no number for the term, or the call fails, explain without an example and say so. Never make one up, and do not swap in another number.
 
 ## Link the guide
 

@@ -15,7 +15,7 @@ If they only asked whether it is connected, answer that and stop.
 
 ## 2. Say what it is
 
-Two sentences, in your own words: Owl Mastery shows where options positioning may slow or speed up a stock's moves, for US stocks and the main indexes, with volatility, Greeks and market data. The numbers are one snapshot after each US close, so nothing is live, and they are educational information, not investment advice.
+Two sentences, in your own words: Owl Mastery shows where options positioning may slow or speed up a stock's moves, for US stocks and the main indexes, not ETFs, with volatility, Greeks and market data. The numbers are one snapshot after each US close, so nothing is live, and they are educational information, not investment advice.
 
 ## 3. Ask one question
 
@@ -30,6 +30,8 @@ One call, the session date, the `url`, and two or three sentences on what the nu
 | New to this | `get_ticker_levels` for SPX | The close, whether it is above or below the HVL, and what that may mean for the size of its moves. Explain the HVL in the same sentence |
 | A stock investor | `get_market_overview` | How many stocks rose and fell, and the indexes |
 | An options trader | `show_gamma_chart` for SPX | The regime, call resistance, HVL and put support, with their distance from the close |
+
+In a terminal no chart is drawn: the answer has the numbers and the link. Say so there, once, and give both.
 
 ## 5. Give three questions to try
 

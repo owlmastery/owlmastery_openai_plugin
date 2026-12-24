@@ -20,6 +20,8 @@ From `get_greek_exposure` and `get_greek_history`. All are in dollars.
 
 **The dealer assumption.** Every exposure but DEX assumes dealers are long every call and short every put. Open interest does not show who holds each side, so this is a model, not an observation.
 
+**`iv30`.** The implied volatility of the listed expiry nearest 30 trading days, a yearly fraction. `get_volatility` and `compare_volatility` have another `iv30`, interpolated to 30 calendar days. The two differ, so never give one for the other.
+
 **Sums.** `otherStrikes` sums the strikes not listed and can hold most of the exposure. Its `vex` and `cex` leave out strikes far from spot that lack a call or put value. `later` is null when no expiry is left out.
 
 ## Contract Greeks
@@ -50,6 +52,20 @@ From `get_contract_greeks`, and one Greek at a time from `get_greek_term`. Each 
 - **`atm`** is the call and the put at the strike nearest the forward, or nearest spot without one. `atm` and `delta25` are read over every stored strike, so they can lie outside `lo` and `hi`.
 - **`delta25`** is the call at a delta of 0.25 and the put at -0.25, read between the two listed strikes around it, so its strike can lie between two listed ones. A side is null when those strikes are more than 0.2 of delta apart. Vanna, charm, vomma and ultima cross zero next to the forward, so read them here and not at the money.
 - **`listed` and `listedLater`.** `listed` has the first 80 expirations, nearest first, and `listedLater` counts the ones after them. An expiration in `listed` has its contracts in `chains` only when the call asked for it or the server picked it.
+
+## Open interest
+
+From `get_open_interest`, in contracts, on the latest valued session.
+
+| Field | What it means |
+| --- | --- |
+| `callOI`, `putOI` | The open calls and puts, of one strike, one expiration or the ticker. |
+| `putCallRatio` | `putOI` over `callOI`. Null without calls. Sites that divide volumes show another number. |
+| `maxPain` | The listed strike where the options of that expiration would be worth the least in total at expiration, from open interest alone. A tie gives the lower strike. |
+| `missing` | Open interest figures the chain lacks for that expiration. With any, its `putCallRatio` and `maxPain` are null. In `totals`, the contracts that the sums and the ratio leave out, so both are partial. |
+| `root` | SPX and SPXW are apart, also on the same date. |
+
+Open interest does not show who bought and who sold, so a high ratio does not say the market is bearish, and price need not move toward max pain.
 
 ## Missing numbers
 

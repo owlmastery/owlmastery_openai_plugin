@@ -1,6 +1,6 @@
 {
   "name": "owlmastery",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Connects Codex to the Owl Mastery MCP server and teaches it to read gamma levels, option Greeks, implied volatility and market data.",
   "author": {
     "name": "Owl Mastery",

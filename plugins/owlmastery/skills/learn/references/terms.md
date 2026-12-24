@@ -212,7 +212,7 @@ Guide: [Option Greeks: delta, gamma, vega and theta](https://owlmastery.com/lear
 
 ## Max pain
 
-Max pain is the strike at which the calls and puts of one expiry would be worth the least in total at expiration, computed from open interest and intrinsic value. Some traders expect price to drift toward it as expiry nears. Owl Mastery does not compute max pain. Its gamma levels weight open interest by gamma instead.
+Max pain is the strike at which the calls and puts of one expiry would be worth the least in total at expiration, computed from open interest and intrinsic value. Some traders expect price to drift toward it as expiry nears. Owl Mastery's site does not show max pain; its gamma levels weight open interest by gamma instead. An AI app connected to Owl Mastery can read the max pain of each expiration, with the tool get_open_interest.
 
 Guide: [What is max pain in options?](https://owlmastery.com/learn/max-pain)
 
@@ -296,7 +296,7 @@ Guide: [Call wall and put wall explained](https://owlmastery.com/learn/call-wall
 
 ## Put/call ratio
 
-The put/call ratio divides the puts traded in a session by the calls traded, or put open interest by call open interest. A reading above 1 means more puts than calls. Traders often read a high ratio as hedging or bearish bets. Volume and open interest do not show who bought and who sold, so each put in the count can be a purchase or a sale. Owl Mastery does not compute a put/call ratio. Its gamma exposure weights each strike's open interest by gamma instead.
+The put/call ratio divides the puts traded in a session by the calls traded, or put open interest by call open interest. A reading above 1 means more puts than calls. Traders often read a high ratio as hedging or bearish bets. Volume and open interest do not show who bought and who sold, so each put in the count can be a purchase or a sale. Owl Mastery's site does not show a put/call ratio; its gamma exposure weights each strike's open interest by gamma instead. An AI app connected to Owl Mastery can read the open interest ratio of a ticker and of each expiration, with the tool get_open_interest.
 
 Guide: [What is the put/call ratio in options?](https://owlmastery.com/learn/put-call-ratio)
 
