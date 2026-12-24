@@ -13,10 +13,11 @@ Call only the tools whose answer the user asked for. Which stocks in the market 
 
 - **`get_market_overview`** for how the market did. For this week or month pass `1w` or `1m`, call it the past week or month and give any `from` date: it runs back from the latest session, not from Monday or the 1st. No tool has week or month to date: say so when asked.
 - **`get_sectors`** for which sectors led or lagged, over the same ranges. `sector` lists one sector's stocks, by its GICS name: tech is Information Technology, banks are Financials and healthcare is Health Care. While the answer has `nextOffset`, more stocks follow: for all, the worst or a missing one, call again with it as `offset`.
-- **`list_watchlists`** for the user's lists, Favorites or portfolio. Call it without arguments. Over 300 tickers, the error names each list with its id and count: pick from those, one per call as `watchlist`, such as `id:4`.
+- **`list_watchlists`** for the user's lists, Favorites or portfolio. Call it without arguments, and `get_preferences` beside it when the user names no list. Over 300 tickers, the error names each list with its id and count: pick from those, one per call as `watchlist`, such as `id:4`.
   - The user names a list: answer for that one only. They ask about all: answer for each, grouped by list.
-  - They name none and one list has tickers: use it without asking.
-  - They name none and several have tickers, or the name matches no list or more than one: ask which. Give each list's name and ticker count, and offer all of them as one choice. Use the client's question tool when it has one.
+  - They name none and saved one in their preferences: use that one. If it is gone or empty, say so and go on as if none were saved.
+  - They name none, saved none, and one list has tickers: use it without asking.
+  - They name none, saved none, and several have tickers, or the name matches no list or more than one: ask which. Give each list's name and ticker count, and offer all of them as one choice. Use the client's question tool when it has one.
 - **`screen_tickers`** with `watchlist` for which names of a list meet a condition.
 - **`get_ticker_levels`** for the levels of a list's tickers, or of movers the user wants to go deeper on, up to 10 symbols per call, so read a longer list in batches.
 
@@ -33,13 +34,23 @@ When all the dates are the same, give the date once. When they differ, date each
 
 ## Check a watchlist against its levels
 
-When the user asks which of their names meet a condition, such as below the HVL, make one `screen_tickers` call per list, with the condition as `screen`, a second or third in `also`, `limit` 50, and the list as `watchlist`: `id:4` when `list_watchlists` gave `id` 4, else the name as the user gave it, without calling `list_watchlists` first. Answer with a table of the `rows`: the close, the `level` and its distance in percent (`value`), or the screen's own figure, such as the RSI or half the 1-day range. Give the count as `matched` of `covered`, and name the `notCovered` tickers, which lack the data. When `matched` is more than the `rows`, say how many matched and how many you show. Only when the user asks for all, read every ticker of the list with `get_ticker_levels`.
+When the user asks which of their names meet a condition, such as below the HVL, make one `screen_tickers` call per list, with the condition as `screen`, a second or third in `also`, `limit` 50, and the list as `watchlist`: `id:4` when `list_watchlists` gave `id` 4, else the name as the user gave it, without calling `list_watchlists` first. When they name none, use the list saved in `get_preferences`, by its id, and say so. Answer with a table of the `rows`: the close, the `level` and its distance in percent (`value`), or the screen's own figure, such as the RSI or half the 1-day range. Give the count as `matched` of `covered`, and name the `notCovered` tickers, which lack the data. When `matched` is more than the `rows`, say how many matched and how many you show. Only when the user asks for all, read every ticker of the list with `get_ticker_levels`.
 
 For how a list sits against all its levels, use `get_ticker_levels` with `gamma.regime` and `gamma.distances`, each symbol once.
 
 ## Write the answer
 
 For the market, lead with the breadth and the indexes, then the sectors that led and lagged, then a few named movers. For a watchlist, lead with each ticker's close and change, or the table of matches. Give each percent with its range, and the `url` of each answer, its page on owlmastery.com. Say that this is a daily snapshot of what already happened: educational information, not investment advice, and no prediction of the next session.
+
+## Follow the saved preferences
+
+When `get_preferences` is among the tools, call it once in a conversation, beside your first call. It does not count toward any limit on calls in this skill. What the user says in the chat comes first, and a null means they chose nothing.
+
+- **`watchlist`:** the list to read when the user says "my list" or "my watchlist" and names none. Say which one you used.
+- **`answerLength`:** for `short`, give the figures asked for and one sentence on what they mean, with the date and the link. For `full`, answer as this skill describes.
+- **`wording`:** for `plain`, use everyday words and explain each market term the first time, in a few words when the answer is short. For `expert`, use the terms without explaining them.
+
+No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. When the tool is missing or its call fails, go on without it and do not mention it. The user changes these on their Owl Mastery profile page, not here.
 
 ## When the server is older than this skill
 

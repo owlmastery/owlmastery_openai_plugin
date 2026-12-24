@@ -9,12 +9,13 @@ These tools read one daily snapshot, built after the US close. Nothing changes w
 
 ## Pick the lists
 
-Call `list_watchlists` first. When the lists hold more than 300 tickers, its error names each with its id and count: pick from those, then call it once per list with its id as `watchlist`, such as `id:4`.
+Call `list_watchlists` first, and `get_preferences` beside it when it is among the tools. When the lists hold more than 300 tickers, its error names each with its id and count: pick from those, then call it once per list with its id as `watchlist`, such as `id:4`.
 
 - **The user names lists:** brief those. Match names loosely; case does not matter.
 - **They ask for all:** brief every list that has tickers: Favorites (`isDefault` true), then portfolios (`portfolio` true), then the others in the order returned.
-- **They name none and one list has tickers:** brief it without asking. **None has:** brief the market alone and say in one line that there is no list to brief.
-- **They name none and several have tickers, or a name matches no list or more than one:** ask which to brief before you call anything else. Give each list's name and ticker count, and offer all of them as one choice. Use the client's question tool when it has one.
+- **They name none and saved a list in their preferences:** brief that one. If it is gone or empty, say so and go on as if none were saved.
+- **They name none, saved none, and one list has tickers:** brief it without asking. **None has:** brief the market alone and say in one line that there is no list to brief.
+- **They name none, saved none, and several have tickers, or a name matches no list or more than one:** ask which to brief before you call anything else. Give each list's name and ticker count, and offer all of them as one choice. Use the client's question tool when it has one.
 
 ## Gather
 
@@ -43,6 +44,16 @@ Give the session date once, at the top, when every `asOf` and `gamma.date` is th
 5. **Links.** The `url` of each page the answers gave.
 
 Keep the text outside the tables under about 250 words. The lists are private: report only what the brief needs. If the brief leans on it, say once that below the HVL dealer hedging is assumed to go with moves, which may mean larger ones, and above it to lean against them, and that neither side says where price goes next. End with one sentence: the brief describes the last session from a daily snapshot, is educational information, not investment advice, and does not predict the next session. Never recommend a trade, an entry, a stop or a target.
+
+## Follow the saved preferences
+
+When `get_preferences` is among the tools, call it once in a conversation, beside your first call. It does not count toward any limit on calls in this skill. What the user says in the chat comes first, and a null means they chose nothing.
+
+- **`watchlist`:** the list to brief when the user names none. Say which one you used.
+- **`answerLength`:** for `short`, keep the four parts, with one or two lines each and only the flagged tickers in the table. For `full`, write the brief as this skill describes.
+- **`wording`:** for `plain`, use everyday words and explain each market term the first time, in a few words when the answer is short. For `expert`, use the terms without explaining them.
+
+No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. When the tool is missing or its call fails, go on without it and do not mention it. The user changes these on their Owl Mastery profile page, not here.
 
 ## When the server is older than this skill
 

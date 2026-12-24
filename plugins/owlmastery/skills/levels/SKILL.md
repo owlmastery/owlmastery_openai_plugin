@@ -1,6 +1,6 @@
 ---
 name: levels
-description: "Use when the user names a US stock, company, ETF or index, such as NVDA, SPY or SPX, or a few to compare, and asks for its key or gamma levels, gamma regime, call wall, put wall, call resistance, put support, gamma flip, zero gamma, HVL, latest GEX, 0DTE levels, whether it is in negative gamma or dealers are long or short gamma, its price or how it did over a period, implied volatility (IV), IV rank, skew, expected or implied move or range, the odds it hits or closes above, below or between prices, or how its gamma exposure changed, or wants one of these charted. Not for which stocks meet a condition (use the screen skill), the market, sectors or watchlists (market skill), a daily brief (brief skill), vanna, charm, delta exposure, what dealers would trade if volatility falls or as time passes, or an option contract's delta, gamma, theta or vega (greeks skill), writing code, or recommending a trade. Reads Owl Mastery's daily data, even if the user does not name it."
+description: "Use when the user names a US stock, company, ETF or index, such as NVDA or SPX, or a few to compare, and asks for its key or gamma levels, gamma regime, call wall, put wall, call resistance, put support, gamma flip, zero gamma, HVL, latest GEX, 0DTE levels, whether it is in negative gamma or dealers are long or short gamma, its price or how it did over a period, implied volatility (IV), IV rank, skew, expected or implied move or range, the odds it hits or closes above, below or between prices, or how its gamma exposure changed, or wants one of these charted. Not for what a term means or \"Explain this point\" (learn skill), which stocks meet a condition (screen skill), the market, sectors or watchlists (market skill), a daily brief (brief skill), vanna, charm, delta exposure, what dealers would trade if volatility falls or as time passes, or an option contract's delta, gamma, theta or vega (greeks skill), writing code, or recommending a trade. Reads Owl Mastery's daily data, even if the user does not name it."
 ---
 
 # Read a ticker's levels
@@ -90,6 +90,15 @@ Answer with one table, ranked only by what the user asked. Give the session date
 Give the ticker, its close and the session date, then what the user asked for in a short table or list: for levels, with the distances, the regime and the 1-day range. Add the `url` of each answer, its page on owlmastery.com. When the answer leans on the levels, add one sentence of limits, such as that open interest is counted once a day and hedging is one force among many.
 
 Use the site's wording: levels "may" slow a move, hedging "tends to" damp or add to it. The numbers are educational information, not investment advice. If the user asks whether to buy or sell, say the tools show levels and not forecasts. Never recommend a trade, an entry, a stop or a target, or present a level as a place to buy, sell or exit.
+
+## Follow the saved preferences
+
+When `get_preferences` is among the tools, call it once in a conversation, beside your first call. It does not count toward any limit on calls in this skill. What the user says in the chat comes first, and a null means they chose nothing.
+
+- **`answerLength`:** for `short`, give the figures asked for and one sentence on what they mean, with the date and the link. For `full`, answer as this skill describes.
+- **`wording`:** for `plain`, use everyday words and explain each market term the first time, in a few words when the answer is short. For `expert`, use the terms without explaining them.
+
+No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. When the tool is missing or its call fails, go on without it and do not mention it. The user changes these on their Owl Mastery profile page, not here.
 
 ## When the server is older than this skill
 

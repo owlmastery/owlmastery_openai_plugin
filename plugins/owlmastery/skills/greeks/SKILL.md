@@ -1,6 +1,6 @@
 ---
 name: greeks
-description: "Use when the user names a US stock, ETF or index and asks about vanna, charm or delta exposure (VEX, CEX, DEX), speed, zomma or color exposure, what dealers have to buy or sell if volatility (vol, IV) falls or rises or as time passes, how these changed, gamma on a past date, which strikes or expiries hold the most gamma exposure in the whole chain, or the Greeks of an option contract: the delta, gamma, theta, vega or rho of a call or put, or one of them by expiry, such as vega by expiry. Not for gamma levels, the latest total GEX, call wall, put wall, implied volatility or expected moves (use the levels skill), market-wide questions (market skill), screens (screen skill), a daily brief (brief skill), writing code, or recommending a trade. Reads Owl Mastery's daily data, even if the user does not name it: seven exposure totals over up to 250 sessions, gamma, vanna and charm also by strike and expiry."
+description: "Use when the user names a US stock, ETF or index and asks about vanna, charm or delta exposure (VEX, CEX, DEX), speed, zomma or color exposure, what dealers have to buy or sell if volatility (vol, IV) falls or rises or as time passes, how these changed, gamma on a past date, which strikes or expiries hold the most gamma exposure in the whole chain, or the Greeks of an option contract: the delta, gamma, theta, vega or rho of a call or put, or one of them by expiry, such as vega by expiry. Not for what a term means (learn skill), gamma levels, the latest total GEX, call wall, put wall, implied volatility or expected moves (use the levels skill), market-wide questions (market skill), screens (screen skill), a daily brief (brief skill), writing code, or recommending a trade. Reads Owl Mastery's daily data, even if the user does not name it: seven exposure totals over up to 250 sessions, gamma, vanna and charm also by strike and expiry."
 ---
 
 # Read a ticker's Greeks
@@ -66,6 +66,15 @@ Then check:
 Give the ticker, its spot price and the session date, then what the user asked for: the total with its unit, sign and change, the largest strikes or expiries when asked where it sits, or the contracts in a short table with strike, expiration and side. Say in one or two sentences what the sign means. For any exposure but DEX, say once that dealers are assumed long every call and short every put, a model and not an observation. Add the `url` of each answer.
 
 Shorten exposures to thousands, millions or billions of dollars. Use the site's wording: hedging "may" or "tends to" add to a move or damp it. An exposure is a sensitivity, not a forecast, and says nothing about where price will go. The numbers are educational information, not investment advice. If the user asks whether to buy or sell, or which option to pick, say so and do not recommend a trade.
+
+## Follow the saved preferences
+
+When `get_preferences` is among the tools, call it once in a conversation, beside your first call. It does not count toward any limit on calls in this skill. What the user says in the chat comes first, and a null means they chose nothing.
+
+- **`answerLength`:** for `short`, give the figures asked for and one sentence on what they mean, with the date and the link. For `full`, answer as this skill describes.
+- **`wording`:** for `plain`, use everyday words and explain each market term the first time, in a few words when the answer is short. For `expert`, use the terms without explaining them.
+
+No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. When the tool is missing or its call fails, go on without it and do not mention it. The user changes these on their Owl Mastery profile page, not here.
 
 ## When the server is older than this skill
 
