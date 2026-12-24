@@ -41,7 +41,7 @@ Three they can type as they are, that fit their answer and lead to different par
 - **A stock investor:** "How did the sectors do this month?", "Which names on my watchlist are near a level?", "What move is priced into NVDA for the next month?"
 - **An options trader:** "Which strikes hold the most gamma in SPX?", "What are the odds <ticker> closes above <price> in two weeks?", "Which stocks closed below their put wall?"
 
-Fill the odds question with the example's ticker and a round price near its close. Add one line: they can change answer style (shorter, plain words, or no charts) by asking here or via the `config` skill. Omit this line if `get_preferences` is unavailable or already set.
+In the odds question, use the example's ticker and a round price near its close. Add one line: they can change how Owl Mastery answers (shorter, plain words, no charts, no suggested questions) by asking here, or with `/owlmastery:config` in Claude Code or `$config` in Codex. Omit this line if `get_preferences` is unavailable or the user already changed something (a value other than null, or `charts` or `suggestions` `off`).
 
 ## Follow the saved preferences
 

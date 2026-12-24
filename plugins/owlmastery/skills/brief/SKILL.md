@@ -64,7 +64,7 @@ Call `get_preferences`, if available, once, beside your first call. The chat ove
 - **`wording`:** `plain` explains each market term on first use in everyday words, briefly if short; `expert` explains none.
 - **`charts`:** for `off`, unless a chart is asked for, replace `show_market`, and `show_watchlist` for up to 50 tickers in all, as the next section says.
 
-No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. When the user asks to change one, call `update_preferences` with only that and give its `message`; a reset needs a yes first. Without it, link https://owlmastery.com/profile.
+No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. A request about one answer ("shorter", "no chart") is followed, not saved. For a lasting change ("stop suggesting", "always short"), call `update_preferences` with only that and give its `message`; a reset needs a yes first. Without it, link https://owlmastery.com/profile.
 
 ## When the server is older than this skill
 

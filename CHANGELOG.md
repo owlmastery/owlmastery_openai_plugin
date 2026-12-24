@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.1 (2026-12-24)
+
+- "Shorter" or "no chart" changes only that answer. Say "always short" or "stop suggesting" to save it for every app.
+- `config` lists every setting with its choices: reply "3 short" to change one.
+- Suggested questions are left out after short answers, questions and failed calls. The first time, the answer says how to turn them off.
+- With charts off, the `levels` skill names the tool that gives the same numbers for each chart.
+
 ## 0.13.0 (2026-12-24)
 
 - The brief opens with SPX and NDX against their levels, and can cover the past week.

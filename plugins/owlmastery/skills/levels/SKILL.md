@@ -104,10 +104,10 @@ When `get_preferences` is among the tools, call it once in a conversation, besid
 - **`answerLength`:** `short` gives the asked figures, one sentence on their meaning, date, and link; `full` answers as this skill describes.
 - **`wording`:** `plain` uses everyday words and explains each market term first time (briefly if short); `expert` leaves terms unexplained.
 - **`lookAhead`:** sessions ahead (5, 10, or 21) for odds or expected move when no time is named. Say which you used.
-- **`charts`:** for `off`, call a tool that answers with the same numbers in place of a `show_` tool. Keep the `show_` tool when no other has them, or when the user asks for a chart.
-- **`suggestions`:** only for `on`, and not after a short answer or a single figure, end with "Next, reply with a number:" and three short numbered questions these tools can answer, on this answer's tickers and numbers. No trades, and no question tool: it can hide the answer. A reply of only 1, 2 or 3 asks that question.
+- **`charts`:** for `off`, use `get_ticker_levels` in place of `show_gamma_chart` and `show_price_chart`, `get_volatility` for `show_volatility_chart`, and `get_gamma_history` for `show_gex_explorer`. Keep `show_probability` (only it has odds), or any `show_` tool when the user asks for a chart.
+- **`suggestions`:** only for `on`. Skip them after a short answer (by preference or request), a single figure, a question to the user or a failed call. Otherwise end with "Next, reply with a number:" and three short numbered questions these tools can answer, on this answer's tickers and numbers. The first time in a conversation, add (say "stop suggesting" to turn these off). No trades, and no question tool: it can hide the answer. A reply of only 1, 2 or 3 asks that question.
 
-No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. When the user asks to change a preference, call `update_preferences` with only that and give its `message`; a reset needs a yes first. Without that tool, link https://owlmastery.com/profile.
+No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. A request about one answer ("shorter", "no chart") is followed, not saved. For a lasting change ("stop suggesting", "always short"), call `update_preferences` with only that and give its `message`; a reset needs a yes first. Without that tool, link https://owlmastery.com/profile.
 
 ## When the server is older than this skill
 

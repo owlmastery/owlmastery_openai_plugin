@@ -145,7 +145,7 @@ The server serves the chart card of the `show_` tools as an MCP Apps resource, s
 
 ## Keep the skills in sync
 
-The skills in `plugins/owlmastery/skills/` also ship in the Claude Code plugin repository. After you edit a skill in either repository, copy its `SKILL.md` body and its `references/` folder to the other repository unchanged. Each skill folder has its own copy of `references/connect.md`, the steps to connect each client, and every copy is the same file. The only difference allowed is in the frontmatter. The Claude Code copy has the `allowed-tools` and `argument-hint` lines, and the Codex copy leaves them out. The skill text has no client-specific wording, so the body needs no edits. Run `scripts/check-sync.sh` in the Claude Code plugin repository with this repository's path. It checks that every copy of `connect.md` is the same and that the two `skills/` folders differ only in the `allowed-tools` and `argument-hint` lines.
+The skills in `plugins/owlmastery/skills/` also ship in the Claude Code plugin repository. After you edit a skill in either repository, copy its `SKILL.md` body and its `references/` folder to the other repository unchanged. Each skill folder has its own copy of `references/connect.md`, the steps to connect each client, and every copy is the same file. The only differences allowed are the frontmatter lines `allowed-tools`, `argument-hint` and `disable-model-invocation`, which only the Claude Code copy has, and `config/agents/openai.yaml`, which only the Codex copy has and which does what `disable-model-invocation` does. The skill text has no client-specific wording, so the body needs no edits. Run `scripts/check-sync.sh` in the Claude Code plugin repository with this repository's path. It checks that every copy of `connect.md` is the same and that the two `skills/` folders differ only in those.
 
 ## Layout
 
@@ -162,7 +162,7 @@ plugins/owlmastery/
   skills/lists/                     SKILL.md and references/connect.md
   skills/learn/                     SKILL.md, references/terms.md (generated) and references/connect.md
   skills/start/                     SKILL.md and references/connect.md
-  skills/config/                    SKILL.md and agents/openai.yaml
+  skills/config/                    SKILL.md and agents/openai.yaml, opened only by $config
   LICENSE                           the same license, shipped with the plugin
 CHANGELOG.md                        what each version changed
 LICENSE                             proprietary, all rights reserved
