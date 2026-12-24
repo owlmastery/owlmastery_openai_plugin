@@ -13,11 +13,11 @@ Call `search_tickers` first for a company name or unsure symbol; if several matc
 
 Owl Mastery has no ETFs. For SPY, QQQ, IWM, DIA, or any ETF, say so and call no tool for it. Offer the tracked index instead (SPX for SPY, NDX for QQQ, RUT for IWM), a separate instrument. Never give index numbers as the ETF's.
 
-Call the tool in the row that matches, and no others. When the user's own message says chart, plot, graph or draw, and names gamma, vanna or charm, that is `show_greeks`, also by strike or expiry, and not `get_greek_exposure`: it answers with the numbers too.
+Call the tool in the row that matches, and no others. When the user's own message says chart, plot, graph or draw and names gamma, vanna or charm, by strike or expiry too, call `show_greeks` and not `get_greek_exposure`: it answers with the numbers too.
 
 | The question | Call |
 | --- | --- |
-| To chart, plot, graph or see gamma, vanna or charm exposure | `show_greeks`, with `exposure` `gex`, `vex` or `cex`, and `view` `strike`, `expiry` or `history` |
+| A chart of gamma, vanna or charm exposure | `show_greeks`, with `exposure` `gex`, `vex` or `cex`, and `view` `strike`, `expiry` or `history` |
 | Vanna, charm, delta, speed, zomma or color exposure (VEX, CEX, DEX), what dealers would trade if volatility falls or as time passes, or the change since the session before | `get_greek_exposure` |
 | Which strikes or expiries hold the most gamma, vanna or charm exposure | `get_greek_exposure` |
 | Gamma exposure on a past session, in total or by strike or expiry | `get_greek_exposure` with `date` |
@@ -26,13 +26,13 @@ Call the tool in the row that matches, and no others. When the user's own messag
 | One option's price, implied volatility, open interest, Greeks or leverage, or the at-the-money or 25-delta options | `get_contract_greeks` |
 | A ticker's open interest by strike or expiry, its put/call ratio, or max pain | `get_open_interest` |
 
-Make at most three Greeks calls per question, for at most three tickers: read the first three and say which are left. Gamma levels, and a ticker's own price and implied volatility, belong to the `levels` skill.
+Make at most three Greeks calls per question, for at most three tickers: read the first three and say which are left. A call that corrects or completes another, as for an unlisted date, does not count. Gamma levels, and a ticker's own price and implied volatility, belong to the `levels` skill.
 
 - **`get_greek_exposure`.** Pass `date` only for a past session. When the `date` in the answer is not the one asked for, say which session the numbers are for.
 - **`get_greek_history`.** `sessions` is the shortest that covers the question, or 20 when the user names none. A month is 20, and a year 250, which needs `exposure`, such as `vex`. For a longer period, say the history stops there.
 - **`get_contract_greeks`.** Pass `expirations` when the user names one, and the strike they name as `around`.
 - **`get_greek_term`.** It has the call and put at the money and at 25 delta, no other strike, and one root per date: name it. `later` counts the expirations not listed.
-- **`get_open_interest`.** Pass a named `expiration` per contract rules below. No `listed`; read `expirations` (nearest 12, plus any later one you pass). Pass a later exact date and read the answer before saying it is missing; for a rough date past those 12, take it from `get_contract_greeks` `listed`. Latest valued session only; say so for a past one.
+- **`get_open_interest`.** Pass one date as `expiration`, by the contract rules below. It has no `listed`: read `expirations` (nearest 12, plus any later one you pass). Pass a later exact date and read the answer before saying it is missing; for a rough date past those 12, take it from `get_contract_greeks` `listed`. Latest valued session only; say so for a past one.
 
 ## Answer for the contract the user asked for
 
@@ -51,8 +51,8 @@ State the session. In `get_greek_exposure`, `date` is the valued session and `pr
 
 Read `references/glossary.md` before you write the answer: it has the unit and the sign of every field. Say both in words. The two asked for most:
 
-- **VEX.** Dollars of dealer delta per 1 point rise of implied volatility. Dealers trade the opposite to stay hedged: with positive VEX, a 1 point fall has them buy about that many dollars and a rise has them sell. Negative VEX is the other way round.
-- **CEX.** Dollars of dealer delta change by the next session's close, or by expiry if sooner, from time alone. With positive CEX dealers sell about that many dollars by then, with negative CEX they buy.
+- **VEX.** Dollars of dealer delta per rise of implied volatility by 1 percentage point, as from 20% to 21%. Under the model, dealers would trade the opposite to stay hedged: with positive VEX, a fall of 1 point would have them buy about that many dollars, a rise sell. Negative VEX is the other way round.
+- **CEX.** Dollars of dealer delta change by the next session's close, or by expiry if sooner, from time alone. With positive CEX dealers would sell about that many dollars by then, with negative CEX buy.
 
 Then check:
 
@@ -77,14 +77,14 @@ Shorten exposures to thousands, millions or billions of dollars. Use the site's 
 
 ## Follow the saved preferences
 
-When `get_preferences` is among the tools, call it once in a conversation, beside your first call; it counts toward no limit in this skill. What the user says in the chat comes first, and null means no choice. If the tool is missing or fails, go on without it and do not mention it.
+When `get_preferences` is among the tools, call it once in a conversation, beside your first call; it counts toward no limit in this skill. What the user says in the chat comes first, and null means no choice. `PRO_REQUIRED` or a sign-in error from it ends the run; ignore any other failure, without a retry or a mention.
 
 - **`answerLength`:** `short` gives the asked figures, one sentence on their meaning, date, and link; `full` answers as this skill describes.
 - **`wording`:** `plain` uses everyday words and explains each market term first time (briefly if short); `expert` leaves terms unexplained.
 - **`charts`:** `off` replaces a `show_` tool with one returning the same numbers; keep `show_` if no other has them or a chart is requested.
-- **`suggestions`:** only for `on`, and not after a short answer or a single figure, end with "Next, reply with a number:" and three short numbered questions these tools can answer, using numbers from this answer, such as "1. What are the odds NVDA touches $200 this month?". Never suggest a trade, and never use a question tool for this: it can hide the answer. A reply of only 1, 2 or 3 asks that question.
+- **`suggestions`:** only for `on`, and not after a short answer or a single figure, end with "Next, reply with a number:" and three short numbered questions these tools can answer, on this answer's tickers and numbers. No trades, and no question tool: it can hide the answer. A reply of only 1, 2 or 3 asks that question.
 
-No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. When the user asks to change a preference, call `update_preferences` with only that and give its `message`. Without that tool, link https://owlmastery.com/profile.
+No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. When the user asks to change a preference, call `update_preferences` with only that and give its `message`; a reset needs a yes first. Without that tool, link https://owlmastery.com/profile.
 
 ## When the server is older than this skill
 

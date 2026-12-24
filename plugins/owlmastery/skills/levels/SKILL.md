@@ -91,7 +91,7 @@ Answer with one table, ranked only by what the user asked. Give the session date
 
 ## Write the answer
 
-Compare the symbol you used with the user's own message, because this skill's arguments may be corrected already. When they differ, such as NVDIA and NVDA, the first line is "I read NVDIA as NVDA."
+Compare the symbol you used with the user's own message, because this skill's arguments may be corrected already. When they differ, open with what they wrote and what you read it as, such as "I read NVDIA as NVDA."
 
 Give ticker, close, session date, and the requested data in a short table or list (for levels: distances, regime, 1-day range). Add each answer's `url` (its owlmastery.com page). When relying on levels, add one sentence of limits, such as daily open interest counts and hedging being one force among many.
 
@@ -99,15 +99,15 @@ Use the site's wording: levels "may" slow a move, hedging "tends to" damp or add
 
 ## Follow the saved preferences
 
-When `get_preferences` is among the tools, call it once in a conversation, beside your first call; it counts toward no limit in this skill. What the user says in the chat comes first, and null means no choice. If the tool is missing or fails, go on without it and do not mention it.
+When `get_preferences` is among the tools, call it once in a conversation, beside your first call; it counts toward no limit in this skill. What the user says in the chat comes first, and null means no choice. `PRO_REQUIRED` or a sign-in error from it ends the run; ignore any other failure, without a retry or a mention.
 
 - **`answerLength`:** `short` gives the asked figures, one sentence on their meaning, date, and link; `full` answers as this skill describes.
 - **`wording`:** `plain` uses everyday words and explains each market term first time (briefly if short); `expert` leaves terms unexplained.
 - **`lookAhead`:** sessions ahead (5, 10, or 21) for odds or expected move when no time is named. Say which you used.
 - **`charts`:** for `off`, call a tool that answers with the same numbers in place of a `show_` tool. Keep the `show_` tool when no other has them, or when the user asks for a chart.
-- **`suggestions`:** only for `on`, and not after a short answer or a single figure, end with "Next, reply with a number:" and three short numbered questions these tools can answer, using numbers from this answer, such as "1. What are the odds NVDA touches $200 this month?". Never suggest a trade, and never use a question tool for this: it can hide the answer. A reply of only 1, 2 or 3 asks that question.
+- **`suggestions`:** only for `on`, and not after a short answer or a single figure, end with "Next, reply with a number:" and three short numbered questions these tools can answer, on this answer's tickers and numbers. No trades, and no question tool: it can hide the answer. A reply of only 1, 2 or 3 asks that question.
 
-No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. When the user asks to change a preference, call `update_preferences` with only that and give its `message`. Without that tool, link https://owlmastery.com/profile.
+No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. When the user asks to change a preference, call `update_preferences` with only that and give its `message`; a reset needs a yes first. Without that tool, link https://owlmastery.com/profile.
 
 ## When the server is older than this skill
 
@@ -117,13 +117,13 @@ When an answer lacks a field below (missing, not null), or a tool or input is mi
 | --- | --- |
 | `gamma.distances`, `regime`, `stale` | Use the distance formula, compare the close with the HVL, and `gamma.date` with `asOf` |
 | The `1w`, `2w` and `3y` rows, with `sector` missing too | See [Periods the price chart lacks](#periods-the-price-chart-lacks) |
-| `gamma.prior` | `get_gamma_history` with `sessions` 20, one call per ticker: compare the last two rows of `days`, each row's `spot` with its own `hvl` for a crossing, and give both dates |
+| `gamma.prior` | `get_gamma_history` with `sessions` 20, one call per ticker: for a crossing, compare each of the last two `days`' `spot` with its own `hvl`, and give both dates. Never compare the two days' levels: a split between them would not show |
 | `compare_volatility` | One `get_volatility` call per ticker, as [Compare tickers](#compare-tickers) says for `move10Pct`, with the row of `sessions` 5 for a week or 21 for a month |
 | `rank.ivRank` | `(implied.h21 - rank.low) / (rank.high - rank.low) × 100`, or 50 when `high` equals `low`, and say you derived it. Not available without all three |
 | `rank.insidePct` | `get_volatility` with `history` 92: `rank.inside` of the rows that have both `iv21` and `ret21`, never of `rank.scored`. Not available with no such row |
 | `rank.above`, `rank.below` | Only when the user asks how many broke, or on which side: `get_volatility` with `history` 92. On the rows with both `iv21` and `ret21`, the range is `iv21 × 0.2887` either way: count the `ret21` above it and those below its negative, and take the largest on each side. Say you derived it |
 | `date` | Count the trading days after the latest session up to that day, without weekends and market holidays, as `sessions`. If the answer names another session, correct the count once |
-| `touch` | Give the odds of closing beyond the price, and say without a number that touching it is more likely |
+| `touch` | Give the odds of closing beyond the price, and say without a number that touching it is at least as likely |
 | `targetTo` | Call once per price with the same `sessions`, and subtract the odds above the higher price from those above the lower one. Say about |
 
 ## When the tools are missing or a call fails

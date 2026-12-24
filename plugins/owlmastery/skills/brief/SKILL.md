@@ -1,73 +1,85 @@
 ---
 name: brief
-description: "Use when the user asks for a brief, briefing, rundown or wrap-up of the day, a catch-up, what to know before the open or after the close, or the market and their watchlists or Favorites together in one answer. Not for the market or a sector alone, or a market recap (use the market skill), one or a few named tickers (levels skill), stocks that match a screen (screen skill), writing code, or recommending a trade. Writes one daily brief from Owl Mastery's data, even if the user does not name it: the market, how much of it closed below its gamma levels, the sectors, and where the watchlist's tickers closed against their levels."
+description: "Use when the user asks for a brief, briefing, rundown, wrap-up or catch-up of the day or the week, what to know before the open or after the close, the market and their watchlists or Favorites together in one answer, or how to get such a brief by itself on a schedule, such as every morning. Not for the market or a sector alone, or a market recap (market skill), one or a few named tickers (levels skill), stocks that match a screen (screen skill), writing code, or recommending a trade. Reads Owl Mastery's daily data, even if the user does not name it: indexes, market, sectors and watchlists against their gamma levels."
 ---
 
 # Brief the user on the last session
 
-These tools read one daily snapshot, built after the US close. Nothing changes while the market is open, so a brief before the open describes the session before. When the skill's arguments name lists, brief those.
+The tools read one daily snapshot, built after the US close: before the open, brief the session before. Lists in the skill's arguments are named lists. For a brief on a schedule, go to [Schedule it](#schedule-it).
 
 ## Pick the lists
 
-Call `list_watchlists` first, plus `get_preferences` if available. Over 300 tickers, the error names each list's id and count: pick from those and call once per list with its id as `watchlist` (e.g., `id:4`).
+Call `list_watchlists` first, plus `get_preferences` if available. Over 300 tickers, the error names each list's id and count: pick from those.
 
-- **Named lists:** brief them (match loosely, case-insensitive).
-- **All lists:** brief every non-empty list: Favorites (`isDefault` true), then portfolios (`portfolio` true), then others in returned order.
-- **None named, one saved in preferences:** brief it. If gone or empty, say so and treat as unsaved.
-- **None named, none saved, one non-empty list:** brief it without asking. **None non-empty:** brief the market alone and say in one line there is no list to brief.
-- **None named, none saved, several non-empty, or a name matches none or more than one:** ask which before other calls. Give each name and ticker count, offer all as one choice, and use the client's question tool if available.
+- **Nobody can answer** (the request says so, as a scheduled run does): never ask, suggest questions or start a sign-in, here or below; report what is blocked and give the rest. If the named list is missing, empty or ambiguous, say so and brief the market alone, never another list. None named: the first non-empty of the saved list, Favorites, then the rest as returned. Say which.
+- **Named:** match loosely, ignoring case.
+- **All:** every non-empty list: Favorites (`isDefault`), portfolios (`portfolio`), then the rest as returned.
+- **None named:** the saved list; if it is gone or empty, say so and treat it as unsaved. None saved: the only non-empty list, without asking. No non-empty list: brief the market alone and say so.
+- **Several non-empty and none saved, or a name that fits none or more than one:** ask which before other calls. Give names and ticker counts, offer all as one choice, and use the client's question tool if available.
 
 ## Gather
 
-Call these all at once where the client allows it:
+Call in parallel where possible:
 
-1. **`get_market_overview`** with `range` `1d`, or the range the user names, and `limit` 5. `1w`, `2w` and `1m` run back from the latest session: give their `from` date, and never call them week or month to date.
-2. **`get_sectors`** with the same range.
-3. **`get_market_gamma`**.
-4. **`get_ticker_levels`** with the lists' tickers, in the order of the lists, each symbol once, 10 per call. Remember every list a symbol is on.
+1. **`get_ticker_levels`** with `SPX` and `NDX` alone.
+2. **`get_market_overview`** with `limit` 5 and `range` `1d`, or the range the user names. `1w`, `2w` and `1m` run back from the latest session: give `from`, never say week or month to date.
+3. **`show_market`** for `1d` or `1w`: it replaces `get_sectors` and `get_market_gamma`. For any other range, call those two.
+4. **`show_watchlist`** once per list, by id (`id:4`), the saved one too: without `watchlist` it takes Favorites. Its `rows` or text lines have every ticker, nearest a level first: no `get_ticker_levels` for them.
 
-Brief at most 50 tickers. With more, brief the first 50 in list order, name every list left out or cut, and say how many tickers of a cut list the brief covers. For each of those lists, `screen_tickers` with its id as `watchlist`, `screen` `negative-gamma` and `limit` 1 counts how many closed below their HVL: `matched` of `covered`.
+**Weekly** ("weekly", "this week"): `1w` in calls 2 and 3. The moves are `changePct` (overview), `avgPct` (sectors), `weekPct` (tickers) and the `1w` row of `performance` (SPX, NDX). Give the start (`from`, `weekFrom`) once if all agree, else per part; `spxFrom` is SPX's alone, not the sectors'. List tickers with another `weekFrom` apart, unranked. Null `weekPct` is not known, never 0.
 
 ## Write the brief
 
-Give the session date once at the top if every `asOf` and `gamma.date` matches. Otherwise date each off-session part or ticker and say whether its close or only levels are older (`gamma.stale`). Then, in order:
+Give the session date once at the top. Date each part or ticker that differs, and say whether its close or only its levels are older (`quoteDate`, `gammaDate`, `staleGamma`, `gamma.stale`). In order:
 
-1. **Market.** Breadth (rose, fell, flat counts), index moves, two or three named movers, and 52-week highs/lows on `1d`. For other ranges, say gamma counts and watchlist changes cover the last session only.
-2. **Gamma.** Share of tickers with levels that closed below HVL as "N of M" (`market.below` of `market.withGamma`), plus counts above call resistance and below put support. Name the two sectors with the highest `below` of `withGamma` share; omit sectors where `withGamma` is 0.
-3. **Sectors.** The two that led and the two that lagged, by `avgPct`.
-4. **Watchlists.** In `gamma.distances`, flag tickers with `callResistance`, `hvl`, or `putSupport` within 1% either way, `callResistance` below 0, or `putSupport` above 0.
-   - **15 or fewer:** one table: symbol, lists (if multiple briefed), close, % change, above/below/at HVL (`gamma.regime`), nearest level and distance. Mark flagged tickers.
-   - **Over 15:** one line per list, e.g. "Semis (8 tickers): 5 below the HVL, 2 flagged, best NVDA +3.1%, worst AMD −2.0%". Then one table of flagged tickers only, with their lists.
-   - Pick best and worst only from same-session quotes. List older-close tickers separately with their dates.
-   - Give multi-list tickers one table row. Null `close` = no quote, null `gamma` = no levels, `notFound` = no data: say so, never guess.
-   - End by naming briefed lists and saying the user can name one to brief alone.
-5. **Links.** The `url` of each page the answers gave.
+1. **Market.** SPX and NDX first: close, change, side of the HVL (`gamma.regime`), distances to call resistance and put support, 1-day range (`oneDayMin` to `oneDayMax`); omit one without levels. Then how many stocks rose, fell and were flat, two or three movers, and on `1d` 52-week highs and lows. On other ranges, say closes, levels and gamma counts are of the last session only, beyond `1w` ticker changes too.
+2. **Gamma.** "N of M" tickers with levels closed below the HVL (`below` of `withGamma`), and the counts above call resistance and below put support. Name the two sectors with the highest `below` share; skip a `withGamma` of 0.
+3. **Sectors.** The best two and worst two by `avgPct`. Moves count `ranked` stocks, gamma `withGamma`: never mix the totals.
+4. **Watchlists.** Flag tickers with `near` (a level within 1% of the close) or `outside` (above call resistance or below put support).
+   - **Up to 15 tickers in all:** one table: symbol, lists if several, close, % change, side of the HVL, `nearest` level, `nearestPct`. Mark the flagged.
+   - **Over 15:** a line per list: size, count below the HVL, count flagged, best and worst ticker with their moves. Then one table of the flagged, with their lists.
+   - Pick best and worst from one session's quotes. List older closes apart, dated.
+   - One row per ticker. Name what is missing, never guess: null `close` is no quote, null levels no levels; with `split` true a split came after the levels, so give the price alone.
+   - End with the lists briefed, and that the user can name one to brief alone.
+5. **Links.** Each answer's `url`.
 
-Keep non-table text under about 250 words. Lists are private: report only what the brief needs. If used, say once that below HVL dealer hedging is assumed to go with moves (may mean larger ones), above HVL to lean against them, and neither says where price goes next. End with one sentence: the brief covers the last session from a daily snapshot, is educational information, not investment advice, and does not predict the next session. Never recommend a trade, entry, stop, or target.
+Keep text outside tables under about 250 words. Lists are private: report only what the brief needs. Explain the HVL at most once: dealer hedging is assumed to go with moves below it (may mean larger ones) and against them above it, which says nothing about direction. End with one sentence: a daily snapshot of the last session, educational information, not investment advice, no prediction of the next session. Never recommend a trade, entry, stop, or target.
+
+## Schedule it
+
+The skill cannot start itself, but a scheduled task in Claude or Codex can run it. Brief nothing now: pick the lists as above and give this text to paste, filled in:
+
+```text
+Use Owl Mastery's brief skill to write my <daily or weekly> brief for my <list or lists> "<names>". This is a scheduled run and nobody can answer, so ask nothing.
+```
+
+Say the task needs Owl Mastery connected where it runs, and suggest a time before the market opens, when the prior session is in.
 
 ## Follow the saved preferences
 
-If `get_preferences` is available, call it once per conversation beside your first call; it counts toward no skill limit. Chat instructions override it; null means no choice. If missing or failing, continue without mentioning it.
+Call `get_preferences`, if available, once, beside your first call. The chat overrides it, and null means no choice. `PRO_REQUIRED` or a sign-in error from it ends the run; ignore any other failure, without a retry or a mention.
 
-- **`watchlist`:** list to brief if unnamed. Say which you used.
-- **`answerLength`:** `short`: keep all four parts, one or two lines each, flagged tickers only in the table. `full`: write the brief as this skill describes.
-- **`wording`:** `plain`: everyday words, explaining each market term on first use (briefly if short). `expert`: use terms without explaining.
+- **`watchlist`:** the list when none is named. Say which you used.
+- **`answerLength`:** `short` keeps all four parts in one or two lines each, with only flagged tickers in the table.
+- **`wording`:** `plain` explains each market term on first use in everyday words, briefly if short; `expert` explains none.
+- **`charts`:** for `off`, unless a chart is asked for, replace `show_market`, and `show_watchlist` for up to 50 tickers in all, as the next section says.
 
-No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. When the user asks to change a preference, call `update_preferences` with only that and give its `message`. Without that tool, link https://owlmastery.com/profile.
+No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. When the user asks to change one, call `update_preferences` with only that and give its `message`; a reset needs a yes first. Without it, link https://owlmastery.com/profile.
 
 ## When the server is older than this skill
 
-When an answer lacks a field below (missing, not null), or a tool or input is missing or refused as unknown or unexpected, do this instead. Do not repeat the refused call:
+When an answer lacks a field below (missing, not null), or a tool or input is missing or refused as unknown or unexpected, do this. Never repeat a refused call.
 
-- **`gamma.regime`, `gamma.distances`, `gamma.stale`:** compare the close with the HVL and `gamma.date` with `asOf`. A distance is `(level / close - 1) × 100`.
-- **`watchlist`:** leave the counts out.
+- **`gamma.regime`, `gamma.distances`, `gamma.stale`:** compare the close with the HVL, and `gamma.date` with `asOf`. A distance is `(level / close - 1) × 100`.
+- **`show_market`, or a figure the brief needs in neither its rows nor its text:** `get_sectors` with the range, and `get_market_gamma` (`market` is the whole market).
+- **`show_watchlist`, or a figure the brief needs in neither its rows nor its text** (a line's distance tells `near` and `outside`): `get_ticker_levels` with the lists' tickers in order, each once, 10 per call, 50 at most (over 300 tickers, read `list_watchlists` per list id first). Flag a `gamma.distances` within 1% either way, `callResistance` below 0 or `putSupport` above 0. The week's change is the `1w` row of `performance`, with its `from`. Null `gamma` is no levels, `notFound` no data. Over 50, name each list left out or cut with its covered count, and count those below the HVL with `screen_tickers` (list id as `watchlist`, `negative-gamma`, `limit` 1): `matched` of `covered`.
+- **`watchlist` in `screen_tickers`:** leave those counts out.
 
 ## When the tools are missing or a call fails
 
-Never fill a gap with an estimate or another data source.
+Never fill a gap with an estimate or another source.
 
-- **No Owl Mastery tool in this session.** If the client loads tools on demand, look up `get_ticker_levels` by name first. If still missing, Owl Mastery is disconnected: call `authenticate` if offered, else give the client's steps from `references/connect.md` in two or three sentences and link https://owlmastery.com/connect. Answer once tools appear; else the user asks again in a new conversation.
-- **401 or unauthorized.** No valid sign-in. Start one the same way, without the lookup.
-- **`PRO_REQUIRED`.** Connection is fine, but Owl Mastery Pro is inactive. Do not retry, call another Owl Mastery tool, or start a sign-in. Give the error's pricing link and say tools resume once Pro is on.
-- **429, a timeout, or "something went wrong".** Wait a second, retry once. If it fails again, say the server failed, report other calls' results, and stop.
-- **Any other tool error.** Do what it says to try next, once. When one part of the brief fails, write the other parts and say which one is missing.
+- **No Owl Mastery tool:** if tools load on demand, look up `get_ticker_levels` by name first. Still none, or **401 or unauthorized**: call `authenticate` if offered, else give the client's steps from `references/connect.md` in 2-3 sentences and link https://owlmastery.com/connect. Answer once tools appear; else the user asks again in a new conversation.
+- **`PRO_REQUIRED`:** connected, but Owl Mastery Pro is off. No retry, other Owl Mastery call or sign-in: give the error's pricing link and say the tools return with Pro.
+- **429, a timeout, "something went wrong":** wait a second, retry once. If it fails again, say the server failed, report what other calls gave, and stop.
+- **Any other error:** do what it says to try next, once. If one part of the brief fails, write the others and say which is missing.

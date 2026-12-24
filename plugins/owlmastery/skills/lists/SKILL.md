@@ -12,7 +12,7 @@ Every other change takes two steps with user confirmation between them, even for
 ## 1. Preview
 
 - Call `change_watchlist` with one `action`: `create`, `rename`, `add` or `remove`. It saves nothing.
-- For `rename`, `add`, or `remove`, pass `watchlist` by name or `id:4`. If unspecified, call `list_watchlists`: use the sole list, or ask which. For `create` without a name, ask for one.
+- For `rename`, `add`, or `remove`, pass `watchlist` by name or `id:4`. If unspecified, call `list_watchlists`, and `get_preferences` if available: preview on the saved list or the sole one and name it, else ask which. For `create` without a name, ask for one.
 - Use `search_tickers` for company names. An unknown ticker rejects the whole change: name it, call `search_tickers`, and ask which match they want or to go on without it.
 - Include only tickers the user named or chose from your answer. Never add any yourself.
 - Preview one change at a time. Two changes need two confirmations.
@@ -32,7 +32,7 @@ Only after `saved: true`, `already: true`, or the user/card confirms it saved, r
 
 ## Follow the saved preferences
 
-If `get_preferences` is available and you must ask which list, call it once and offer its `watchlist` first. Never edit a list just because it is saved; the user must name it. `answerLength` and `wording` never shorten a preview, question, or report. If missing or failing, go on without mentioning it.
+A saved list only picks the list to preview: saving needs its own yes, as in step 2. `answerLength` and `wording` never shorten a preview, question, or report. `PRO_REQUIRED` or a sign-in error from `get_preferences` ends the run; ignore any other failure, without a retry or a mention.
 
 ## What it cannot do
 

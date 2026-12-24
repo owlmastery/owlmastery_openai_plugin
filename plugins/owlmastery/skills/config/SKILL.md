@@ -7,7 +7,7 @@ description: "Change how Owl Mastery answers: suggestions, charts, answer length
 
 Without `update_preferences`, direct the user to https://owlmastery.com/profile and stop.
 
-1. If a change is named, call `update_preferences` with only that, give its `message`, and stop.
+1. If a change to the user's own answers is named, call `update_preferences` with only that (a reset only after a yes), give its `message`, and stop.
 2. Otherwise call `get_preferences` and list settings numbered with current choices (null = "app's choice"):
    1. Suggest what to ask next: on or off
    2. Charts: on or off

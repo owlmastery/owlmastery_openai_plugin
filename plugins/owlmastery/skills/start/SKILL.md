@@ -31,7 +31,7 @@ Make one call. Give the session date, `url`, and 2-3 sentences on the numbers. I
 | A stock investor | `get_market_overview` | How many stocks rose and fell, and the indexes |
 | An options trader | `show_gamma_chart` for SPX | The regime, call resistance, HVL and put support, with their distance from the close |
 
-In a terminal, say once that no chart is drawn and give the numbers and link.
+With `charts` `off`, call `get_ticker_levels` in place of `show_gamma_chart`.
 
 ## 5. Give three questions to try
 
@@ -39,9 +39,9 @@ Three they can type as they are, that fit their answer and lead to different par
 
 - **New to this:** "What is negative gamma?", "How is AAPL doing?", "Give me my daily brief."
 - **A stock investor:** "How did the sectors do this month?", "Which names on my watchlist are near a level?", "What move is priced into NVDA for the next month?"
-- **An options trader:** "Which strikes hold the most gamma in SPX?", "What are the odds SPX closes above 7,000 in two weeks?", "Which stocks closed below their put wall?"
+- **An options trader:** "Which strikes hold the most gamma in SPX?", "What are the odds <ticker> closes above <price> in two weeks?", "Which stocks closed below their put wall?"
 
-In the odds question, use the example's ticker and a round price near its close. Add one line: they can change answer style (shorter, plain words, or no charts) by asking here or via the `config` skill. Omit this line if `get_preferences` is unavailable or already set.
+Fill the odds question with the example's ticker and a round price near its close. Add one line: they can change answer style (shorter, plain words, or no charts) by asking here or via the `config` skill. Omit this line if `get_preferences` is unavailable or already set.
 
 ## Follow the saved preferences
 

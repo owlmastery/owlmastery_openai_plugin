@@ -2,7 +2,7 @@
   "mcpServers": {
     "owlmastery": {
       "url": "https://owlmastery.com/mcp",
-      "http_headers": { "X-OwlMastery-Plugin": "codex/0.12.1" }
+      "http_headers": { "X-OwlMastery-Plugin": "codex/0.13.0" }
     }
   }
 }

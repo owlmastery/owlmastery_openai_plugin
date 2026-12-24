@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.13.0 (2026-12-24)
+
+- The brief opens with SPX and NDX against their levels, and can cover the past week.
+- The `brief` skill gives a text to paste into a scheduled task. A run that nobody can answer asks nothing and says which list it used: the one you named, else your default list, Favorites or the first list with tickers. If the list you named is not there, it covers the market alone.
+- Ready for a newer server: a watchlist as one card with the names nearest a gamma level first, briefs of whole lists of up to 100 tickers, a card for the market over a day or a week, screens read in pages to their end, and the figure of each condition when a screen has two or three. On a server without one of these, the skills use what it has.
+- With charts turned off, the `brief`, `market` and `start` skills read the numbers without a card, but for lists of more than 50 tickers.
+- A reset of all your settings asks for a yes first.
+- The `market` skill never recommends a trade, an entry, a stop or a target.
+- Shorter `brief`, `market` and `screen` skills.
+
 ## 0.12.1 (2026-12-24)
 
 - New skill `config`: shows your settings and changes them. You can also just ask, such as "stop suggesting" or "no charts".

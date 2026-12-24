@@ -34,9 +34,9 @@ Use the ticker the user names, or SPX. When Owl Mastery does not have the one th
 | Open interest, max pain, the put/call ratio by open interest | `get_open_interest`, and one expiration's `maxPain` with its date. Where the file says Owl Mastery does not compute the number, leave that sentence out when the tool answers it |
 | The odds of a price | `show_probability` with the price the user named. Without one, `get_ticker_levels` first, and a price near its close |
 
-Read out one or two numbers, as in "AAPL closed at 344 and its HVL is 335, so it closed on the calmer side". Give the session date and `url`. Read with care:
+Read out one or two numbers of the answer and say what they mean for the term. Give the session date and `url`. Read with care:
 
-- **VEX** is the dollars of delta dealers gain when implied volatility rises 1 point. **CEX** is the dollars they gain from time alone until the next close. Below 0, they lose it. For both, dealers trade the opposite to stay hedged.
+- **VEX** is the dollars of delta dealers gain when implied volatility rises 1 percentage point. **CEX** is the dollars they gain from time alone until the next close. Below 0, they lose it. For both, dealers would trade the opposite to stay hedged.
 - **IV rank and IV percentile** are two figures, over `rank.sessions` sessions, 92 at most and not a year.
 - **Volatilities** are yearly fractions: 0.25 is 25%.
 - **Greeks of one contract** are per share, and theta and charm per day.
@@ -53,17 +53,17 @@ Only if asked to teach, test, or give practice. After the explanation and exampl
 
 ## A point sent from a chart card
 
-Messages starting "Explain this point from Owl Mastery's" come from a chart button with its numbers. Call no tool, including `get_preferences`. Explain the point, what the numbers say together, and what they do not. The chance of closing above a price is not the higher chance of touching it on the way. Keep the date and link if given.
+Messages starting "Explain this point from Owl Mastery's" come from a chart button with its numbers. Call no tool, including `get_preferences`. Explain the point, what the numbers say together, and what they do not. The chance of closing above a price is not that of touching it on the way, which is at least as high. Keep the date and link if given.
 
 ## Follow the saved preferences
 
-If `get_preferences` is available, call it once per conversation beside your first call (not counted toward limits). Chat requests come first; null means no choice. If missing or failing, go on without mentioning it.
+If `get_preferences` is available, call it once per conversation beside your first call (not counted toward limits). Chat requests come first; null means no choice. `PRO_REQUIRED` or a sign-in error from it ends the calls: give the explanation without an example. Ignore any other failure, without a retry or a mention.
 
 - **`answerLength`:** `short` = 2-3 sentences, one number, and the guide link. `full` = follow this skill.
 - **`wording`:** `plain` = everyday words, explaining every other market term used. `expert` = explain only the asked term.
 - **`charts`:** `off` = use a tool with the same numbers instead of a `show_` tool. Keep `show_` if no other has them or the user asks for a chart.
 
-No preference drops the explanation, the date, a link or the not-advice sentence, or a lesson the user asked for. When the user asks to change a preference, call `update_preferences` with only that and give its `message`. Without that tool, link https://owlmastery.com/profile.
+No preference drops the explanation, the date, a link or the not-advice sentence, or a lesson the user asked for. When the user asks to change a preference, call `update_preferences` with only that and give its `message`; a reset needs a yes first. Without that tool, link https://owlmastery.com/profile.
 
 ## What to leave out
 

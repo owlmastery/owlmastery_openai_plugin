@@ -1,6 +1,6 @@
 # Owl Mastery for Codex
 
-A Codex plugin and marketplace that connect Codex to the Owl Mastery MCP server. The server gives Codex read access to Owl Mastery's daily gamma levels, option Greeks, implied volatility and market data for US stocks and indexes. ETFs are not covered. It can also change your watchlists, if you tick the box for it when you connect, and each change is saved only after you confirm it. The plugin adds nine skills that teach Codex how to use it.
+A Codex plugin and marketplace that connect Codex to the Owl Mastery MCP server. The server gives Codex read access to Owl Mastery's daily gamma levels, option Greeks, implied volatility and market data for US stocks and the indexes SPX, NDX, RUT and VIX, not ETFs. If you tick the box for it when you connect, Codex can also change your watchlists, each change only after you confirm it. Nine skills teach Codex how to use the server.
 
 **Status.** The server answers at `https://owlmastery.com/mcp` and signs you in with your Owl Mastery account through OAuth. To test against a local API, see [Test against localhost](#test-against-localhost).
 
@@ -26,6 +26,7 @@ codex mcp login owlmastery
 Codex opens your browser at the Owl Mastery sign-in page. Sign in, then select **Allow** on the consent page. On a machine with no browser, add `--no-browser`, open the printed URL elsewhere, and paste the callback URL back. Codex stores the tokens and refreshes them itself. Access tokens last 1 hour and are renewed without asking you. The connection stays until you disconnect it, however long it goes unused, so you sign in once.
 
 You see and disconnect your connections in Owl Mastery under **Profile**, **Connected apps**.
+
 ## Check the connection
 
 Run `codex mcp list`. The `owlmastery` row shows `enabled` under Status, and `Not logged in` under Auth until you sign in. The list does not test the tools. To test the connection, ask Codex a question such as "Use Owl Mastery to show NVDA's gamma levels."
@@ -33,18 +34,18 @@ Run `codex mcp list`. The `owlmastery` row shows `enabled` under Status, and `No
 ## What the plugin adds
 
 - **MCP server `owlmastery`.** Streamable HTTP at `https://owlmastery.com/mcp`, with OAuth sign-in. The plugin holds no credential.
-- **Skill `levels`.** Explains a ticker's call resistance, put support, HVL, gamma wall, net gamma, 1-day range and implied volatility against its close, compares the levels or the implied moves of up to 10 tickers in one table, and shows a ticker's price, gamma, volatility, odds or gamma history as a chart. The odds are of touching a price by a session, or of that session closing above, below or between prices, and the answer says which.
-- **Skill `greeks`.** Reads the exposures beyond gamma for one to three tickers, delta, vanna, charm, speed, zomma and color exposure, with the change from the prior session and over the last 20 to 250 sessions, gamma, vanna and charm also by strike and expiry on the latest or a past session, with the strikes where each is largest, and the price, implied volatility, open interest and Greeks of single option contracts by expiration and strike, or one Greek across the expirations. With a server that has them, also a ticker's open interest by strike, its put/call ratio, max pain by expiration, and a chart of its gamma, vanna or charm exposure. It says each number's unit and what its sign means. A number the database does not hold is reported as missing, never as zero.
-- **Skill `market`.** Summarizes breadth, indexes, movers, sectors and your watchlists, and screens a watchlist for the names that meet a condition, such as below their HVL or oversold.
-- **Skill `screen`.** Lists the stocks on one, two or three of the daily screens at once, such as negative gamma, near put support, RSI oversold or the most volatile, in the market or one sector, and counts how many stocks closed above or below their levels. With a server that has them, also the highest IV rank, the largest implied moves, the stocks that crossed their HVL or had a level move since the session before, and how the share below the HVL changed over time.
-- **Skill `brief`.** One brief of the last session: the market and the indexes, how much of the market closed below its HVL, the leading and lagging sectors, and where your watchlists' tickers closed against their levels. Name one or more lists, or say all of them. With several lists and none named, it asks which ones you mean, giving each list's name and ticker count. It briefs up to 50 tickers, and summarizes each list when there are more than 15.
+- **Skill `levels`.** Explains a ticker's call resistance, put support, HVL (high volatility level), gamma wall, net gamma, 1-day range and implied volatility against its close, compares the levels or the implied moves of up to 10 tickers in one table, and shows a ticker's price, gamma, volatility, odds or gamma history as a chart. The odds are of touching a price by a session, or of that session closing above, below or between prices, and the answer says which.
+- **Skill `greeks`.** Reads the exposures beyond gamma for one to three tickers, delta, vanna, charm, speed, zomma and color exposure, with the change from the prior session and over the last 20 to 250 sessions, gamma, vanna and charm also by strike and expiry on the latest or a past session, with the strikes where each is largest, and the price, implied volatility, open interest and Greeks of single option contracts by expiration and strike, or one Greek across the expirations. It also reads a ticker's open interest by strike, its put/call ratio, max pain by expiration, and a chart of its gamma, vanna or charm exposure. It says each number's unit and what its sign means. A number the database does not hold is reported as missing, never as zero.
+- **Skill `market`.** Summarizes breadth, indexes, movers, sectors and your watchlists, and screens a watchlist for the names that meet a condition, such as below their HVL or oversold. With a server that has them, a recap of a day or a week and a watchlist come as cards, the names nearest a gamma level first.
+- **Skill `screen`.** Lists the stocks on one, two or three of the daily screens at once, such as negative gamma, near put support, RSI oversold or the most volatile, in the market or one sector, and counts how many stocks closed above or below their levels. It also lists the highest IV rank, the largest implied moves, the stocks that crossed their HVL or had a level move since the session before, and how the share below the HVL changed over time. With a server that has pages, it can list every match, with the figure of each condition.
+- **Skill `brief`.** One brief of the last session, or of the past week: SPX and NDX against their levels, the market, how much of it closed below its HVL, the leading and lagging sectors, and where your watchlists' tickers closed against their levels. Name one or more lists, or say all of them. With none named it takes your default list or your only list, else it asks which, with each list's name and ticker count. Over 15 tickers it gives a line per list and a table of the names at a level. It also gives you a text to paste into a scheduled task. A scheduled run asks nothing: it takes the list you named, else your default list, Favorites or the first list with tickers, and never another list in place of one you named. With a server that lacks the list card, it briefs up to 50 tickers.
 - **Skill `lists`.** Creates or renames a watchlist, or adds or removes tickers, with `change_watchlist` (a preview) and `apply_watchlist_change` (the save). It saves a change only after you confirm its preview. Deleting a list and changing the order of lists are done on owlmastery.com, and the skill links the page. Both tools exist only on a connection you allowed to change your lists. Codex can also ask before a tool that writes; do not set it to always allow `apply_watchlist_change`.
-- **Skill `learn`.** Explains a term in Owl Mastery's own words, shows it on one real ticker and links its Learn guide. Asked for a lesson or a quiz, it also writes three questions with their answers. It answers the question that the **Explain this** button on a chart card sends to the chat. The definitions ship with the plugin, so an explanation works before you connect.
+- **Skill `learn`.** Explains a term in Owl Mastery's own words, shows it on one real ticker and links its Learn guide. A lesson adds three questions with their answers; a quiz waits for yours. It also answers the question that the **Explain this** button on a chart card sends to the chat. The definitions ship with the plugin, so an explanation works before you connect.
 - **Skill `start`.** A short tour after you install: it checks the sign-in, says what the data is, asks whether you are new to this, invest in stocks or trade options, and shows one example and three questions to try.
 
 **Your settings.** Suggested next questions, charts on or off, short or full answers, plain or expert words, how far ahead odds look, and a default list. Change them with the `config` skill (`$config`, or pick it with `/skills`), by asking in the chat ("stop suggesting"), or under **Answers in AI apps** on your Owl Mastery profile page. They are saved in your account, so every connected app follows them. What you ask in the chat comes first.
 
-The server has twenty-one read-only tools for Codex, and `update_preferences`, which saves your answer settings. The server describes their inputs itself, so the skills name the tools and leave the schemas out. A plugin update can arrive before the server's: each skill says what to do when a tool, an input or a field it names is not there yet. The last four rows of the table are such tools.
+The server has twenty-five read-only tools for Codex, and `update_preferences`, which saves your answer settings. A newer server adds two, the last two rows of the table. The server describes their inputs itself, so the skills name the tools and leave the schemas out. A plugin update can arrive before the server's: each skill says what to do when a tool, an input or a field it names is not there yet.
 
 | Tool | Answers |
 | --- | --- |
@@ -68,12 +69,14 @@ The server has twenty-one read-only tools for Codex, and `update_preferences`, w
 | `show_price_chart` | One ticker's daily prices as a chart over 1 month to 1 year, with its gamma levels. Answers with the key numbers and a link to the ticker's page. |
 | `show_gamma_chart` | One ticker's gamma exposure as a chart: key levels, by strike, regime, calls and puts, or the change from the session before. Answers with the key numbers and a link to the ticker's page. |
 | `show_volatility_chart` | One ticker's implied volatility as a chart: cone, track, range held, rank or term structure. Answers with the key numbers and a link to the ticker's page. |
-| `show_probability` | The Probability explorer for one ticker. Answers with the implied volatility, the 68% price range the odds of closing above and below a target on a session up to 21 ahead or between two prices, the odds of touching the target by then, and a link to the explorer. Without a target it uses a price about 5% over the close. |
+| `show_probability` | The Probability explorer for one ticker. Answers with the implied volatility, the 68% price range, the odds of closing above or below a target, or between two prices, on a session up to 21 ahead, the odds of touching the target by then, and a link to the explorer. Without a target it uses a price about 5% over the close. |
 | `show_gex_explorer` | The GEX explorer for one ticker over 20, 60, 120 or 250 sessions. Answers with the latest session's spot, levels and exposure, and a link to the explorer. |
 | `screen_volatility` | The tickers with the highest IV rank, the largest implied move or implied above realized volatility, in the market, one sector or one of your watchlists. |
 | `get_market_gamma_history` | How many tickers closed above, below or at their HVL, session by session, over 20, 60 or 120 sessions. |
 | `get_open_interest` | One ticker's open interest by strike and by expiration, with the put/call ratio and max pain of each expiration. |
 | `show_greeks` | One ticker's gamma, vanna or charm exposure as a chart, by strike, by expiry or over time. Answers with the key numbers and a link. |
+| `show_market` | The market over the last session or the week as a card: breadth, each sector's average move, and the share of tickers that closed above and below their HVL. |
+| `show_watchlist` | One of your watchlists as a card, one line per ticker: the close against put support, the HVL and call resistance, the names nearest a level first. |
 
 Every answer carries a `url` to the matching page on owlmastery.com. One more tool, `get_gex_history`, serves the GEX explorer card, and the model does not see it. All figures are one daily snapshot, computed after the US close.
 
@@ -139,6 +142,7 @@ These items still block a listing, in order:
 The server already sets `readOnlyHint`, `destructiveHint` and `openWorldHint` explicitly on every tool, which the portal requires.
 
 The server serves the chart card of the `show_` tools as an MCP Apps resource, so the plugin ships no widget code.
+
 ## Keep the skills in sync
 
 The skills in `plugins/owlmastery/skills/` also ship in the Claude Code plugin repository. After you edit a skill in either repository, copy its `SKILL.md` body and its `references/` folder to the other repository unchanged. Each skill folder has its own copy of `references/connect.md`, the steps to connect each client, and every copy is the same file. The only difference allowed is in the frontmatter. The Claude Code copy has the `allowed-tools` and `argument-hint` lines, and the Codex copy leaves them out. The skill text has no client-specific wording, so the body needs no edits. Run `scripts/check-sync.sh` in the Claude Code plugin repository with this repository's path. It checks that every copy of `connect.md` is the same and that the two `skills/` folders differ only in the `allowed-tools` and `argument-hint` lines.
@@ -158,6 +162,7 @@ plugins/owlmastery/
   skills/lists/                     SKILL.md and references/connect.md
   skills/learn/                     SKILL.md, references/terms.md (generated) and references/connect.md
   skills/start/                     SKILL.md and references/connect.md
+  skills/config/                    SKILL.md and agents/openai.yaml
   LICENSE                           the same license, shipped with the plugin
 CHANGELOG.md                        what each version changed
 LICENSE                             proprietary, all rights reserved
