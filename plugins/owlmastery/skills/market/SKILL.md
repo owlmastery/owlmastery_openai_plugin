@@ -43,6 +43,8 @@ In `show_watchlist`, null is missing, never 0. `inverted` in `marks`: put suppor
 
 ## Write the answer
 
+**Names.** Reuse the user's own word for a stock: Apple stays Apple, and a ticker stays a ticker, always in capitals (AAPL for "aapl"). A stock they did not name goes by its ticker. Never copy a tool's `name` field: some are cut or shortened, such as "Lockheed" for Lockheed Martin.
+
 `notes` are caveats: pass on each about a number you give. A sentence there counts the whole match, not the rows shown: say so when the two differ. **`pluginUpdate`** in an answer: end with its `message`, once in a conversation.
 
 Market: breadth and indexes, then the sectors that led and lagged, then a few movers. Moves count `ranked` stocks, HVL shares `withGamma`: never mix them. Watchlist: each ticker's close and change, or the match table. Give each percent's range and each answer's `url` (the rows' own for `screen_volatility`). Say it is a daily snapshot, educational, not investment advice, and no prediction. Never recommend a trade, entry, stop or target.

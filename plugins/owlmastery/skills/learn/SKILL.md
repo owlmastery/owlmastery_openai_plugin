@@ -21,7 +21,7 @@ Start with one sentence on what the term tells the reader, then the definition, 
 
 ## Show it on one ticker
 
-Use the ticker the user names, or SPX. Without data for it, such as an ETF, say so and use SPX. Call `search_tickers` first for a company name, and check [`charts`](#follow-the-saved-preferences) before a `show_` call. Make at most one data call, and one `show_` call when the picture is the explanation:
+Use the ticker the user names, or SPX. Without data for it, such as an ETF, say so and use SPX. Call `search_tickers` first for a company name, and keep the user's word for it in the answer (Apple stays Apple; a ticker goes in capitals; never copy a tool's `name` field, some are cut). Check [`charts`](#follow-the-saved-preferences) before a `show_` call. Make at most one data call, and one `show_` call when the picture is the explanation:
 
 | The term is about | Call |
 | --- | --- |

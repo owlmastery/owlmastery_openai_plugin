@@ -84,9 +84,11 @@ One table, ranked only by what the user asked, dated once if all share the sessi
 
 ## Write the answer
 
-When the symbol you used is not what the user's own message says (this skill's arguments may be corrected already), open with it, such as "I read NVDIA as NVDA."
+When you corrected a mistyped ticker or name in the user's own message (this skill's arguments may be corrected already), open with it, such as "I read APPL as AAPL." A company name spelled right, such as Apple, needs no such line.
 
-Give ticker, close, session date and the data asked for in a short table or list (levels: distances, regime, 1-day range), and each answer's `url`. With levels, add one sentence of limits, such as hedging being only one force.
+**Names.** Reuse the user's own word for a stock: Apple stays Apple, and a ticker stays a ticker, always in capitals (AAPL for "aapl"). A stock they did not name goes by its ticker. Never copy a tool's `name` field: some are cut or shortened, such as "Lockheed" for Lockheed Martin. Say which ticker the numbers are of only when the company has more than one (Google: GOOGL or GOOG).
+
+Give the stock, close, session date and the data asked for in a short table or list (levels: distances, regime, 1-day range), and each answer's `url`. With levels, add one sentence of limits, such as hedging being only one force.
 
 Levels "may" slow a move, hedging "tends to" damp or add to it. The numbers are educational information, not investment advice. Asked whether to buy or sell, say in one sentence that the tools show levels, not forecasts, give the levels and stop: no list of what to weigh, how to decide or when to act. Never recommend a trade, entry, stop or target, or a level as a place to buy, sell or exit.
 

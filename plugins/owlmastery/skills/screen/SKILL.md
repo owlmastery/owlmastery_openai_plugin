@@ -37,8 +37,10 @@ Match the user's words to a screen:
 
 ## Write the answer
 
+Name a stock by its ticker, or by the user's own word for it (Apple). Never copy a row's `name`: some are cut or shortened.
+
 1. The session date, the screen in plain words, and the count (on a crossed screen, of price crossings first).
-2. A table: symbol, name, close, change, and the level with its distance or the screen's own figure (historical volatility on `most-volatile`, half the range on `wide-1-day-range`). For `screen_volatility`: symbol, name, `value` and any row figure asked for.
+2. A table: ticker, close, change, and the level with its distance or the screen's own figure (historical volatility on `most-volatile`, half the range on `wide-1-day-range`). For `screen_volatility`: ticker, `value` and any row figure asked for.
 3. One hedged sentence on what the screen may mean, never on where price goes: below the HVL dealer hedging is assumed to go with moves (maybe larger ones), above it against them (smaller); past put support moves may be faster, near a wall is no sign it holds; a wide range or high volatility is size, not direction; an extreme RSI a strong move, not a reversal.
 4. The `url`, for `screen_volatility` each row's.
 

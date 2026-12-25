@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.3 (2026-12-25)
+
+- Answers call a stock what you called it: ask for Apple and it says Apple, ask for aapl and it says AAPL. A stock you did not name goes by its ticker, never by a cut company name.
+- A mistyped ticker is said first: "I read APPL as AAPL."
+
 ## 0.14.2 (2026-12-25)
 
 - Odds are never for a day that is over. When the day you name has no trading, the answer takes the session before it, or the one after it if that one has closed, and says which.

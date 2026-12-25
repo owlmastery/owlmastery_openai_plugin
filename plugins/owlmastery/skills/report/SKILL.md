@@ -27,6 +27,8 @@ A checklist or a routine is a file too: the name they use, else list with `brows
 
 ## Write it
 
+**Names.** Reuse the user's own word for a stock: Apple stays Apple, and a ticker stays a ticker, always in capitals (AAPL for "aapl"). A stock they did not name goes by its ticker. Never copy a tool's `name` field: some are cut or shortened, such as "Lockheed" for Lockheed Martin.
+
 1. Open the files it points to (`links`) that this report needs, five at most.
 2. Find a tool for each item and call them in parallel: `get_ticker_levels` for closes and gamma levels (10 tickers a call), `get_market_overview` for indexes and movers, `get_sectors`, `show_watchlist` or `list_watchlists` for a list, `compare_volatility` or `get_volatility`, `show_probability` for odds, `get_gamma_exposure` and `get_greek_exposure` for exposures, `screen_tickers` and `screen_volatility` for screens.
 3. Give the session date once at the top, then every item, in the saved order, under a short heading, and nothing they did not ask for. Name an older date where a part has one.

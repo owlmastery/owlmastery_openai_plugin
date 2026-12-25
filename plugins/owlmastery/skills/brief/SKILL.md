@@ -34,6 +34,8 @@ With `charts` `off`, [its rule](#follow-the-saved-preferences) replaces calls 3 
 
 ## Write the brief
 
+Name a stock by its ticker, or by the user's own word for it (Apple). Never copy a tool's `name` field: some are cut or shortened.
+
 Give the session date once at the top. Date each part or ticker that differs, and say whether its close or only its levels are older (`quoteDate`, `gammaDate`, `staleGamma`, `gamma.stale`). Four parts, in order:
 
 1. **Market.** SPX and NDX first: close, change, side of the HVL (`gamma.regime`), distances to call resistance and put support, 1-day range (`oneDayMin` to `oneDayMax`); without levels, close and change alone. For `inverted` in `gamma.marks`, say put support is at or above call resistance, so they do not work as walls. Then how many stocks rose, fell and were flat, two or three movers, and on `1d` 52-week highs and lows, naming up to five of each from `highSymbols` and `lowSymbols`. On other ranges, say closes, levels and gamma counts are of the last session only, and beyond `1w` the ticker changes too.
