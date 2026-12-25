@@ -13,7 +13,7 @@ Dollars of delta (hedging) exposure per $1 move in the underlying. Calls count a
 | Call resistance | The strike with the largest net exposure. Rallies may slow there. |
 | Put support | The strike with the most negative net exposure. Declines may slow there, or speed up once price breaks through it. |
 | HVL (high volatility level) | The strike where the running sum of net exposure, from the lowest strike up, is lowest. It may mark the line between gamma regimes: price above it is on the calmer side, price below it on the more volatile side. Other sites publish a gamma flip or a zero gamma level for a similar boundary and may compute it differently, so the prices can differ. Owl Mastery publishes neither. The HVL is its closest level. |
-| Gamma wall | The strike with the largest signed gamma times open interest, puts counted as negative. It is the same strike as call resistance. |
+| Gamma wall | The strike with the largest signed gamma times open interest, puts counted as negative. It is normally the same strike as call resistance, so it is no second confirmation of it. |
 | 1-day range (`oneDayMin`, `oneDayMax`) | `spot ± spot × IV30 / √252`. An estimate of a typical day, not a limit. Price can close outside it. |
 | Front levels | Call resistance, gamma wall, HVL and put support for the nearest expiry alone. |
 | Top strikes | Strikes that are not already a level, ranked by `|net GEX × net DEX|`, with five strikes inside the 1-day range first. |

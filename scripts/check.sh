@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Checks that the copies of the skills and of the version match. scripts/build-directory-zip.sh checks the rest.
+# Usage: scripts/check.sh [path to the Claude Code plugin repository]
+# With the path, it also compares the skills of the two plugins when both are at the same version.
+set -euo pipefail
+here="$(cd "$(dirname "$0")/.." && pwd)"
+plugin="$here/plugins/owlmastery"
+skills="$plugin/skills"
+status=0
+fail() { echo "$1"; status=1; }
+version_of() { sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' "$1" | head -n 1; }
+
+# Every skill's references/connect.md is the same file.
+for f in "$skills"/*/references/connect.md; do
+  cmp -s "$skills/levels/references/connect.md" "$f" || fail "differs from the connect.md of levels: $f"
+done
+
+# The version is the same everywhere.
+version="$(version_of "$plugin/.codex-plugin/plugin.json")"
+top="$(sed -n 's/^## \([0-9][0-9.]*\).*/\1/p' "$here/CHANGELOG.md" | head -n 1)"
+[ "$top" = "$version" ] || fail "CHANGELOG.md starts at '$top', not '$version'"
+grep -qF "\"X-OwlMastery-Plugin\": \"codex/$version\"" "$plugin/.mcp.json" || fail ".mcp.json does not send codex/$version"
+grep -qF "the plugin, version $version;" "$skills/start/SKILL.md" || fail "skills/start/SKILL.md does not give version $version"
+
+# The Claude copy has three more frontmatter lines, and this one has the agents/ folders.
+claude="${1:-}"
+if [ -n "$claude" ]; then
+  other="$(version_of "$claude/plugins/owlmastery/.claude-plugin/plugin.json")"
+  if [ -z "$other" ]; then
+    fail "no Claude Code plugin at $claude"
+  elif [ "$other" != "$version" ]; then
+    echo "the Claude Code plugin is at $other, this one at $version; skipped that check"
+  else
+    extra="$(diff -r "$claude/plugins/owlmastery/skills" "$skills" | grep -E '^([<>]|Only in|Binary files)' | grep -v -E '^< (allowed-tools|argument-hint|disable-model-invocation):|^Only in .*/skills/[a-z]+: agents$' || true)"
+    [ -z "$extra" ] || fail "the skills differ from the Claude Code plugin's beyond the frontmatter:
+$extra"
+  fi
+fi
+
+[ "$status" -eq 0 ] && echo "copies in sync"
+exit "$status"

@@ -5,133 +5,123 @@ description: "Use when the user names a US stock, company or index, such as NVDA
 
 # Read a ticker's levels
 
-The tools return one snapshot per ticker, computed once a day after the US close. Nothing updates while the market is open. Read the tickers in the skill's arguments. With none there or in the conversation, ask which one.
+The tools read one daily snapshot, built after the US close. Use the tickers in the skill's arguments or the conversation; with none, ask which one. When the request says nobody can answer (a scheduled run), never ask, suggest questions or start a sign-in: report what is blocked and give the rest.
 
 ## Choose the tools
 
 Call `search_tickers` first for a company name or unsure symbol; if several match, ask which. Pass symbols without `$` and share classes with a dot (BRK.B).
 
-Owl Mastery has no ETFs. For SPY, QQQ, IWM, DIA, or any ETF, say so and call no tool for it. Offer the tracked index instead (SPX for SPY, NDX for QQQ, RUT for IWM), a separate instrument with its own prices and levels. Never give index numbers as the ETF's.
+Owl Mastery has no ETFs. For SPY, QQQ, IWM, DIA or any other, say so and call no tool for it. Offer the index (SPX for SPY, NDX for QQQ, RUT for IWM) as a separate instrument, never its numbers as the ETF's. It has no earnings dates either: say so, and give the implied move over the sessions the user names.
 
-Call the tools in the row that matches, and no others. When a question spans rows, call those of each:
+Call the tools in the row that matches, and no others. A question can span rows:
 
 | The question | Call |
 | --- | --- |
 | One ticker's levels, regime or gamma, or how it is doing | `get_ticker_levels` and `show_gamma_chart` |
-| Its price, or how it did over 1, 3 or 6 months, the year to date or 1 year | `show_price_chart` |
-| How it did today, this week, or over 2 weeks, 3 years or 5 years | See [Periods the price chart lacks](#periods-the-price-chart-lacks) |
+| Its price, or its move over 1, 3 or 6 months, the year to date or 1 year | `show_price_chart` |
+| How it did today | `quote.changePct` of `get_ticker_levels` |
+| How it did this week, or over 2 weeks, 3 or 5 years | The `1w`, `2w`, `3y` or `5y` row of its `performance`: `pct`, `from` and `to` |
 | Whether it crossed its HVL or its levels moved since the session before | `get_ticker_levels`, no chart |
-| Its implied volatility, expected move or price range | `show_volatility_chart`. Add `get_volatility` only for the IV rank, the term structure, the skew, the 1-, 5- or 10-session ranges, how many past ranges held or broke, or the history |
-| The odds that it hits or touches a price, or closes above, below or between prices | One `show_probability` call per target: it has both kinds of odds |
-| How its gamma exposure or levels changed over past sessions | `show_gex_explorer` and `get_gamma_history`, with the same period |
-| Its latest exposure by expiry, or by strike near the spot price | `get_gamma_exposure` |
-| Two to ten tickers compared by levels, regime or price | One `get_ticker_levels` call with every symbol, no charts |
-| Two to ten tickers compared by implied move, implied volatility, IV rank or skew | One `compare_volatility` call with every symbol, no charts. For tomorrow or two weeks, see also [Compare tickers](#compare-tickers) |
+| Its implied volatility, IV rank, expected move or price range, or how often past ranges held | `show_volatility_chart`. Add `get_volatility` only for term structure, skew, history, the side on which past ranges broke, or ranges of 1, 5 or 10 sessions (a saved `lookAhead` too) |
+| The odds that it touches a price, or closes above, below or between prices | One `show_probability` call per target |
+| How its gamma exposure or levels changed over past sessions | `show_gex_explorer` and `get_gamma_history` |
+| How often its call resistance or put support held | `get_gamma_history`, no chart |
+| Its latest gamma exposure by strike near the spot price | `get_gamma_exposure` |
+| Two to ten tickers by levels, regime or price | One `get_ticker_levels` call, no charts |
+| Two to ten tickers by implied move, implied volatility, IV rank or skew | One `compare_volatility` call, no charts |
 
-Pass one ticker per `show_` call. Market-wide, sector and watchlist questions belong to the `market` skill, stocks that match a condition to `screen`. Gamma on a past session, the largest strikes or expiries of the whole chain, open interest, max pain, and the price, implied volatility or Greeks of one option contract belong to `greeks`. Never give the latest session's exposure for a past date.
+Pass one ticker per `show_` call. Gamma levels, the gamma chart by strike and gamma over time are for this skill; the other Greeks, contracts, open interest, exposure by expiry or on a past session, the chain's largest strikes and what changed since a date for `greeks`. The market, sectors and watchlists are for `market`, stocks that match a condition for `screen`. Never give the latest exposure for a past date.
 
-- **`get_gamma_exposure`** lists strikes nearest spot, not the largest. Compare their sum to `total` (all strikes) before saying where exposure sits; call the biggest the largest near spot. `spot` is the `spotDate` close; name that date if it differs from `date`.
-- **`get_volatility`**: pass `history` only for volatility over time (e.g., if rising or overstating later moves).
-
-## Pick the options
-
-Leave `range`, `view` and `chart` at their defaults unless the user names another.
-
-- **Gamma history:** `period` in `show_gex_explorer` and `sessions` in `get_gamma_history` are each 20, 60, 120 or 250, with different defaults. Always pass the same value to both: the shortest that covers the question, or 60 when the user names none.
-- **Odds:** Add `targetTo` for a close between two prices. For a length of time, such as "a week from now", pass `sessions` (1 to 21; a week is 5, a month 21), never a date you worked out. Pass `date` only for a day the user names, and never both. If a non-trading-day error names nearby sessions, call once more with the prior one and say so. Label odds with the returned session.
-
-## Periods the price chart lacks
-
-- **Today or the last session.** `quote.changePct` in `get_ticker_levels`.
-- **This week or the last 2 weeks.** The `1w` or `2w` row of `performance` in `get_ticker_levels`: `pct`, with its `from` and `to`. If both that row and `sector` are missing (older server), check two other tools before answering: `get_market_overview` (`range` `1w` or `2w`) for indexes like SPX, or `get_sectors` with that range and the stock's known GICS sector (like Information Technology for NVDA). While the stock is not in `stocks` and `nextOffset` exists, call again with it as `offset`. Only then try one other sector it could fit. Give `changePct` with the date in `from`. When the data ends before the week the user means, give the last week it has all the same, with its dates.
-- **3 or 5 years.** The `3y` or `5y` row of `performance`, the same way: an older server lacks `3y`, and the same two tools may have it.
-
-`1w`, `2w` and `1m` run back from the latest session, not from Monday or the 1st. No tool has week to date or month to date: say so when asked.
-
-When no answer has the ticker or period, say Owl Mastery has no figure for it. You may add periods it has, each with its own name and dates. Never pass one off as the period asked for.
+- **`get_ticker_levels`:** when one part answers the question, pass `parts`: `["levels"]`, `["performance"]` or `["signals"]`.
+- **`get_gamma_exposure`** lists the strikes nearest spot, so its biggest is only the largest there. Compare their sum with `total` before saying where exposure sits.
+- **`get_volatility`:** pass `history` only for volatility over time, such as whether it is rising or overstated later moves.
+- **`range`, `view`, `chart`:** leave the defaults unless the user names another.
+- **Gamma history:** pass the same `period` (`show_gex_explorer`) and `sessions` (`get_gamma_history`): the shortest of 20, 60, 120 or 250 that covers the question, 60 when none is named.
+- **Periods.** `1w`, `2w` and `1m` run back from the latest session, not from Monday or the 1st; no tool has week or month to date: say so when asked. If the data ends before the week the user means, give its last week, with dates. For a missing row, first try its line for [an older server](#when-the-server-is-older-than-this-skill), then say no answer has the period. Give other periods only under their own names and dates.
+- **Odds:** for a length of time pass `sessions` (1 to 21; a week is 5, a month 21), never a date you worked out; `date` only for a day the user names, and never both. If the error for a day without trading names nearby sessions, call once more with the prior one and say so. `targetTo` adds a close between two prices.
 
 ## Read the result
 
-State the session: `date` in `show_` results (`show_price_chart` puts levels in `gammaDate`), and `asOf` (price) and `gamma.date` (levels) in `get_ticker_levels`. Give both if they differ; if `gamma.stale` is true, say levels are older than the close. If `asOf` is before `latestSession`, say the ticker has no latest-session price. If over one weekday before today, say which session the data is from.
+State the session: `date` in `show_` results, `asOf` in `get_ticker_levels`. Where the levels (`gammaDate`, `gamma.date`) or the close (`spotDate`) have another, give both; `gamma.stale` true means levels older than the close: say so. If `asOf` is before `latestSession`, say the ticker has no latest-session price. Flag data over one weekday old.
 
-Put the close next to each level, with its distance from `gamma.distances`. Only for a level it lacks, such as a `front` level, work it out: `(level / close - 1) × 100`. Then check:
+Put the close next to each level, with its distance from `gamma.distances`. Work out only one it lacks, such as a `front` level: `(level / close - 1) × 100`. Then check:
 
-- **Nulls.** `gamma` null: the ticker has no gamma levels, so say so and report its price and signals. `gamma.total`, or `net` in `get_gamma_history`, null: the net exposure is not known, never 0. Any other null, or empty `ranges`: report what is there and name what is missing.
-- **`notFound` lists symbols.** Run each through `search_tickers` before you say it does not exist. An ETF needs no search: `notes` names those.
-- **`gamma.prior`** is the valued session before `gamma.date`; give both dates. `crossed` is `below` or `above` if close moved to that side of HVL since then, else null (no crossing or missing value). A level moved if it differs from `gamma.levels`. Compare levels only when `split` is false (true = split between the two days, say so; null = unknown). `crossed` always holds.
-- **IV rank and IV percentile.** `rank.ivRank` and `rank.percentile` are two numbers: never call one the other. Both cover the last `rank.sessions` sessions, at most 92 and not 52 weeks: say so.
-- **How many ranges held.** `rank.insidePct` percent of `rank.rangeScored` past ranges, where about 68 is what the range promises. `rank.above` and `rank.below` count those that broke on each side, and `rank.largestAbove` and `rank.largestBelow` are the largest 21-session moves among them, as fractions.
-- **Ranges.** Name the session each one is for, `until`.
-- **Units.** Volatilities are yearly fractions: 0.25 is 25%. Only the `volatility` signal of `get_ticker_levels` is in percent already: 25 is 25%. `ret21` is a fraction: 0.05 is 5%.
-- **The gamma wall is call resistance.** It is the same strike, not a second confirmation.
-- **`front` levels** are those of the nearest expiry alone, the one 0DTE traders watch. They stop mattering once it passes.
-- **`history` rows.** Oldest first. `rv21` and `ret21` are the volatility and the return of the 21 sessions that followed, so the last 21 rows lack both. Compare `iv21` with `rv21` only on rows that have both, and say how many.
+- **`notes`** are caveats: pass on every one that touches a number you give.
+- **A null**, or empty `ranges`, is missing, never 0: say what is missing. `gamma` null: say there are no gamma levels, and give the close and any signals in the answer, without a second call. `implied` null: no usable implied volatility.
+- **`notFound`.** Try `search_tickers` before you say a symbol does not exist, except an ETF, which `notes` names.
+- **`gamma.marks`.** `inverted`: put support is at or above call resistance, so give both strikes, say they do not work as walls, and call neither a support or a resistance to watch. `thin`: little gamma behind the levels.
+- **`gamma.prior`** is the valued session before `gamma.date`; give both dates. `crossed` is the side of its HVL on which the close ended up; null is no crossing or a missing value. `moved` is what crossed: `close` the price, `hvl` the level, or `both`; null is not known. For `hvl`, say the HVL moved, never that the price fell or rose through it. Compare its levels with `gamma.levels` only when `split` is false; true is a split or a large payout in between (say so), null not known.
+- **`levelsHeld`.** Each wall was scored from `from` to `to`, on the sessions that closed inside it: say `held` of `held + broke` next closes stayed inside, by closes and not intraday, and give `alreadyBeyond` apart. Counts of the past: no percent, chance or word on the next session. Null: say the sessions to count are not known. Count nothing by hand.
+- **`ivRank` and `percentile`** are not the same: never swap them. Both cover the last `rank.sessions` sessions, at most 92 and not 52 weeks: say so.
+- **How many ranges held.** `insidePct` percent of `rangeScored`; the model's range implies about 68, no promise. `rank.above` and `rank.below` count the breaks on each side, `rank.largestAbove` and `rank.largestBelow` their largest 21-session moves, as fractions.
+- **Ranges.** Name the session each one is for, `until`. With `shortMovesFrom`, say that moves, ranges and odds before session 21 are estimated from the 21-session volatility.
+- **Units.** Volatilities and `ret21` are fractions: 0.25 is 25%. Only the `volatility` signal of `get_ticker_levels` is in percent already.
+- **The gamma wall** is normally the call resistance strike, so no second confirmation. **`front` levels** are of the nearest expiry alone, the 0DTE one, and end with it.
+- **`history` rows.** `rv21` and `ret21` are of the 21 sessions that followed. Compare `iv21` with `rv21` only on rows with both, and say how many.
 
-For what a level means, how it is computed or which field holds a volatility figure, read `references/glossary.md`.
+For what a level means, how it is computed or which volatility field is which, read `references/glossary.md`.
 
 ## Answer from a chart tool
 
-- **Give the key numbers**, so the answer stands alone without the chart.
-- **A touch is not a close.** `touch` is the odds of trading at target anytime up to that session's close. `above`, `below`, and `between` are close-only (`between` does not mean staying there). For hit, touch, or reach, lead with touch odds, then close odds; for a close, give close odds. State target, session, and that the model is log-normal with no drift. Never compute other odds yourself.
-- **Odds out of range.** When the error names the explorer's range, tell the user and offer a price inside it. For a date more than 21 sessions ahead, say the odds stop at 21 sessions.
+- Give the key numbers: the answer stands without the chart.
+- **A touch is not a close.** `touch` is the odds of trading at the target at any time up to that session's close; `above`, `below` and `between` are of the close (`between` is not staying there). For hit, touch or reach, lead with `touch`, then the close odds; for a close, give those. A number for touching a price comes only from `show_probability`'s own `touch`: without it, no figure and no rule of thumb. Never compute other odds. State target, session (`key.session`, not the snapshot's `date`) and the model: log-normal, no drift.
+- **Odds out of range.** When the error names the explorer's range, say so, give no odds (not even "low"), and offer a price inside it. Past 21 sessions, say the odds stop there.
 - **`show_gex_explorer` answers the latest session.** Describe the change from the dated `get_gamma_history` rows.
 
 ## Describe the regime
 
-`gamma.regime` compares the close with the HVL alone. Above it, dealer hedging is assumed to lean against moves, which can come with tighter ranges. Below it, hedging is assumed to go with them, which can make moves larger and faster. Rallies may slow at call resistance. Declines may slow at put support, or speed up once price breaks it. None of this says where price will go.
+`gamma.regime` compares the close with the HVL alone. Above it, dealer hedging is assumed to lean against moves, which can mean tighter ranges; below it, to go with them, which can make them larger and faster. Rallies may slow at call resistance, declines at put support, or speed up past them. None of it says where price goes.
 
-Owl Mastery publishes no gamma flip or zero gamma level: answer with the HVL, its closest level. For the call wall or resistance give call resistance, and for the put wall or support give put support. Say that other sites may compute theirs differently.
+Owl Mastery has no gamma flip or zero gamma: give the HVL, its closest level. The call wall is call resistance, the put wall put support. Say that other sites may compute theirs differently.
 
 ## Compare tickers
 
-Answer with one table, ranked only by what the user asked. Give the session date once if every ticker shares it, else per ticker.
+One table, ranked only by what the user asked, dated once if all share the session, else per ticker.
 
-- **Levels, regime or price.** Close, each level's distance and the regime. Compare distances in percent, not dollar prices.
-- **Implied move, volatility, IV rank, or skew.** The 68% move, up or down, in percent: `move1Pct` (tomorrow), `move5Pct` (week), `move10Pct` (2 weeks), `move21Pct` (month). If `move1Pct` or `move10Pct` is missing, never scale another move: call `get_volatility` once per ticker, take the `ranges` row with `sessions` 1 or 10, and compute `(high68 - low68) / 2 / anchor × 100`. Skew is `put25` minus `call25`. Omit and name tickers with a null figure or in `noVolatility` or `notFound`.
+- **Levels, regime or price.** Close, regime and each level's distance, compared in percent, not dollars.
+- **Implied move, volatility, IV rank, or skew.** The 68% move, up or down, in percent: `move1Pct` (the next session), `move5Pct` (week), `move10Pct` (2 weeks), `move21Pct` (month). If the one asked for is missing, never scale another: call `get_volatility` once per ticker, take the `ranges` row of its `sessions`, and compute `(high68 - low68) / 2 / anchor × 100`. Skew is `put25` minus `call25`. Omit and name tickers with a null figure or in `noVolatility` or `notFound`.
 
 ## Write the answer
 
-Compare the symbol you used with the user's own message, because this skill's arguments may be corrected already. When they differ, open with what they wrote and what you read it as, such as "I read NVDIA as NVDA."
+When the symbol you used is not what the user's own message says (this skill's arguments may be corrected already), open with it, such as "I read NVDIA as NVDA."
 
-Give ticker, close, session date, and the requested data in a short table or list (for levels: distances, regime, 1-day range). Add each answer's `url` (its owlmastery.com page). When relying on levels, add one sentence of limits, such as daily open interest counts and hedging being one force among many.
+Give ticker, close, session date and the data asked for in a short table or list (levels: distances, regime, 1-day range), and each answer's `url`. With levels, add one sentence of limits, such as hedging being only one force.
 
-Use the site's wording: levels "may" slow a move, hedging "tends to" damp or add to it. The numbers are educational information, not investment advice. If the user asks whether to buy or sell, say in one sentence that the tools show levels and not forecasts, then give the levels and stop: no list of what to weigh, how to decide or when to act. Never recommend a trade, an entry, a stop or a target, or present a level as a place to buy, sell or exit.
+Levels "may" slow a move, hedging "tends to" damp or add to it. The numbers are educational information, not investment advice. Asked whether to buy or sell, say in one sentence that the tools show levels, not forecasts, give the levels and stop: no list of what to weigh, how to decide or when to act. Never recommend a trade, entry, stop or target, or a level as a place to buy, sell or exit.
 
 ## Follow the saved preferences
 
-When `get_preferences` is among the tools, call it once in a conversation, beside your first call; it counts toward no limit in this skill. What the user says in the chat comes first, and null means no choice. `PRO_REQUIRED` or a sign-in error from it ends the run; ignore any other failure, without a retry or a mention.
+Call `get_preferences`, if available, once: beside your first call, but before a `show_` call or one whose horizon the user did not name (`charts` and `lookAhead` decide those). The chat overrides it; null is no choice. `PRO_REQUIRED` or a sign-in error from it ends the run; ignore any other failure, without a retry or a mention.
 
-- **`answerLength`:** `short` gives the asked figures, one sentence on their meaning, date, and link; `full` answers as this skill describes.
-- **`wording`:** `plain` uses everyday words and explains each market term first time (briefly if short); `expert` leaves terms unexplained.
-- **`lookAhead`:** sessions ahead (5, 10, or 21) for odds or expected move when no time is named. Say which you used.
-- **`charts`:** for `off`, use `get_ticker_levels` in place of `show_gamma_chart` and `show_price_chart`, `get_volatility` for `show_volatility_chart`, and `get_gamma_history` for `show_gex_explorer`. Keep `show_probability` (only it has odds), or any `show_` tool when the user asks for a chart.
-- **`suggestions`:** only for `on`. Skip them after a short answer (by preference or request), a single figure, a question to the user or a failed call. Otherwise end with "Next, reply with a number:" and three short numbered questions these tools can answer, on this answer's tickers and numbers. The first time in a conversation, add (say "stop suggesting" to turn these off). No trades, and no question tool: it can hide the answer. A reply of only 1, 2 or 3 asks that question.
+- **`answerLength`:** `short` gives the asked figures, one sentence on their meaning, date and link.
+- **`wording`:** `plain` explains each market term on first use in everyday words, briefly if short; `expert` explains none.
+- **`lookAhead`:** sessions ahead (5, 10 or 21) for odds or an expected move when no time is named. Say which.
+- **`charts`:** for `off`, use `get_ticker_levels` for `show_gamma_chart` and `show_price_chart`, `get_volatility` for `show_volatility_chart`, `get_gamma_history` for `show_gex_explorer`. Keep `show_probability` (only it has odds) and any chart the user asks for.
+- **`suggestions`:** only for `on`, and not with `nextOnCard` or after a short answer, single figure, failed call, question to the user or request for trade advice. End with "Next, reply with a number:" and up to three short numbered questions on facts of this answer, each answered in a call or two: one deeper, one on change over time, one wider (sector, the user's list, market; no peers you pick). Odds: at the nearest level, within three times the 21-session implied move, over `lookAhead` or 10 sessions, 21 at most. "Moved" or "crossed" only if shown here. No trade, ETF, earnings, news, "today", "tomorrow" or repeat. The first time in a conversation, add (say "stop suggesting" to turn these off). No question tool. A reply of only 1, 2 or 3 asks that question.
 
-No preference drops a date, a warning about old data, a unit, a link, a missing number you must name, the not-advice sentence, a question or a confirmation. A request about one answer ("shorter", "no chart") is followed, not saved. For a lasting change ("stop suggesting", "always short"), call `update_preferences` with only that and give its `message`; a reset needs a yes first. Without that tool, link https://owlmastery.com/profile.
+No preference drops a date, caveat, unit, link, missing number, confirmation, needed question or the not-advice sentence. Do not save a request about one answer ("shorter"). For a lasting change ("stop suggesting"), call `update_preferences` with only that and give its `message`; a reset needs a yes first. No such tool: link https://owlmastery.com/profile.
 
 ## When the server is older than this skill
 
-When an answer lacks a field below (missing, not null), or a tool or input is missing or refused as unknown or unexpected, do this instead. Do not repeat the refused call:
+For a field that is missing (not null), or a tool or input that is missing or refused as unknown. Never repeat a refused call unchanged.
 
-| Missing | Do this |
-| --- | --- |
-| `gamma.distances`, `regime`, `stale` | Use the distance formula, compare the close with the HVL, and `gamma.date` with `asOf` |
-| The `1w`, `2w` and `3y` rows, with `sector` missing too | See [Periods the price chart lacks](#periods-the-price-chart-lacks) |
-| `gamma.prior` | `get_gamma_history` with `sessions` 20, one call per ticker: for a crossing, compare each of the last two `days`' `spot` with its own `hvl`, and give both dates. Never compare the two days' levels: a split between them would not show |
-| `compare_volatility` | One `get_volatility` call per ticker, as [Compare tickers](#compare-tickers) says for `move10Pct`, with the row of `sessions` 5 for a week or 21 for a month |
-| `rank.ivRank` | `(implied.h21 - rank.low) / (rank.high - rank.low) × 100`, or 50 when `high` equals `low`, and say you derived it. Not available without all three |
-| `rank.insidePct` | `get_volatility` with `history` 92: `rank.inside` of the rows that have both `iv21` and `ret21`, never of `rank.scored`. Not available with no such row |
-| `rank.above`, `rank.below` | Only when the user asks how many broke, or on which side: `get_volatility` with `history` 92. On the rows with both `iv21` and `ret21`, the range is `iv21 × 0.2887` either way: count the `ret21` above it and those below its negative, and take the largest on each side. Say you derived it |
-| `date` | Count the trading days after the latest session up to that day, without weekends and market holidays, as `sessions`. If the answer names another session, correct the count once |
-| `touch` | Give the odds of closing beyond the price, and say without a number that touching it is at least as likely |
-| `targetTo` | Call once per price with the same `sessions`, and subtract the odds above the higher price from those above the lower one. Say about |
+- **`parts`:** call without it.
+- **`gamma.marks`:** put support at or above call resistance is `inverted`.
+- **`gamma.prior.moved`:** with `split` false, compare `prior.close` and the latest close with `prior.hvl`. On two sides, the price crossed; on one, the HVL moved over it; one exactly at it, not known.
+- **`levelsHeld`:** say the server does not count this yet.
+- **`gamma.distances`, `regime`, `stale`:** the distance formula, the close against the HVL, `gamma.date` against `asOf`.
+- **`1w`, `2w`, `3y` rows, with `sector` missing too:** `get_market_overview` with that `range` for an index, or `get_sectors` with it and the stock's GICS sector (NVDA: Information Technology). While the stock is not in `stocks`, call again with `nextOffset` as `offset`; only after the last page try one other sector it could fit. Give `changePct` and `from`.
+- **`gamma.prior`:** `get_gamma_history` with `sessions` 20, one call per ticker: for a crossing, compare each of the last two `days`' `spot` with its own `hvl`, and give both dates. Never compare the two days' levels: a split between them would not show.
+- **`compare_volatility`:** `get_volatility` per ticker, as for a missing move above.
+- **`ivRank`, `percentile`:** those of `rank` in `get_volatility`. No `ivRank` there: `(implied.h21 - rank.low) / (rank.high - rank.low) × 100`, or 50 when `high` equals `low`, and say you derived it. Not available without all three.
+- **`insidePct`:** `get_volatility` with `history` 92: its `rank.insidePct`, else `rank.inside` of the rows that have both `iv21` and `ret21`, never of `rank.scored`. Not available with no such row.
+- **`rank.above`, `rank.below`:** only when asked how many broke, or on which side: the same call. On those rows, count the `ret21` beyond `iv21 × 0.2887` on each side, and take the largest of each. Say you derived it.
 
 ## When the tools are missing or a call fails
 
 Never fill a gap with an estimate or another data source.
 
-- **No Owl Mastery tool in this session.** If tools load on demand, look up `get_ticker_levels` by name first. If still missing, Owl Mastery is not connected: call `authenticate` if offered, or give the user's client steps from `references/connect.md` in 2-3 sentences and link https://owlmastery.com/connect. Answer once tools appear; if not, have the user ask again in a new conversation.
-- **401 or unauthorized.** No valid sign-in. Start sign-in the same way, without the lookup.
-- **`PRO_REQUIRED`.** Connection is fine, but Owl Mastery Pro is off. Do not retry, call other Owl Mastery tools, or sign in. Give the error's pricing link and say tools work again once Pro is on.
-- **429, timeout, or "something went wrong".** Wait a second and retry once. If it fails again, say the server failed, report other results, and stop.
-- **Any other tool error.** Do what it says to try next, such as `search_tickers` for an unknown ticker. If it says the ticker has no gamma exposure, volatility or data, say so without a cause, report what the other tools returned, and do not retry.
+- **No Owl Mastery tool, or a 401:** follow `references/connect.md`.
+- **`PRO_REQUIRED`:** connected, but Owl Mastery Pro is off: give the error's link and say the tools return with Pro. No retry, other Owl Mastery call or sign-in.
+- **429, BUSY, a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again, say the server failed, report what other calls gave, and stop.
+- **Any other error:** do what it says to try next. For a ticker without gamma exposure, volatility or data, say so without a cause, report the rest, and do not retry.

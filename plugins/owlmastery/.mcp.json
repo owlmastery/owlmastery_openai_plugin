@@ -2,7 +2,17 @@
   "mcpServers": {
     "owlmastery": {
       "url": "https://owlmastery.com/mcp",
-      "http_headers": { "X-OwlMastery-Plugin": "codex/0.13.2" }
+      "http_headers": { "X-OwlMastery-Plugin": "codex/0.14.0" },
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://owlmastery.com/oauth/authorize",
+            "tokenUrl": "https://owlmastery.com/oauth/token",
+            "client": { "mode": "cimd" }
+          }
+        }
+      }
     }
   }
 }

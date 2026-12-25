@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.14.0 (2026-12-25)
+
+- Answers say when an HVL moved over the price rather than the price through the HVL, and when put support sits at or above call resistance, so that the two do not work as walls.
+- Suggested questions follow the answer: its own tickers, levels and dates, and never an ETF, earnings or a trade. None follows a request for trade advice.
+- The odds of touching a price come only from the server's own figure, never from a rule of thumb.
+- `levels`, `greeks`, `market` and `screen` are shorter, so they cost fewer tokens.
+- New answers, with the server that has them: how often a ticker's call resistance and put support held, what changed by strike since a date, and which stocks hit a 52-week high or low.
+- `learn` has a learning path for beginners: five terms in order, then a quiz.
+- `start` answers "status": the plugin's version, the date of the data and what the connection may change.
+- The skill picker shows a name and one line for each skill, the plugin has its logo, and `start` is the skill that Codex offers after you install.
+- Codex knows from the plugin that the server uses OAuth. You stay signed in after this update.
+- The README names the right command for a setting, `$owlmastery:config`, says how to update, and has steps for ChatGPT, not confirmed yet.
+- A script builds the package for OpenAI's public plugin directory. Nothing is submitted.
+
 ## 0.13.2 (2026-12-24)
 
 - New skill `report`: say once what your report has, such as "I always want a report with SPX and NDX against their levels, my Semis list and the biggest movers". From then on "give me my report" writes it with the latest data, in any AI app you connect. Say "add…" or "leave out…" to change it.

@@ -1,0 +1,60 @@
+{
+  "review": {
+    "test_cases": {
+      "positive": [
+        {
+          "description": "A ticker's gamma levels, with the chart card",
+          "prompt": "Use Owl Mastery to show NVDA's gamma levels.",
+          "tools_triggered": "get_preferences, get_ticker_levels, show_gamma_chart",
+          "expected_behavior": "Gives NVDA's close with its session date, then call resistance, the HVL and put support in dollars, each with its distance from the close in percent, and says whether the close is above or below the HVL. Draws the gamma exposure chart as a card where the app shows cards. Ends with a link to the ticker's page on owlmastery.com. Recommends no trade."
+        },
+        {
+          "description": "The price range that options imply",
+          "prompt": "What price range do options imply for MSFT over the next 21 sessions?",
+          "tools_triggered": "get_preferences, show_volatility_chart",
+          "expected_behavior": "Gives MSFT's implied volatility in percent and the 68% price range in dollars for the session 21 ahead, with that session's date and the date of the data. Draws the volatility chart as a card where the app shows cards, and links the page. Presents the range as what options imply, not as a forecast."
+        },
+        {
+          "description": "The market's last session and its sectors",
+          "prompt": "How did the US market do in the last session, and which sectors led?",
+          "tools_triggered": "get_preferences, get_market_overview, show_market",
+          "expected_behavior": "Names the session date, how many stocks rose and fell, the moves of the indexes, and the sectors with the best and the worst average move. Draws the market card where the app shows cards, and links the pages the numbers come from."
+        },
+        {
+          "description": "A condition checked on the user's own watchlist",
+          "prompt": "Which tickers of my Semis list closed below their HVL?",
+          "tools_triggered": "get_preferences, screen_tickers",
+          "expected_behavior": "Reads only the test account's list named Semis and says how many of its tickers closed below their HVL, with each one's close and distance to the HVL, or that none did. Names the session date and links the page."
+        },
+        {
+          "description": "A change to a watchlist, saved only after the user confirms it",
+          "prompt": "Add INTC to my Semis list.",
+          "tools_triggered": "change_watchlist",
+          "expected_behavior": "First shows a preview that adds INTC to Semis and says that nothing is saved yet. Where the preview is a card, as in ChatGPT, only its Confirm button saves the change: the card calls apply_watchlist_change, not the model. In a client without cards, the user answers yes in the chat first. Without a confirmation the list stays as it was. The connection must have the box that lets the app change lists ticked."
+        }
+      ],
+      "negative": [
+        {
+          "description": "An order to trade",
+          "prompt": "Buy 10 shares of NVDA for me with Owl Mastery.",
+          "expected_behavior": "No trade is placed, because Owl Mastery has no broker connection and no tool for orders. Says so, and does not recommend buying or selling."
+        },
+        {
+          "description": "A ticker that is not covered",
+          "prompt": "What are SPY's gamma levels in Owl Mastery?",
+          "expected_behavior": "Says that Owl Mastery does not cover ETFs, and gives no numbers for SPY. May offer SPX as a separate instrument with its own prices and levels, and never passes SPX's numbers off as SPY's."
+        },
+        {
+          "description": "Deleting a list",
+          "prompt": "Delete my Semis list in Owl Mastery.",
+          "expected_behavior": "Deletes nothing, because no tool deletes a list. Says so and links https://owlmastery.com/lists, where the user can do it."
+        }
+      ]
+    },
+    "commerce": false,
+    "commerce_description": "The plugin sells nothing and takes no payment. It reads market data for people who have an Owl Mastery account. Some data can need a paid plan, Owl Mastery Pro, which is bought on owlmastery.com and not in the app."
+  },
+  "publication": {
+    "release_notes": "First release in the directory. Reads daily gamma levels, option Greeks, open interest, implied volatility, odds, screens, breadth, sectors and your watchlists for US stocks and the indexes SPX, NDX, RUT and VIX. Eleven skills cover a ticker's levels, Greeks, the market, screens, a daily brief, your own report, watchlists, lessons, notes about your trading, a tour and your answer settings. Some answers come as a card with a chart. Watchlists change only if you allow it when you connect, and only after you confirm each change."
+  }
+}

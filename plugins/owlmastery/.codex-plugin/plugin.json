@@ -1,7 +1,7 @@
 {
   "name": "owlmastery",
-  "version": "0.13.2",
-  "description": "Connects Codex to the Owl Mastery MCP server and teaches it to read gamma levels, option Greeks, implied volatility and market data.",
+  "version": "0.14.0",
+  "description": "Reads Owl Mastery's daily gamma levels, option Greeks, implied volatility and market data for US stocks and indexes in ChatGPT and Codex.",
   "author": {
     "name": "Owl Mastery",
     "url": "https://owlmastery.com"
@@ -26,7 +26,7 @@
   "interface": {
     "displayName": "Owl Mastery",
     "shortDescription": "Gamma levels and market data",
-    "longDescription": "Read Owl Mastery's daily gamma levels (call resistance, put support, HVL, gamma wall and the 1-day range), option Greeks (vanna, charm and delta exposure, and the Greeks of single contracts), implied volatility and implied price ranges, daily screens such as the stocks in negative gamma, market breadth, sector moves and your own watchlists for US stocks and indexes. More than twenty read-only tools connect Codex to the Owl Mastery server, and eleven skills, levels, greeks, market, screen, brief, lists, learn, start, config, memory and report, teach Codex how to read the results, write a daily or weekly brief of the market and your watchlist, change your watchlists, explain a term on a real ticker, show a new user around, change how Codex answers, remember notes about your trading, and write the report you described once. Two more tools save those answer settings, notes and files when you ask. Two others change your watchlists, only when you allowed it as you connected, and each change is saved only after you confirm it. Some of the tools show a ticker's price, gamma, volatility, Greeks, odds of closing above, below or between prices or gamma history as a chart in apps that support MCP Apps, and give the numbers and a link to the page on owlmastery.com in the others. You sign in once with your Owl Mastery account in the browser; the plugin stores no key. All figures are one daily snapshot, computed after the US close. The data is educational information, not investment advice.",
+    "longDescription": "Ask about a US stock or the indexes SPX, NDX, RUT and VIX, and get Owl Mastery's numbers from the last US close, with a link to the page that shows them.\n\nWhat you can do: read a ticker's gamma levels (call resistance, put support, the high volatility level or HVL, and the gamma wall), its option Greeks and open interest, its implied volatility and expected range, and the odds of closing above or touching a price. Screen the market, for example for stocks in negative gamma. Follow breadth, sectors and your own watchlists, get a brief of the day or the week, and have a term explained on a real ticker. Say once what your own report has, then ask for it with the latest data, or have it remember notes about your trading. In apps that draw cards, some answers come as a chart.\n\nFor investors and options traders, and for anyone who wants to learn how options positioning works.\n\nLimits: there is one snapshot per session, computed after the US close. There are no live prices, options flow, news or earnings dates, and ETFs are not covered. You sign in once in the browser with your Owl Mastery account, and the plugin stores no key. It saves how you want answers, and your notes and files, when you ask it to, and changes your watchlists only if you allowed that when you connected, and only after you confirm each change. The data is educational information, not investment advice.",
     "developerName": "Owl Mastery",
     "category": "Finance",
     "capabilities": [
@@ -36,10 +36,17 @@
     "websiteURL": "https://owlmastery.com",
     "privacyPolicyURL": "https://owlmastery.com/privacy",
     "termsOfServiceURL": "https://owlmastery.com/terms",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
     "defaultPrompt": [
       "I just installed Owl Mastery. What can it do?",
       "Use Owl Mastery to show NVDA's gamma levels.",
       "Use Owl Mastery to summarize today's market."
     ]
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/start/SKILL.md"
+    }
   }
 }

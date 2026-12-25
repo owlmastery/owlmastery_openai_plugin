@@ -1,0 +1,32 @@
+# Checks that every copy of the skills and of the version matches, and that the directory package builds.
+# It needs no secret. It works on pull requests from forks, so it never uses pull_request_target.
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: codex
+          persist-credentials: false
+      # The Claude Code plugin ships the same skills.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: owlmastery/owlmastery_claude_plugin
+          path: claude
+          persist-credentials: false
+      # The two repositories get a new version one after the other, so the skills are compared only at the same version.
+      - name: Check the copies of the skills and of the version
+        run: codex/scripts/check.sh "$GITHUB_WORKSPACE/claude"
+      - name: Check and build the package for the public directory
+        run: codex/scripts/build-directory-zip.sh

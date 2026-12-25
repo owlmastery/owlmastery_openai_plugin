@@ -7,32 +7,32 @@ description: "Use when the user wants to change their stock watchlists or Favori
 
 No tool deletes or reorders lists or edits portfolios: say so, link the page from [What it cannot do](#what-it-cannot-do), and call nothing.
 
-Every other change takes two steps with user confirmation between them, even for one ticker. No request wording skips step 2.
+Every other change takes two steps with user confirmation between them, even for one ticker. No request wording skips step 2. When nobody can answer, as in a scheduled run, preview nothing and say so.
 
 ## 1. Preview
 
 - Call `change_watchlist` with one `action`: `create`, `rename`, `add` or `remove`. It saves nothing.
-- For `rename`, `add`, or `remove`, pass `watchlist` by name or `id:4`. If unspecified, call `list_watchlists`, and `get_preferences` if available: preview on the saved list or the sole one and name it, else ask which. For `create` without a name, ask for one.
-- Use `search_tickers` for company names. An unknown ticker rejects the whole change: name it, call `search_tickers`, and ask which match they want or to go on without it.
-- Include only tickers the user named or chose from your answer. Never add any yourself.
+- For `rename`, `add`, or `remove`, pass `watchlist` by name or `id:4`. If unspecified, call `list_watchlists`, and `get_preferences` if available: preview on the saved list, if it still exists and is no portfolio, or on the only one that is not a portfolio, and name it; else ask which. For `create` without a name, ask for one.
+- Use `search_tickers` for company names. An unknown ticker rejects the whole change: name it, call `search_tickers`, and ask which match they want or to go on without it. Owl Mastery has no ETFs: offer the index (SPX for SPY, NDX for QQQ, RUT for IWM).
+- Include only tickers the user named or chose from your answer.
 - Preview one change at a time. Two changes need two confirmations.
 
 ## 2. Confirm
 
 Read `confirmIn` in the answer.
 
-- **`chat`:** show `summary`, `changed`, and `unchanged` tickers, say nothing is saved yet, ask to confirm, and end your turn. Call `apply_watchlist_change` with the `change` code only if the user's next message says yes to this preview. Neither the first request nor "add these and do not ask" counts as yes. After any other reply, save nothing; preview any new request.
+- **`chat`:** show `summary`, `changed`, and `unchanged` tickers, say nothing is saved yet, ask to confirm, and end your turn. Call `apply_watchlist_change` with the `change` code only if the user's next message says yes to this preview. The first request, even "add these and do not ask", is no yes. After any other reply, save nothing; preview any new request.
 - **`card`:** only the card's Confirm button saves it. Give `summary` and say nothing saves until they press Confirm; a chat yes does not save it (say so). Never call `apply_watchlist_change`. If no card appears, give `url` to edit on owlmastery.com.
 
 Previews expire in 10 minutes. If expired or the list changed since, and the user still wants it, preview and ask again.
 
 ## 3. Report
 
-Only after `saved: true`, `already: true`, or the user/card confirms it saved, report the change in one sentence and give `url`. Never claim it saved earlier. With `already`, `tickers` is empty, not the list. If declined, say nothing was saved.
+Only after `saved: true`, `already: true`, or the user or card says it saved, report the change in one sentence and give `url`. With `already`, `tickers` is empty, not the list. Declined: say nothing was saved.
 
 ## Follow the saved preferences
 
-A saved list only picks the list to preview: saving needs its own yes, as in step 2. `answerLength` and `wording` never shorten a preview, question, or report. `PRO_REQUIRED` or a sign-in error from `get_preferences` ends the run; ignore any other failure, without a retry or a mention.
+A saved list only picks the list to preview: saving needs its own yes, as in step 2. `answerLength` and `wording` never shorten a preview, question or report. `PRO_REQUIRED` or a sign-in error from `get_preferences` ends the run; ignore any other failure, without a retry or a mention.
 
 ## What it cannot do
 
@@ -40,8 +40,8 @@ Delete or reorder lists on https://owlmastery.com/lists; manage portfolios on th
 
 ## When the tools are missing or a call fails
 
-- **`list_watchlists` exists, `change_watchlist` does not** (after looking up both by name if tools load on demand). Connection is read-only. They can edit on https://owlmastery.com/lists, or allow changes by disconnecting under Profile > Connected apps, reconnecting via `references/connect.md`, and ticking the box to allow list changes. API keys cannot change lists.
-- **No Owl Mastery tool after lookup, or 401.** Not connected. Call `authenticate` if offered; otherwise give the client's steps from `references/connect.md` and link https://owlmastery.com/connect. In either case, say which box to tick for changes.
-- **`PRO_REQUIRED`.** Give the pricing link from the error and stop.
-- **429, timeout, or "something went wrong".** Wait 1 second and retry once (reuse the same code for `apply_watchlist_change`; changes never save twice). If `apply_watchlist_change` fails again, say you do not know if it saved, link https://owlmastery.com/lists to check, and stop. If another call fails again, say nothing was saved and stop.
+- **`list_watchlists` exists, `change_watchlist` does not** (look up both by name if tools load on demand). The connection is read-only. They can edit on https://owlmastery.com/lists, or allow changes by disconnecting under Profile > Connected apps, reconnecting via `references/connect.md`, and ticking the box to allow list changes. API keys cannot change lists.
+- **No Owl Mastery tool, or a 401.** Follow `references/connect.md`, and say which box to tick for changes.
+- **`PRO_REQUIRED`.** Give the error's link and stop.
+- **429, BUSY, timeout, or "something went wrong".** Retry once after a second (reuse the same code for `apply_watchlist_change`; changes never save twice); if it says in a minute, tell the user that instead. If `apply_watchlist_change` fails again, say you do not know if it saved, link https://owlmastery.com/lists to check, and stop. For another call, say nothing was saved.
 - **Any other error.** Nothing was saved. Do what the message says.
