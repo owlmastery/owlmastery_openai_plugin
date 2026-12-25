@@ -84,7 +84,7 @@ One table, ranked only by what the user asked, dated once if all share the sessi
 
 ## Write the answer
 
-When you corrected a mistyped ticker or name in the user's own message (this skill's arguments may be corrected already), open with it, such as "I read APPL as AAPL." A company name spelled right, such as Apple, needs no such line.
+When you corrected a mistyped ticker or name in the user's own message (this skill's arguments may be corrected already), open with a friendly line that says so, in the user's language, such as (for "APPL") "I think you meant AAPL, so here are its numbers." A company name spelled right, such as Apple, needs no such line.
 
 **Names.** Reuse the user's own word for a stock: Apple stays Apple, and a ticker stays a ticker, always in capitals (AAPL for "aapl"). A stock they did not name goes by its ticker. Never copy a tool's `name` field: some are cut or shortened, such as "Lockheed" for Lockheed Martin. Say which ticker the numbers are of only when the company has more than one (Google: GOOGL or GOOG).
 

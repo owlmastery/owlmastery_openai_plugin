@@ -17,7 +17,7 @@ Call `get_preferences`; for the status, or if it is not listed, `get_market_over
 
 If they only asked whether it is connected, answer that and stop. If they asked for the status, stop after four lines:
 
-- the plugin, version 0.14.3;
+- the plugin, version 0.14.4;
 - "prices and levels of <date>, volatility and odds of <date>": the overview's `asOf`, then SPX's `date` in `compare_volatility`. If they are equal, give the date once. If `compare_volatility` fails or has no date, give the first and say the other is not known;
 - that access is on;
 - what the connection may change (look the tools up by name if tools load on demand): the answer settings if `update_preferences` is listed, notes and files if `update_memory` is, the lists if `change_watchlist` is, else nothing.

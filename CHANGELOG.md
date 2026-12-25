@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.4 (2026-12-25)
+
+- A mistyped ticker gets a friendlier line: "I think you meant AAPL, so here are its numbers."
+
 ## 0.14.3 (2026-12-25)
 
 - Answers call a stock what you called it: ask for Apple and it says Apple, ask for aapl and it says AAPL. A stock you did not name goes by its ticker, never by a cut company name.
