@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.0 (2026-12-25)
+
+- New skill `support` (`$owlmastery:support`): say what is wrong or what you miss, such as "NVDA's put support looks wrong, report it" or "please add Rocket Lab". It fills in a ticket to Owl Mastery Support from the chat, with the numbers, dates and error, and shows it. It is sent only after you say yes, and you can change it first. Support answers on owlmastery.com.
+- Asked for a stock Owl Mastery does not have, the answer says so and shows a ticket that asks for it. When a call keeps failing, it offers to report that.
+- The line for a mistyped ticker is shorter: "I think you meant AAPL."
+
 ## 0.14.4 (2026-12-25)
 
 - A mistyped ticker gets a friendlier line: "I think you meant AAPL, so here are its numbers."

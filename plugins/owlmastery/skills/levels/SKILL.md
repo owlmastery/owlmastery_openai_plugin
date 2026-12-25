@@ -49,7 +49,7 @@ Put the close next to each level, with its distance from `gamma.distances`. Work
 
 - **`notes`** are caveats: pass on every one that touches a number you give. **`pluginUpdate`** in an answer: end with its `message`, once in a conversation.
 - **A null**, or empty `ranges`, is missing, never 0: say what is missing. `gamma` null: say there are no gamma levels, and give the close and any signals in the answer, without a second call. `implied` null: no usable implied volatility.
-- **`notFound`.** Try `search_tickers` before you say a symbol does not exist, except an ETF, which `notes` names.
+- **`notFound`.** Try `search_tickers` before you say a symbol does not exist, except an ETF, which `notes` names. If the search has no match either, say that Owl Mastery does not have it and to check the spelling. For a stock, not an ETF, and when the user can answer, also call `draft_support_ticket` (`kind` `feature`, `subject` such as "Please add Rocket Lab (RKLB)"), show its `preview`, and ask whether to send it. It goes only after their yes to it, as the `support` skill says. Without that tool: **Support** in the user menu on owlmastery.com.
 - **`gamma.marks`.** `inverted`: put support is at or above call resistance, so give both strikes, say they do not work as walls, and call neither a support or a resistance to watch. `thin`: little gamma behind the levels.
 - **`gamma.prior`** is the valued session before `gamma.date`; give both dates. `crossed` is the side of its HVL on which the close ended up; null is no crossing or a missing value. `moved` is what crossed: `close` the price, `hvl` the level, or `both`; null is not known. For `hvl`, say the HVL moved, never that the price fell or rose through it. Compare the levels of `gamma.prior` with `gamma.levels` only when `split` is false; true is a split or a large payout in between (say so), null not known.
 - **`levelsHeld`.** Each wall was scored from `from` to `to`, on the sessions that closed inside it: say `held` of `held + broke` next closes stayed inside, by closes and not intraday, and give `alreadyBeyond` apart. Counts of the past: no percent, chance or word on the next session. Null: say the sessions to count are not known. Count nothing by hand.
@@ -84,7 +84,7 @@ One table, ranked only by what the user asked, dated once if all share the sessi
 
 ## Write the answer
 
-When you corrected a mistyped ticker or name in the user's own message (this skill's arguments may be corrected already), open with a friendly line that says so, in the user's language, such as (for "APPL") "I think you meant AAPL, so here are its numbers." A company name spelled right, such as Apple, needs no such line.
+When you corrected a mistyped ticker or name in the user's own message (this skill's arguments may be corrected already), open with one short, friendly sentence, in the user's language, such as (for "APPL") "I think you meant AAPL." Then answer, with nothing more about it. A company name spelled right, such as Apple, needs no such line.
 
 **Names.** Reuse the user's own word for a stock: Apple stays Apple, and a ticker stays a ticker, always in capitals (AAPL for "aapl"). A stock they did not name goes by its ticker. Never copy a tool's `name` field: some are cut or shortened, such as "Lockheed" for Lockheed Martin. Say which ticker the numbers are of only when the company has more than one (Google: GOOGL or GOOG).
 
@@ -114,5 +114,5 @@ Never fill a gap with an estimate or another data source.
 
 - **No Owl Mastery tool, or a 401:** follow `references/connect.md`.
 - **`PRO_REQUIRED`:** connected, but Owl Mastery Pro is off: give the error's link and say the tools return with Pro. No retry, other Owl Mastery call or sign-in.
-- **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again, say the server failed, report what other calls gave, and stop.
+- **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again, say the server failed and offer to report it (`support` skill; not for a 429), report what other calls gave, and stop.
 - **Any other error:** do what it says to try next. For a ticker without gamma exposure, volatility or data, say so without a cause, report the rest, and do not retry.

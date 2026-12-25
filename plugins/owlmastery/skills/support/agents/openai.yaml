@@ -1,0 +1,3 @@
+interface:
+  display_name: "Owl Mastery support"
+  short_description: "Fills in a ticket about a fault or a wish, and sends it after your yes"

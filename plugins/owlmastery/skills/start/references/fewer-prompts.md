@@ -16,12 +16,13 @@ To stop the questions for reading, the user adds these to `permissions.allow` in
       "mcp__plugin_owlmastery_owlmastery__screen_*",
       "mcp__plugin_owlmastery_owlmastery__search_*",
       "mcp__plugin_owlmastery_owlmastery__browse_*",
-      "mcp__plugin_owlmastery_owlmastery__compare_*"
+      "mcp__plugin_owlmastery_owlmastery__compare_*",
+      "mcp__plugin_owlmastery_owlmastery__draft_*"
     ]
   }
 }
 ```
 
-Every tool these match only reads.
+Every tool these match only reads. The last one fills in a support ticket to look at, and sends nothing.
 
-Saving is a separate choice. `mcp__plugin_owlmastery_owlmastery__update_memory` lets notes and files be saved without a question, and `mcp__plugin_owlmastery_owlmastery__update_preferences` the answer settings. Then nothing but Claude's own care stops a web page it reads from getting words saved. Never suggest `mcp__plugin_owlmastery_owlmastery__apply_watchlist_change`: it changes watchlists.
+Saving is a separate choice. `mcp__plugin_owlmastery_owlmastery__update_memory` lets notes and files be saved without a question, and `mcp__plugin_owlmastery_owlmastery__update_preferences` the answer settings. Then nothing but Claude's own care stops a web page it reads from getting words saved. Never suggest `mcp__plugin_owlmastery_owlmastery__apply_watchlist_change`, which changes watchlists, or `mcp__plugin_owlmastery_owlmastery__send_support_ticket`, which sends a ticket that cannot be taken back.

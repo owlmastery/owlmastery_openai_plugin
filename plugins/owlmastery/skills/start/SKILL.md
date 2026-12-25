@@ -17,10 +17,10 @@ Call `get_preferences`; for the status, or if it is not listed, `get_market_over
 
 If they only asked whether it is connected, answer that and stop. If they asked for the status, stop after four lines:
 
-- the plugin, version 0.14.4;
+- the plugin, version 0.15.0;
 - "prices and levels of <date>, volatility and odds of <date>": the overview's `asOf`, then SPX's `date` in `compare_volatility`. If they are equal, give the date once. If `compare_volatility` fails or has no date, give the first and say the other is not known;
 - that access is on;
-- what the connection may change (look the tools up by name if tools load on demand): the answer settings if `update_preferences` is listed, notes and files if `update_memory` is, the lists if `change_watchlist` is, else nothing.
+- what the connection may change (look the tools up by name if tools load on demand): the answer settings if `update_preferences` is listed, notes and files if `update_memory` is, the lists if `change_watchlist` is, else nothing. If `send_support_ticket` is listed, add that it can send a support ticket after their yes.
 
 ## 2. Say what it is
 
@@ -50,7 +50,7 @@ Three they can type as they are:
 - **A stock investor:** "How did the sectors do this month?", "Which names on my watchlist are near a level?", "What move is priced into NVDA for the next month?"
 - **An options trader:** "Which strikes hold the most gamma in SPX?", "What are the odds <ticker> closes above <price> in two weeks?", "How much of the market is below its HVL?"
 
-In the odds question, use the example's ticker and a round price near its close. Add one line: they can change how Owl Mastery answers (shorter, plain words, no charts, no suggested questions) by asking here, or by typing the name of the `config` skill, which shows all settings. Omit this line if `get_preferences` is unavailable or the user already changed something (`charts` `off`, `suggestions` `off` while `suggestionsPaused` is not true, or any other setting not null).
+In the odds question, use the example's ticker and a round price near its close. Add one line: they can change how Owl Mastery answers (shorter, plain words, no charts, no suggested questions) by asking here, or by typing the name of the `config` skill, which shows all settings. Omit it if `get_preferences` is unavailable or the user already changed something (`charts` `off`, `suggestions` `off` while `suggestionsPaused` is not true, or any other setting not null). If `send_support_ticket` is listed, add one more: when a number looks wrong or a stock is missing, they can say so here, and you fill in a ticket to Support for them to check.
 
 ## Follow the saved preferences
 

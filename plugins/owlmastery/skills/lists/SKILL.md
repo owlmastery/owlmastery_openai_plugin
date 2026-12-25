@@ -13,7 +13,7 @@ Every other change takes two steps with user confirmation between them, even for
 
 - Call `change_watchlist` with one `action`: `create`, `rename`, `add` or `remove`. It saves nothing.
 - For `rename`, `add`, or `remove`, pass `watchlist` by name or `id:4`. If unspecified, call `list_watchlists`, and `get_preferences` if available: preview on the saved list, if it still exists and can take the change (no portfolio, and not Favorites for `rename`), or on the only one that can, and name it; else ask which, or, if none can, say why. For `create` without a name, ask for one.
-- Use `search_tickers` for company names. An unknown ticker rejects the whole change: name it, call `search_tickers`, and ask which match they want or to go on without it. Owl Mastery has no ETFs: offer the index (SPX for SPY, NDX for QQQ, RUT for IWM).
+- Use `search_tickers` for company names. An unknown ticker rejects the whole change: name it, call `search_tickers`, and ask which match they want or to go on without it. With no match, also offer a ticket that asks for the stock (`support` skill). Owl Mastery has no ETFs: offer the index (SPX for SPY, NDX for QQQ, RUT for IWM).
 - Include only tickers the user named or chose from your answer.
 - Preview one change at a time. Two changes need two confirmations.
 

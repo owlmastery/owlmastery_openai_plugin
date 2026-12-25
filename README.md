@@ -84,6 +84,7 @@ Tried means tried on 2026-12-24. Everything else is not confirmed yet.
 - **Skill `config`.** Shows your answer settings and changes the one you pick. It runs only when you type `$owlmastery:config` or pick it with `/skills`.
 - **Skill `report`.** Writes the report you described once ("I always want a report with SPX and NDX against their levels, my Semis list and the biggest movers"), with the latest data, each time you ask for "my report". It keeps the items in the order you gave, and says so when Owl Mastery has no data for one.
 - **Skill `memory`.** Keeps short notes about your trading and longer files, such as a checklist, in your Owl Mastery account, where every AI app you connect reads them. It lists them, changes one or forgets them. Codex also opens it when you say "remember that…" about your trading. The answer shows the words that were saved.
+- **Skill `support`.** Fills in a ticket to Owl Mastery Support from the chat, when you say that a number is wrong, that something fails, that a stock is missing or what you wish for. It shows the ticket and sends it only after you say yes; a change you ask for is shown again first. Support answers on owlmastery.com. With a server that cannot take tickets from the chat yet, it writes the text for you to send there.
 - **Skill `start`.** A short tour after you install: it checks the sign-in, says what the data is, asks whether you are new to this, invest in stocks or trade options, and shows one example and three questions to try. Asked for the status, it gives the plugin's version, the dates of the prices and of the volatility, that access is on, and what the connection may change.
 
 **Your settings.** Suggested next questions, charts on or off, short or full answers, plain or expert words, how far ahead odds look, and a default list. Change them with the `config` skill (type `$owlmastery:config`, or pick it with `/skills`), by asking in the chat ("stop suggesting", "remember that I like short answers"), or under **Answers in AI apps** on your Owl Mastery profile page. They are saved in your account, so every connected app follows them. What you ask in the chat comes first.
@@ -96,7 +97,7 @@ To call a skill by name, type `$owlmastery:` and its name, such as `$owlmastery:
 
 ### Tools
 
-The 30 tools below only read, but for `update_preferences`, which saves the user's answer settings, and `update_memory`, which saves their notes and files. The two that change watchlists, `change_watchlist` and `apply_watchlist_change`, are described with the skill `lists` above. The server describes the inputs itself, so the skills name the tools and leave the schemas out. A plugin update can arrive before the server's: each skill says what to do when a tool, an input or a field it names is not there yet, six of them in `references/older-server.md`.
+The 32 tools below only read, but for `update_preferences`, which saves the user's answer settings, `update_memory`, which saves their notes and files, and `send_support_ticket`, which sends a ticket the user said yes to. The two that change watchlists, `change_watchlist` and `apply_watchlist_change`, are described with the skill `lists` above. The server describes the inputs itself, so the skills name the tools and leave the schemas out. A plugin update can arrive before the server's: each skill says what to do when a tool, an input or a field it names is not there yet, six of them in `references/older-server.md`.
 
 | Tool | Answers |
 | --- | --- |
@@ -115,7 +116,9 @@ The 30 tools below only read, but for `update_preferences`, which saves the user
 | `get_preferences` | How you want answers and your notes, as saved in your account. |
 | `update_preferences` | Saves how you want answers, when you ask for a change. |
 | `browse_memory` | Your saved files: lists them, or opens one with what it points to. |
-| `update_memory` | Saves, changes or forgets your notes and files, when you ask. This and `update_preferences` are the only tools in this table that write. |
+| `update_memory` | Saves, changes or forgets your notes and files, when you ask. |
+| `draft_support_ticket` | A ticket to Owl Mastery Support, filled in from the chat, for you to read. It sends and stores nothing. |
+| `send_support_ticket` | Sends the ticket of that draft, word for word, after your yes. Do not set Codex to always allow it. |
 | `list_watchlists` | Your watchlists, or one of them, with each ticker's latest close and change. |
 | `screen_tickers` | The stocks on one daily screen, such as negative gamma or RSI oversold, or on up to three at once, in the market, one sector or one of your watchlists. |
 | `get_market_gamma` | How many stocks closed above, below or at their HVL, above call resistance and below put support, for the market and each sector. |
@@ -197,7 +200,7 @@ plugins/owlmastery/
   .codex-plugin/plugin.json         the plugin manifest
   .mcp.json                         the MCP server's URL, its sign-in and the version header
   assets/icon.png                   the logo and the composer icon
-  skills/<name>/SKILL.md            the skills: levels, greeks, market, screen, brief, lists, learn, start, config, memory and report
+  skills/<name>/SKILL.md            the skills: levels, greeks, market, screen, brief, lists, learn, start, config, memory, report and support
   skills/<name>/agents/openai.yaml  the skill's name and line in the picker; config opens only by $owlmastery:config
   skills/<name>/references/         connect.md in all but config, glossary.md in levels and greeks, terms.md (generated) in learn,
                                     older-server.md in levels, greeks, market, screen, brief and learn, fewer-prompts.md in start

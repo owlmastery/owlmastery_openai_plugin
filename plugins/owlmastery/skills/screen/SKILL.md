@@ -67,5 +67,5 @@ Never fill a gap with an estimate.
 
 - **No Owl Mastery tool, or a 401:** follow `references/connect.md`.
 - **`PRO_REQUIRED`:** connected, but Owl Mastery Pro is off: give the error's link and say the tools return with Pro. No retry, other Owl Mastery call or sign-in.
-- **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again, say the server failed, give what other calls returned, and stop.
+- **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again, say the server failed and offer to report it (`support` skill; not for a 429), give what other calls returned, and stop.
 - **Any other error:** do what it says to try next. An unknown sector or screen error lists the valid names: pick one, unless this skill names that screen: then the server is older.

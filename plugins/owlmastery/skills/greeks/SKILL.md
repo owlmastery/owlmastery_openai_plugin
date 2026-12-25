@@ -9,7 +9,7 @@ The tools read one snapshot per session, built after the US close. Use the ticke
 
 ## Choose the tools
 
-Call `search_tickers` first for a company name or unsure symbol; if several match, ask which. Pass symbols without `$` and share classes with a dot (BRK.B). If you corrected a mistyped ticker or name (the arguments may be corrected already), open with a friendly line that says so, in the user's language, such as (for "APPL") "I think you meant AAPL, so here are its numbers." A company name spelled right, such as Apple, needs no such line.
+Call `search_tickers` first for a company name or unsure symbol; if several match, ask which. Pass symbols without `$` and share classes with a dot (BRK.B). No match at all, and no ETF: say that Owl Mastery does not have the stock, and offer a ticket that asks for it (`support` skill). If you corrected a mistyped ticker or name (the arguments may be corrected already), open with one short, friendly sentence, in the user's language, such as (for "APPL") "I think you meant AAPL." Then answer, with nothing more about it. A company name spelled right, such as Apple, needs no such line.
 
 Owl Mastery has no ETFs. For SPY, QQQ, IWM, DIA or any other, say so and call no tool for it. Offer the index (SPX for SPY, NDX for QQQ, RUT for IWM) as a separate instrument, never its numbers as the ETF's.
 
@@ -105,5 +105,5 @@ Never fill a gap with an estimate or another data source.
 - **`get_ticker_levels` exists but a tool here is missing** (look up both by name if tools load on demand): connected, but the server lacks that yet. Say so in one sentence, without connect steps, and answer what other tools cover, such as the latest gamma exposure, or its past totals in `get_gamma_history` (nothing has those by strike).
 - **No Owl Mastery tool, or a 401:** follow `references/connect.md`.
 - **`PRO_REQUIRED`:** connected, but Owl Mastery Pro is off: give the error's link and say the tools return with Pro. No retry, other Owl Mastery call or sign-in.
-- **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again, say the server failed, report what other calls gave, and stop.
+- **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again, say the server failed and offer to report it (`support` skill; not for a 429), report what other calls gave, and stop.
 - **Any other error:** do what it says to try next. For a ticker without Greek exposures or data, say so with the first session it names, report what the other tools gave, and do not retry.
