@@ -7,9 +7,13 @@ description: "Change how Owl Mastery answers: suggestions, charts, answer length
 
 When the request says nobody can answer (a scheduled run), change nothing, ask nothing and start no sign-in: say what is missing.
 
-No Owl Mastery tool, or a 401: call `authenticate` if offered, else link https://owlmastery.com/connect. No `update_preferences`: link https://owlmastery.com/profile. `PRO_REQUIRED`: give the error's link. Then stop.
+If tools load on demand, look them up by name first. No Owl Mastery tool, or a 401: call `authenticate` if offered, else link https://owlmastery.com/connect. No `update_preferences`: link https://owlmastery.com/profile. `PRO_REQUIRED`: give the error's link. Then stop.
 
-A change for all users comes first: `set_suggestions_for_everyone` is for admins. Call it only if asked to change all users: say so, wait for a yes to that alone, and give its `message`.
+**429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If a save fails again, say you do not know if it saved, and link https://owlmastery.com/profile to check.
+
+**`pluginUpdate`** in an answer: end with its `message`, once in a conversation.
+
+A change for all users comes first: `set_suggestions_for_everyone` is for admins. Only if asked to change all users: say that it changes them for everyone, wait for a yes to that alone, then call it and give its `message`.
 
 1. If a change to the user's own settings is named, call `update_preferences` with only that, give its `message` and stop. A reset needs a yes: ask, unless the request has it ("reset it all, yes"), then pass `confirmed` true if the tool takes it.
 2. Else call `get_preferences` and show this list, each setting with its current choice (null = "app's choice", or "none" for 6) and other options. When `suggestionsPaused` is true, show 1 as "off for everyone right now".

@@ -2,7 +2,7 @@
 
 A plugin and marketplace that connect Codex to the Owl Mastery MCP server. The server gives Codex read access to Owl Mastery's daily gamma levels, option Greeks, implied volatility and market data for US stocks and the indexes SPX, NDX, RUT and VIX, not ETFs. If you tick the box for it when you connect, Codex can also change your watchlists, each change only after you confirm it. Eleven skills teach Codex how to use the server. For ChatGPT, see [Use it in ChatGPT](#use-it-in-chatgpt).
 
-**Status.** The server answers at `https://owlmastery.com/mcp` and signs you in with your Owl Mastery account through OAuth. To test against a local API, see [Test against localhost](#test-against-localhost).
+**Status.** The server answers at `https://owlmastery.com/mcp` and signs you in with your Owl Mastery account through OAuth. To change or test the plugin itself, see [For maintainers](#for-maintainers).
 
 ## Install
 
@@ -27,6 +27,22 @@ Codex opens your browser at the Owl Mastery sign-in page. Sign in, then select *
 
 You see and disconnect your connections in Owl Mastery under **Profile**, **Connected apps**.
 
+## Check the connection
+
+Run `codex mcp list`. The `owlmastery` row shows `enabled` under Status, and `Not logged in` under Auth until you sign in. The list does not test the tools. To test the connection, ask Codex a question such as "Use Owl Mastery to show NVDA's gamma levels."
+
+## Fix a failed call
+
+| Symptom | Cause | What to do |
+| --- | --- | --- |
+| 401, or "unauthorized" | The connection was disconnected, or is not signed in. | Run `codex mcp login owlmastery`. |
+| 429, or "Too many requests" | The account went over its rate limit. | Wait a second and retry. |
+| `PRO_REQUIRED` | Owl Mastery Pro is not active on the account. The connection is fine. | Do not retry or sign in again. https://owlmastery.com/connect#access explains access. The tools work again as soon as Pro is on. |
+| "Something went wrong on the server", or "The call took too long" | The server failed or the call timed out. | Retry once. If it fails again, try later. |
+| Any other tool error | The input needs a change, such as an unknown ticker. | Do what the message says. |
+| `$config` or `$levels` does nothing | A plugin's skill needs the plugin's name in front. | Type `$owlmastery:config`, or pick the skill with `/skills`. |
+| `codex mcp list` has no `owlmastery` row | The plugin is not installed or is disabled. | Run `codex plugin list`, then install or enable it. |
+
 ## Update
 
 Codex updates the plugin when it starts. To do it now, run this and start a new session:
@@ -44,32 +60,43 @@ These steps follow OpenAI's documentation and are not confirmed yet.
 - **ChatGPT on the web.** Open Plugins, select the plus button, then **Add custom MCP server**, and enter `https://owlmastery.com/mcp`. Create it as a plugin, sign in on owlmastery.com and select **Allow**. This brings the tools and the cards, not the skills of this repository. When Owl Mastery adds a tool, open the connection and select **Refresh**. Your ChatGPT plan or workspace may not allow custom servers.
 - **The ChatGPT desktop app.** It reads the marketplaces and servers of your Codex settings. Install the plugin as above, restart the app, and sign in when it asks. This brings the skills too.
 
-## Check the connection
+## What works where
 
-Run `codex mcp list`. The `owlmastery` row shows `enabled` under Status, and `Not logged in` under Auth until you sign in. The list does not test the tools. To test the connection, ask Codex a question such as "Use Owl Mastery to show NVDA's gamma levels."
+Tried means tried on 2026-12-24. Everything else is not confirmed yet.
+
+| Client | Tried | Not confirmed yet | How it works there |
+| --- | --- | --- | --- |
+| Codex CLI | Version 0.14.0: install, the update from 0.13.1 with the sign-in kept, a sign-in against a test server, and a skill called by its name. | `memory` and `report`, an answer from owlmastery.com with 0.14.0, and which skill Codex picks on its own. | Sign in with `codex mcp login owlmastery`. In a terminal no chart is drawn: the answer has the numbers and the link. |
+| ChatGPT on the web | Nothing. | The server, the sign-in and the cards. | A server you add by hand brings the tools and the cards, not the skills. See [Use it in ChatGPT](#use-it-in-chatgpt). |
+| ChatGPT desktop app | Nothing. | The plugin, its skills, the sign-in and the cards. | It reads the Codex settings, so it can use the plugin with its skills. |
+| Claude Code, Claude.ai, Claude Desktop, Cowork and GitHub Copilot CLI | See the Claude plugin repository. | | |
 
 ## What the plugin adds
 
 - **MCP server `owlmastery`.** Streamable HTTP at `https://owlmastery.com/mcp`, with OAuth sign-in. The plugin holds no credential.
 - **Skill `levels`.** Explains a ticker's call resistance, put support, HVL (high volatility level), gamma wall, net gamma, 1-day range and implied volatility against its close, compares the levels or the implied moves of up to 10 tickers in one table, and shows a ticker's price, gamma, volatility, odds or gamma history as a chart. The odds are of touching a price by a session, or of that session closing above, below or between prices, and the answer says which.
-- **Skill `greeks`.** Reads the exposures beyond gamma for one to three tickers, delta, vanna, charm, speed, zomma and color exposure, with the change from the prior session and over the last 20 to 250 sessions, gamma, vanna and charm also by strike and expiry on the latest or a past session, with the strikes where each is largest, and the price, implied volatility, open interest and Greeks of single option contracts by expiration and strike, or one Greek across the expirations. It also reads a ticker's open interest by strike, its put/call ratio, max pain by expiration, and a chart of its gamma, vanna or charm exposure. It says each number's unit and what its sign means. A number the database does not hold is reported as missing, never as zero.
+- **Skill `greeks`.** For one to three tickers it reads the exposures beyond gamma: delta, vanna, charm, speed, zomma and color, with the change from the prior session and over the last 20 to 250 sessions. Gamma, vanna and charm also come by strike and expiry, on the latest or a past session, with the strikes where each is largest. Asked what changed in gamma since a date, it also gives the old and new call resistance, HVL and put support. For single option contracts it reads the price, implied volatility, open interest and Greeks by expiration and strike, or one Greek across the expirations. It also reads a ticker's open interest by strike, its put/call ratio, max pain by expiration, and a chart of its gamma, vanna or charm exposure. It says each number's unit and what its sign means. A number the database does not hold is reported as missing, never as zero.
 - **Skill `market`.** Summarizes breadth, indexes, movers, sectors and your watchlists, and screens a watchlist for the names that meet a condition, such as below their HVL or oversold. With a server that has them, a recap of a day or a week and a watchlist come as cards, the names nearest a gamma level first.
 - **Skill `screen`.** Lists the stocks on one, two or three of the daily screens at once, such as negative gamma, near put support, RSI oversold or the most volatile, in the market or one sector, and counts how many stocks closed above or below their levels. It also lists the highest IV rank, the largest implied moves, the stocks that crossed their HVL or had a level move since the session before, and how the share below the HVL changed over time. With a server that has pages, it can list every match of a daily screen, with the figure of each condition; a volatility ranking stops at 50.
 - **Skill `brief`.** One brief of the last session, or of the past week: SPX and NDX against their levels, the market, how much of it closed below its HVL, the leading and lagging sectors, and where your watchlists' tickers closed against their levels. Name one or more lists, or say all of them. With none named it takes your default list or your only list, else it asks which, with each list's name and ticker count. Over 15 tickers it gives a line per list and a table of the names at a level. It also gives you a text to paste into a scheduled task. A scheduled run asks nothing: it takes the list you named, else your default list, Favorites or the first list with tickers, and never another list in place of one you named. With a server that lacks the list card, it briefs up to 50 tickers.
 - **Skill `lists`.** Creates or renames a watchlist, or adds or removes tickers, with `change_watchlist` (a preview) and `apply_watchlist_change` (the save). It saves a change only after you confirm its preview. Deleting a list and changing the order of lists are done on owlmastery.com, and the skill links the page. Both tools exist only on a connection you allowed to change your lists. Codex can also ask before a tool that writes; do not set it to always allow `apply_watchlist_change`.
-- **Skill `learn`.** Explains a term in Owl Mastery's own words, shows it on one real ticker and links its Learn guide. A lesson adds three questions with their answers; a quiz waits for yours. It also answers the question that the **Explain this** button on a chart card sends to the chat. A learning path takes a beginner through five terms, with a quiz at the end. The definitions ship with the plugin, so an explanation works before you connect.
+- **Skill `learn`.** Explains a term in Owl Mastery's own words, shows it on one real ticker and links its Learn guide. A lesson adds three questions with their answers; a quiz waits for yours. A learning path covers the five basics (gamma exposure, the walls, the HVL, the expected move and IV rank) on one ticker, and ends with a quiz. It also answers the question that the **Explain this** button on a chart card sends to the chat. The definitions ship with the plugin, so an explanation works before you connect.
 - **Skill `config`.** Shows your answer settings and changes the one you pick. It runs only when you type `$owlmastery:config` or pick it with `/skills`.
 - **Skill `report`.** Writes the report you described once ("I always want a report with SPX and NDX against their levels, my Semis list and the biggest movers"), with the latest data, each time you ask for "my report". It keeps the items in the order you gave, and says so when Owl Mastery has no data for one.
-- **Skill `memory`.** Keeps short notes about your trading and longer files, such as a checklist, in your Owl Mastery account, where every AI app you connect reads them. It lists them, changes one or forgets them. Codex also opens it when you say "remember that…" about your trading.
-- **Skill `start`.** A short tour after you install: it checks the sign-in, says what the data is, asks whether you are new to this, invest in stocks or trade options, and shows one example and three questions to try. Asked for a status, it says which version you have, the date of the data and what the connection may change.
+- **Skill `memory`.** Keeps short notes about your trading and longer files, such as a checklist, in your Owl Mastery account, where every AI app you connect reads them. It lists them, changes one or forgets them. Codex also opens it when you say "remember that…" about your trading. The answer shows the words that were saved.
+- **Skill `start`.** A short tour after you install: it checks the sign-in, says what the data is, asks whether you are new to this, invest in stocks or trade options, and shows one example and three questions to try. Asked for the status, it gives the plugin's version, the dates of the prices and of the volatility, that access is on, and what the connection may change.
 
-**Your settings.** Suggested next questions, charts on or off, short or full answers, plain or expert words, how far ahead odds look, and a default list. Change them with the `config` skill (type `$owlmastery:config`, or pick it with `/skills`), by asking in the chat ("stop suggesting"), or under **Answers in AI apps** on your Owl Mastery profile page. They are saved in your account, so every connected app follows them. What you ask in the chat comes first.
+**Your settings.** Suggested next questions, charts on or off, short or full answers, plain or expert words, how far ahead odds look, and a default list. Change them with the `config` skill (type `$owlmastery:config`, or pick it with `/skills`), by asking in the chat ("stop suggesting", "remember that I like short answers"), or under **Answers in AI apps** on your Owl Mastery profile page. They are saved in your account, so every connected app follows them. What you ask in the chat comes first.
 
 **Your memory.** Every AI app you connect can read what you saved: short notes about your trading, and longer files such as what goes in your report. Say "remember that…", "I always want a report with…" or "what does Owl Mastery remember about me?", or open the `memory` skill (`$owlmastery:memory`, or pick it with `/skills`), or open **Memory in AI apps** on your Owl Mastery profile page. Files can sit in folders and point to each other, and a chat opens one only when it needs it. This memory is in your account, apart from the memory of Claude, ChatGPT or Codex.
 
 To call a skill by name, type `$owlmastery:` and its name, such as `$owlmastery:levels NVDA`. The short form `$levels` loads nothing.
 
-The tools below only read, but for `update_preferences`, which saves your answer settings, and `update_memory`, which saves your notes and files. The server describes their inputs itself, so the skills name the tools and leave the schemas out. A plugin update can arrive before the server's: each skill says what to do when a tool, an input or a field it names is not there yet.
+## For maintainers
+
+### Tools
+
+The 30 tools below only read, but for `update_preferences`, which saves the user's answer settings, and `update_memory`, which saves their notes and files. The two that change watchlists, `change_watchlist` and `apply_watchlist_change`, are described with the skill `lists` above. The server describes the inputs itself, so the skills name the tools and leave the schemas out. A plugin update can arrive before the server's: each skill says what to do when a tool, an input or a field it names is not there yet, six of them in `references/older-server.md`.
 
 | Tool | Answers |
 | --- | --- |
@@ -106,19 +133,23 @@ The tools below only read, but for `update_preferences`, which saves your answer
 
 Most answers carry a `url` to the matching page on owlmastery.com; a volatility ranking has no page, so its rows link the tickers' pages. Signed out, a ticker's link opens its public page, and links to the explorers, your lists and your settings ask you to sign in. One more tool, `get_gex_history`, serves the GEX explorer card, and the model does not see it. The figures come from daily snapshots, computed after the US close; histories and older quotes carry their own dates.
 
-## Fix a failed call
+### Keep the skills in sync
 
-| Symptom | Cause | What to do |
-| --- | --- | --- |
-| 401, or "unauthorized" | The connection was disconnected, or is not signed in. | Run `codex mcp login owlmastery`. |
-| 429, or "Too many requests" | The account went over its rate limit. | Wait a second and retry. |
-| `PRO_REQUIRED` | Owl Mastery Pro is not active on the account. The connection is fine. | Do not retry or sign in again. https://owlmastery.com/connect#access explains access. The tools work again as soon as Pro is on. |
-| "Something went wrong on the server", or "The call took too long" | The server failed or the call timed out. | Retry once. If it fails again, try later. |
-| Any other tool error | The input needs a change, such as an unknown ticker. | Do what the message says. |
-| `$config` or `$levels` does nothing | A plugin's skill needs the plugin's name in front. | Type `$owlmastery:config`, or pick the skill with `/skills`. |
-| `codex mcp list` has no `owlmastery` row | The plugin is not installed or is disabled. | Run `codex plugin list`, then install or enable it. |
+The skills in `plugins/owlmastery/skills/` also ship in the Claude Code plugin repository. After you edit a skill in either repository, copy its `SKILL.md` body and its `references/` folder to the other one unchanged. The body is the same for every client, so it needs no edits.
 
-## Test against localhost
+- **Allowed differences.** Only the Claude Code copy has the frontmatter lines `allowed-tools`, `argument-hint` and `disable-model-invocation`. Only the Codex copy has the `agents/openai.yaml` files. Each gives the skill its name and one line in the skill picker, and the one of `config` also does what `disable-model-invocation` does.
+- **`references/connect.md`.** The steps to connect each client. Every skill but `config` has its own copy, and every copy is the same file.
+- **`references/older-server.md`.** Each skill has its own, or none.
+- **`skills/start/references/fewer-prompts.md`.** It is about Claude Code alone, and says so at its top. It is copied like the rest.
+
+Set the version in `plugin.json` and in the header of `.mcp.json` together: both check scripts compare them.
+
+- **`scripts/check-sync.sh` in the Claude Code plugin repository,** with this repository's path, checks that every copy of `connect.md` is the same and that the two `skills/` folders differ only as above.
+- **`scripts/check.sh` in this repository** checks the copies of `connect.md` and of the version, and that the "Not for" sentence of each description ends by character 400, because some apps cut a description at about 410. With the path of the Claude Code plugin repository, it checks the skills too.
+
+`.github/workflows/check.yml` runs `scripts/check.sh`, and builds the package, on each pull request and each push to `main`.
+
+### Test against localhost
 
 The bundled server URL is fixed, so a test needs a second server, and the bundled one off. Use the local stack of the Owl Mastery repository. Do not use `make backend` or `make frontend` for this: they follow the `.env` files, which can point at production. From that repository's root:
 
@@ -145,18 +176,7 @@ codex mcp login owlmastery-local
 
 When you are done, run `codex mcp remove owlmastery-local`, take the `enabled = false` block out of the config, and stop the stack with `make stack-down`. If you skip the plugin and want only the server, run `codex mcp add owlmastery --url https://owlmastery.com/mcp` and `codex mcp login owlmastery`, and copy the skills from this repository by hand.
 
-## What works where
-
-Tried means tried on 2026-12-24. Everything else is not confirmed yet.
-
-| Client | Tried | Not confirmed yet | How it works there |
-| --- | --- | --- | --- |
-| Codex CLI | Version 0.14.0: install, the update from 0.13.1 with the sign-in kept, a sign-in against a test server, and a skill called by its name. | `memory` and `report`, an answer from owlmastery.com with 0.14.0, and which skill Codex picks on its own. | Sign in with `codex mcp login owlmastery`. In a terminal no chart is drawn: the answer has the numbers and the link. |
-| ChatGPT on the web | Nothing. | The server, the sign-in and the cards. | A server you add by hand brings the tools and the cards, not the skills. See [Use it in ChatGPT](#use-it-in-chatgpt). |
-| ChatGPT desktop app | Nothing. | The plugin, its skills, the sign-in and the cards. | It reads the Codex settings, so it can use the plugin with its skills. |
-| Claude Code, Claude.ai, Claude Desktop, Cowork and GitHub Copilot CLI | See the Claude plugin repository. | | |
-
-## The public plugin directory
+### The public plugin directory
 
 A listing in OpenAI's plugin directory, which ChatGPT and Codex share, would bring the skills to ChatGPT on the web and on phones. Nothing is submitted yet. `scripts/build-directory-zip.sh` builds the package for it, `dist/owlmastery-<version>.zip`, which git ignores. It is this plugin with two changes:
 
@@ -169,11 +189,7 @@ The plugin keeps the `.codex-plugin/plugin.json` layout. In the portable layout,
 
 The server serves the cards of the `show_` tools as MCP Apps resources, so the plugin ships no widget code.
 
-## Keep the skills in sync
-
-The skills in `plugins/owlmastery/skills/` also ship in the Claude Code plugin repository. After you edit a skill in either repository, copy its `SKILL.md` body and its `references/` folder to the other repository unchanged. Each skill folder but `config` has its own copy of `references/connect.md`, the steps to connect each client, and every copy is the same file. The only differences allowed are the frontmatter lines `allowed-tools`, `argument-hint` and `disable-model-invocation`, which only the Claude Code copy has, and the `agents/openai.yaml` files, which only the Codex copy has. Each gives the skill its name and one line in the skill picker, and the one of `config` also does what `disable-model-invocation` does. The body is the same for every client, so it needs no edits. Run `scripts/check-sync.sh` in the Claude Code plugin repository with this repository's path. It checks that every copy of `connect.md` is the same and that the two `skills/` folders differ only in those. Set the version in `plugin.json` and in the header of `.mcp.json` together: both scripts compare them. In this repository, `scripts/check.sh` checks the copies of `connect.md` and of the version, and with the path of the Claude Code plugin repository the skills too. `.github/workflows/check.yml` runs it, and builds the package, on each pull request and each push to `main`.
-
-## Layout
+### Layout
 
 ```text
 .agents/plugins/marketplace.json    the marketplace, named owlmastery
@@ -183,7 +199,8 @@ plugins/owlmastery/
   assets/icon.png                   the logo and the composer icon
   skills/<name>/SKILL.md            the skills: levels, greeks, market, screen, brief, lists, learn, start, config, memory and report
   skills/<name>/agents/openai.yaml  the skill's name and line in the picker; config opens only by $owlmastery:config
-  skills/<name>/references/         connect.md in all but config, glossary.md in levels and greeks, terms.md (generated) in learn
+  skills/<name>/references/         connect.md in all but config, glossary.md in levels and greeks, terms.md (generated) in learn,
+                                    older-server.md in levels, greeks, market, screen, brief and learn, fewer-prompts.md in start
   LICENSE                           the same license, shipped with the plugin
 scripts/build-directory-zip.sh      builds and checks the package for the public directory
 scripts/check.sh                    checks the copies of the skills and of the version

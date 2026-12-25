@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.14.2 (2026-12-25)
+
+- Odds are never for a day that is over. When the day you name has no trading, the answer takes the session before it, or the one after it if that one has closed, and says which.
+- "Which stocks crossed their HVL?" starts with those whose price crossed it, and how many they are. Those where only the HVL moved come after.
+- "What changed in SPX's gamma since last Friday?" also gives the old and the new call resistance, HVL and put support.
+- "Remember that I like short answers", or "always short answers", saves that setting for every app you connect, instead of sending you to the settings.
+- When a newer plugin is out, the answer says so, once in a conversation.
+- Asked for the status, `start` gives the date of the prices and the date of the volatility.
+- With a claude.ai connection in an app that draws no cards, such as a terminal, the answer lists the questions to ask next itself.
+- Skills load faster: what to do on an older server is in a file of its own, opened only when needed.
+
 ## 0.14.1 (2026-12-25)
 
 - "Run my checklist on NVDA" works: save a checklist once ("remember my checklist before a trade: …"), then name a ticker and each point is answered with the latest data.

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Checks that the copies of the skills and of the version match. scripts/build-directory-zip.sh checks the rest.
+# Checks that the copies of the skills and of the version match, and that each description says early what its skill
+# is not for. scripts/build-directory-zip.sh checks the rest.
 # Usage: scripts/check.sh [path to the Claude Code plugin repository]
 # With the path, it also compares the skills of the two plugins when both are at the same version.
 set -euo pipefail
@@ -9,6 +10,20 @@ skills="$plugin/skills"
 status=0
 fail() { echo "$1"; status=1; }
 version_of() { sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' "$1" | head -n 1; }
+
+# Some apps cut a description at about 410 characters, so what a skill is not for must be said by character 400.
+not_for_in_time() { # name, description
+  local before="${2%%Not for *}" sentence end
+  [ "$before" != "$2" ] || return 0 # none, as in config
+  sentence="${2#"$before"}"
+  sentence="${sentence%%. *}"
+  end=$((${#before} + ${#sentence}))
+  [ "$end" -eq "${#2}" ] || end=$((end + 1)) # the full stop
+  [ "$end" -le 400 ] || fail "the \"Not for\" sentence of $1 ends at character $end, after 400"
+}
+for f in "$skills"/*/SKILL.md; do
+  not_for_in_time "$(basename "$(dirname "$f")")" "$(sed -n 's/^description: *"\(.*\)"$/\1/p' "$f" | sed 's/\\"/"/g')"
+done
 
 # Every skill's references/connect.md is the same file.
 for f in "$skills"/*/references/connect.md; do
