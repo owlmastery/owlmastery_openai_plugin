@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.0 (2026-12-25)
+
+- "Is NVDA in any of my lists?" looks in all your lists and portfolios at once and says where it is.
+- "Add AMD to my list" picks the right list itself when it is clear: the one you just used, your default list, or the one you added to last. Otherwise it asks once, and names only lists you have.
+- After an answer about a stock that is in none of your lists, it may offer in one sentence to add it to one. It stops after two you do not take, and "stop suggesting" turns it off.
+- "Remember that I hold SHOP" suggests your portfolio or a list instead of a note, because a list also works in cards and briefs.
+- "Make a list of the 100 biggest companies" works in one go, also with exceptions or for one sector. Answers about a stock know its market cap.
+
 ## 0.16.0 (2026-12-25)
 
 - "Who gained and lost most today?" opens a card with the logos, prices and moves of the top gainers and losers, the four indexes, and how many stocks rose and fell. Buttons on it switch the range, from a day to five years, and open the sectors, a heat map of every stock, and the closes against the HVL.

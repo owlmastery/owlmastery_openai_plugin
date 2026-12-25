@@ -2,6 +2,8 @@
 
 Find the line of what is missing. Never repeat a refused call unchanged.
 
+- **`marketCap`:** say Owl Mastery does not have it.
+- **`symbols` of `list_watchlists`:** offer no list.
 - **`show_comparison`:** `get_ticker_levels` for closes, moves and levels, `compare_volatility` for volatility.
 - **`parts`:** call without it.
 - **`gamma.marks`:** put support at or above call resistance is `inverted`.

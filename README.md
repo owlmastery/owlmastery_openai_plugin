@@ -101,7 +101,7 @@ The 32 tools below only read, but for `update_preferences`, which saves the user
 
 | Tool | Answers |
 | --- | --- |
-| `search_tickers` | Which symbol belongs to a company name or a partial symbol. |
+| `search_tickers` | Which symbol belongs to a company name or a partial symbol, or the largest companies by market cap. |
 | `get_ticker_levels` | Quote, signals and gamma levels of 1 to 10 tickers. |
 | `get_gamma_exposure` | Gamma exposure of one ticker by strike and by expiry. |
 | `get_gamma_history` | Gamma exposure of one ticker session by session, over 20, 60, 120 or 250 sessions: the spot, the three levels and the call, put and net exposure, and how often the next session closed inside call resistance and put support. |
@@ -119,7 +119,7 @@ The 32 tools below only read, but for `update_preferences`, which saves the user
 | `update_memory` | Saves, changes or forgets your notes and files, when you ask. |
 | `draft_support_ticket` | A ticket to Owl Mastery Support, filled in from the chat, for you to read. It sends and stores nothing. |
 | `send_support_ticket` | Sends the ticket of that draft, word for word, after your yes. Do not set Codex to always allow it. |
-| `list_watchlists` | Your watchlists, or one of them, with each ticker's latest close and change. |
+| `list_watchlists` | Your watchlists, or one of them, with each ticker's latest close and change; or which of your lists and portfolios hold a stock. |
 | `screen_tickers` | The stocks on one daily screen, such as negative gamma or RSI oversold, or on up to three at once, in the market, one sector or one of your watchlists. |
 | `get_market_gamma` | How many stocks closed above, below or at their HVL, above call resistance and below put support, for the market and each sector. |
 | `show_price_chart` | One ticker's daily prices as a chart over 1 month to 1 year, with its gamma levels. Answers with the key numbers and a link to the ticker's page. |

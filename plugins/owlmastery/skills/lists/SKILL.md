@@ -1,6 +1,6 @@
 ---
 name: lists
-description: "Use when the user wants to change their stock watchlists or Favorites, even if they do not name Owl Mastery: create, rename, delete or reorder a list, or add or remove tickers. Not for reading or screening a list (market skill), a portfolio, price alerts, writing code, or recommending what to add. Fits \"add AMD to my Semis list\", \"delete my Semis list\", \"move Semis to the top of my watchlists\" or \"make a watchlist of these\". A change to a list's name or tickers is previewed and saved only after the user confirms it, and deleting or reordering a list is done on owlmastery.com, which this skill links."
+description: "Use when the user wants to change their stock watchlists or Favorites, or asks which of them hold a stock, even if they do not name Owl Mastery: create, rename, delete or reorder a list, add or remove tickers. Not for reading or screening a list (market skill), changing a portfolio, price alerts, writing code, or recommending what to add. Fits \"is NVDA in any of my lists?\", \"make a list of the 100 biggest companies\", \"add AMD to my Semis list\", \"delete my Semis list\", \"move Semis to the top of my watchlists\" or \"make a watchlist of these\". A change to a list's name or tickers is previewed and saved only after the user confirms it, and deleting or reordering a list is done on owlmastery.com, which this skill links."
 ---
 
 # Change the user's watchlists
@@ -9,12 +9,31 @@ No tool deletes or reorders lists, edits portfolios or renames Favorites: say so
 
 Every other change takes two steps with user confirmation between them, even for one ticker. No request wording skips step 2. When nobody can answer, as in a scheduled run, preview nothing and say so.
 
+## Find a stock
+
+"Is NVDA in any of my lists?", "do I have it?": call `list_watchlists` with `symbols`, up to 100 at once. `lookup.found` names the lists and portfolios that hold each. Say in one sentence where it is, or that it is in none you can see: a portfolio they hid is not in the answer. In none, and the lists can change: offer to add it, as under "Which list". `covered` false: no list takes it, so offer none and do what its `note` says; for a company name, look its symbol up first.
+
+## Which list
+
+When the user names no list for an add, call `list_watchlists` with `symbols`. Already in a list: say which, and preview nothing unless they want it in another one too. Else choose in this order:
+
+1. The list this conversation just changed, for "and AMD too".
+2. A list whose name says it, in any language: "Shorts" for a short position, a list of stocks they hold for one they bought.
+3. The first of `lookup.addTo` when `lookup.clear` is true and its name fits the stock: preview it at once, without asking which.
+4. Else one question with the names in `lookup.addTo`. Give `lookup.note` first.
+
+Name only lists that are in the answer. Only when none fits or can take it, it is in none yet, and `newList` is true, offer a new one: call it new, with a name for them to change.
+
+**Stocks they hold, bought or sold.** A portfolio in the answer comes first: no tool changes it, so name it and give its `url`, and offer a list in the same sentence. Several: name those that hold the stock, else up to three. No portfolio in the answer: do not mention portfolios. Sold: name each list and portfolio that still has it, and preview taking it off the one list they mean.
+
+**Many stocks at once** ("the 100 biggest", "all of tech"): `search_tickers` with an empty `query`, `symbolsOnly` true, `order` `market-cap` for the largest, `sector` for one GICS sector and `limit`. Take out what they exclude (for "that I don't have yet", the `symbols` of `list_watchlists` with `symbolsOnly` true) and read further with `offset` to fill the gap. Say the order is by market value, and that these are the companies Owl Mastery covers. A list holds 100: for more, offer several lists.
+
 ## 1. Preview
 
 - Call `change_watchlist` with one `action`: `create`, `rename`, `add` or `remove`. It saves nothing.
-- For `rename`, `add`, or `remove`, pass `watchlist` by name or `id:4`. If unspecified, call `list_watchlists`, and `get_preferences` if available: preview on the saved list, if it still exists and can take the change (no portfolio, and not Favorites for `rename`), or on the only one that can, and name it; else ask which, or, if none can, say why. For `create` without a name, ask for one.
+- For `rename`, `add`, or `remove`, pass `watchlist` by name or `id:4`. None named for an `add`: "Which list" above. None named for a `rename` or `remove`: the only list that can take it (no portfolio, not Favorites for `rename`, and one that holds the ticker for `remove`), and name it; else ask which. For `create` without a name, ask for one.
 - Use `search_tickers` for company names. An unknown ticker rejects the whole change: name it, call `search_tickers`, and ask which match they want or to go on without it. With no match, also offer a ticket that asks for the stock (`support` skill). Owl Mastery has no ETFs: offer the index (SPX for SPY, NDX for QQQ, RUT for IWM).
-- Include only tickers the user named or chose from your answer.
+- Include only tickers the user named, described ("the 100 biggest") or chose from your answer.
 - Preview one change at a time. Two changes need two confirmations.
 
 ## 2. Confirm
@@ -42,6 +61,7 @@ Delete or reorder lists on https://owlmastery.com/lists; manage portfolios on th
 
 ## When the tools are missing or a call fails
 
+- **`symbols`, `order` or `symbolsOnly` is refused as unknown:** the server is older. Call `list_watchlists` without it and look through the tickers; for an add, take the saved list of `get_preferences`, else the only list, else ask. It cannot rank companies by size: say so.
 - **`list_watchlists` exists, `change_watchlist` does not** (look up both by name if tools load on demand). The connection is read-only. They can edit on https://owlmastery.com/lists, or allow changes by disconnecting under Profile > Connected apps, reconnecting via `references/connect.md`, and ticking the box to allow list changes. API keys cannot change lists.
 - **No Owl Mastery tool, or a 401.** Follow `references/connect.md`, and say which box to tick for changes.
 - **`PRO_REQUIRED`.** Give the error's link and stop.
