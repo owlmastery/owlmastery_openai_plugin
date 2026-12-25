@@ -1,6 +1,6 @@
 {
   "name": "owlmastery",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "description": "Reads Owl Mastery's daily gamma levels, option Greeks, implied volatility and market data for US stocks and indexes in ChatGPT and Codex.",
   "author": {
     "name": "Owl Mastery",

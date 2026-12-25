@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.1 (2026-12-25)
+
+- "Run my checklist on NVDA" works: save a checklist once ("remember my checklist before a trade: …"), then name a ticker and each point is answered with the latest data.
+- "Undo that" brings back the report, note or file from before the last change.
+- "Send me my report every morning" gives the text to paste into a scheduled task.
+- What was saved or forgotten is said in your language, with your saved words unchanged.
+
 ## 0.14.0 (2026-12-25)
 
 - Answers say when an HVL moved over the price rather than the price through the HVL, and when put support sits at or above call resistance, so that the two do not work as walls.

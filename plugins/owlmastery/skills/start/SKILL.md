@@ -1,6 +1,6 @@
 ---
 name: start
-description: "Use when the user has just installed or connected Owl Mastery, or asks what Owl Mastery or its plugin is, what it can do, what data it has, how to start, what to ask it, whether it is connected or signed in, or its status or version. Not for a question about a ticker, the market, a screen, a brief or a list (levels, greeks, market, screen, brief and lists skills), what a term means (learn skill), starting any other tool or project, writing code, or recommending a trade. Checks the sign-in, says what the data is, asks whether the user is a beginner, a stock investor or an options trader, and shows one example and three questions to try."
+description: "Use when the user has just installed or connected Owl Mastery, or asks what Owl Mastery or its plugin is, what it can do, what data it has, how to start, what to ask it, whether it is connected or signed in, its status or version, or why Claude Code keeps asking before Owl Mastery calls. Not for a question about a ticker, the market, a screen, a brief or a list (levels, greeks, market, screen, brief and lists skills), what a term means (learn skill), starting any other tool or project, writing code, or recommending a trade. Checks the sign-in, says what the data is, asks whether the user is a beginner, a stock investor or an options trader, and shows one example and three questions to try."
 ---
 
 # Show a new user around
@@ -11,7 +11,9 @@ Give a real answer after one question. When the request says nobody can answer (
 
 Call `get_preferences`; for the status, or if it is not listed, `get_market_overview` with `limit` 1 instead. A reply proves sign-in (listing a tool does not): say so briefly. On failure, go to [When the tools are missing or a call fails](#when-the-tools-are-missing-or-a-call-fails).
 
-If they only asked whether it is connected, answer that and stop. If they asked for the status, stop after four lines: the plugin, version 0.14.0; the data date (`asOf`); that access is on; and what the connection may change: the answer settings if `update_preferences` is listed, notes and files if `update_memory` is, the lists if `change_watchlist` is, else nothing.
+If they only asked whether it is connected, answer that and stop. If they asked for the status, stop after four lines: the plugin, version 0.14.1; the data date (`asOf`); that access is on; and what the connection may change: the answer settings if `update_preferences` is listed, notes and files if `update_memory` is, the lists if `change_watchlist` is, else nothing.
+
+If they asked how to be asked less in Claude Code, open `references/fewer-prompts.md`, answer from it and stop.
 
 ## 2. Say what it is
 
