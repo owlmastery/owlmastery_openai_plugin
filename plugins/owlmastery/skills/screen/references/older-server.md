@@ -2,6 +2,7 @@
 
 Find the line of what is missing. Never repeat a refused call unchanged.
 
+- **`show_screen`:** `screen_tickers`, or `screen_volatility` for `iv-rank`, `implied-move` and `implied-vs-realized`.
 - **`also` as an input:** call once per condition with the same `sector` and `limit` 50, and give the tickers on every list; keep lists apart if `asOf` differs. A list is complete when its `rows` equal `matched`. If only some are, check a complete one for the other conditions with `get_ticker_levels` (10 per call, 50 at most) and name unchecked tickers. If none is, say there may be more, give no total and offer one sector.
 - **`offset`, or `nextOffset` when a call without `offset` shows fewer `rows` than `matched`:** use `limit` 50, say how many of `matched` you show, and offer one sector, not all in turn. With the last row still within a narrower distance, say "at least". A page with `offset` and no `nextOffset` is the last.
 - **`also` in a row:** for another screen's figure, call once more with that screen first; else say the rows meet it.

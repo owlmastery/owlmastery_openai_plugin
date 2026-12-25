@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.16.0 (2026-12-25)
+
+- "Who gained and lost most today?" opens a card with the logos, prices and moves of the top gainers and losers, the four indexes, and how many stocks rose and fell. Buttons on it switch the range, from a day to five years, and open the sectors, a heat map of every stock, and the closes against the HVL.
+- Each mover says what it did to its levels: crossed its HVL, closed above call resistance or below put support, or reached a 52-week high or low.
+- "Which of my stocks moved most?" gives the same card for one of your lists, or all of them.
+- "Which stocks are near their HVL?" and "highest IV rank" open a card too, and so does "compare NVDA and AMD": their moves on one chart, over a table of volatility and levels.
+- Press a stock on a card to ask for its levels.
+- The daily brief comes with one picture of the market, the movers and your list.
+- Beside a card, the answer says what stands out in two or three sentences and repeats no table. A terminal draws no cards, so the table stays there.
+
 ## 0.15.0 (2026-12-25)
 
 - New skill `support` (`$owlmastery:support`): say what is wrong or what you miss, such as "NVDA's put support looks wrong, report it" or "please add Rocket Lab". It fills in a ticket to Owl Mastery Support from the chat, with the numbers, dates and error, and shows it. It is sent only after you say yes, and you can change it first. Support answers on owlmastery.com.

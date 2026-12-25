@@ -131,10 +131,12 @@ The 32 tools below only read, but for `update_preferences`, which saves the user
 | `get_market_gamma_history` | How many tickers closed above, below or at their HVL, session by session, over 20, 60 or 120 sessions. |
 | `get_open_interest` | One ticker's open interest by strike and by expiration, with the put/call ratio and max pain of each expiration. |
 | `show_greeks` | One ticker's gamma, vanna or charm exposure as a chart, by strike, by expiry or over time. Answers with the key numbers and a link. |
-| `show_market` | The market over the last session or the week as a card: breadth, each sector's average move, and the share of tickers that closed above and below their HVL. |
+| `show_market` | The market as a card, over a day to five years, for all stocks or your lists: indexes, breadth, top gainers and losers, sectors, a heat map, and the share of tickers that closed above and below their HVL. |
+| `show_screen` | The first stocks on one daily screen, or ranked by IV rank or implied move, as a card. |
+| `show_comparison` | Two to six tickers side by side as a card: their moves on one chart, over a table of volatility and levels. |
 | `show_watchlist` | One of your watchlists as a card, one line per ticker: the close against put support, the HVL and call resistance, the names nearest a level first. |
 
-Most answers carry a `url` to the matching page on owlmastery.com; a volatility ranking has no page, so its rows link the tickers' pages. Signed out, a ticker's link opens its public page, and links to the explorers, your lists and your settings ask you to sign in. One more tool, `get_gex_history`, serves the GEX explorer card, and the model does not see it. The figures come from daily snapshots, computed after the US close; histories and older quotes carry their own dates.
+Most answers carry a `url` to the matching page on owlmastery.com; a volatility ranking has no page, so its rows link the tickers' pages. Signed out, a ticker's link opens its public page, and links to the explorers, your lists and your settings ask you to sign in. Two more tools serve cards alone, and the model does not see them: `get_gex_history` the GEX explorer, and `get_market_card` the market card's range and list buttons. The figures come from daily snapshots, computed after the US close; histories and older quotes carry their own dates.
 
 ### Keep the skills in sync
 

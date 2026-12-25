@@ -24,13 +24,13 @@ Call `list_watchlists` first, plus `get_preferences` if available. Over 300 tick
 Call in parallel:
 
 1. **`get_ticker_levels`** with `SPX` and `NDX` alone.
-2. **`get_market_overview`** with `limit` 5 and `range` `1d`, or the range the user names. `1w`, `2w` and `1m` run back from the latest session: give `from`, never say week or month to date.
-3. **`show_market`** for `1d` or `1w`: it replaces `get_sectors` and `get_market_gamma`. For any other range, call those two.
+2. **`show_market`** with `view` `brief`, `watchlist` as the first list's id, and `range` `1d`, or the range the user names: the indexes, breadth, movers, sectors and HVL counts in one call. `1w`, `2w` and `1m` run back from the latest session: give `from`, never say week or month to date.
+3. **`get_market_overview`** only on `1d`, for the names at a 52-week high or low.
 4. **`show_watchlist`** once per list, by id (`id:4`), the saved one too: without one it takes Favorites. Its rows or text have every ticker, nearest a level first: no `get_ticker_levels` for them.
 
-With `charts` `off`, [its rule](#follow-the-saved-preferences) replaces calls 3 and 4.
+With `charts` `off`, [its rule](#follow-the-saved-preferences) replaces calls 2 and 4.
 
-**Weekly** ("weekly", "this week"): `1w` in calls 2 and 3. The moves are `changePct` (overview), `avgPct` (sectors), `weekPct` (tickers) and the `1w` row of `performance` (SPX, NDX). Give the start (`from`, `weekFrom`) once if all agree, else per part; `spxFrom` is SPX's alone. List tickers with another `weekFrom` apart, unranked. Null `weekPct` is not known.
+**Weekly** ("weekly", "this week"): `1w` in call 2, and no call 3. The moves are `changePct` (movers), `avgPct` (sectors), `weekPct` (tickers) and the `1w` row of `performance` (SPX, NDX). Give the start (`from`, `weekFrom`) once if all agree, else per part; `spxFrom` is SPX's alone. List tickers with another `weekFrom` apart, unranked. Null `weekPct` is not known.
 
 ## Write the brief
 

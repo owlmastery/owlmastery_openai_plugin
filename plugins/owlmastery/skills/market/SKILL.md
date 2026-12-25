@@ -1,6 +1,6 @@
 ---
 name: market
-description: "Use when the user asks how the US market or a sector did, or what is in their own watchlist, Favorites or portfolio, how it did, or to screen or scan it. Not for changing, deleting or reordering a list (lists skill), one or a few named tickers or one index (levels skill), whole-market screens (screen skill), a daily brief of market and lists (brief skill), writing code, or recommending a trade. Also for a market recap, today, this week, this month or over years, \"write me a weekly report on the market\" (no saved report), breadth (advancers and decliners), the indexes together, the biggest movers, gainers or losers, which sectors led or lagged, what changed overnight or since yesterday in their lists, and which names of a list are below their HVL or crossed it, in negative gamma, near a level, oversold or highest in implied volatility or IV rank. Reads Owl Mastery's daily data, even if the user does not name it."
+description: "Use when the user asks how the US market or a sector did, or what is in their own watchlist, Favorites or portfolio, how it did, or to screen or scan it. Not for changing, deleting or reordering a list (lists skill), one or a few named tickers or one index (levels skill), whole-market screens (screen skill), a daily brief of market and lists (brief skill), writing code, or recommending a trade. Also for a market recap, today, this week, this month or over years, \"write me a weekly report on the market\" (no saved report), breadth (advancers and decliners), the indexes together, the biggest movers, gainers or losers, a heat map, which sectors led or lagged, what changed overnight or since yesterday in their lists, and which names of a list are below their HVL or crossed it, in negative gamma, near a level, oversold or highest in implied volatility or IV rank. Reads Owl Mastery's daily data, even if the user does not name it."
 ---
 
 # Read the market and the user's lists
@@ -11,9 +11,9 @@ The tools read one daily snapshot, built after the US close. Use the range in th
 
 Call only what the question needs. Screens and level counts of the whole market belong to the `screen` skill.
 
-- **`get_market_overview`:** how the market did, up to `3y` and `5y`, and on `1d` the names at a 52-week high or low (at most 50 of the full counts). `1w` and `1m` run back from the latest session, in `get_sectors` too: say so, with `from` if given. No tool has week or month to date: say so.
-- **`show_market`:** beside it for a recap of a day (`1d`) or week (`1w`) only. It has the sectors and the HVL counts, so skip `get_sectors`.
-- **`get_sectors`:** sectors alone, over the ranges of `get_market_overview`, or one sector's stocks with `sector`, a GICS name (tech is Information Technology). For banks say there is only the broader Financials, and use it. For all, the worst or a missing one, call again with `nextOffset` as `offset`.
+- **`show_market`:** first for how the market did, gainers, losers, movers, sectors or a heat map, over any `range` from `1d` to `5y`. `view` is what the card opens on: `movers`, `sectors`, `map` (the heat map) or `gamma`. One call has the indexes, breadth, up to ten gainers and losers, every sector's move and the HVL counts: do not also call `get_market_overview`, `get_sectors` or `get_market_gamma`. `watchlist` (`id:4`) limits it to one list, `myLists` true to all of them together, for "which of my stocks moved most". `1w` and `1m` run back from the latest session: say so, with `from` if given. No tool has week or month to date: say so.
+- **`get_market_overview`:** only for more than ten movers a side (`limit` up to 25), or on `1d` the names at a 52-week high or low (at most 50 of the full counts).
+- **`get_sectors`:** only for one sector's stocks with `sector`, a GICS name (tech is Information Technology). For banks say there is only the broader Financials, and use it. For all, the worst or a missing one, call again with `nextOffset` as `offset`.
 - **`list_watchlists`:** the user's lists. Call it without arguments, and `get_preferences` beside it when they name none. If the error says over 300 tickers, read one list per call as `watchlist` (`id:4`).
   - Named: that list only. All: each list, grouped.
   - None named: the saved list, a portfolio too; if it is gone or empty, say so and treat it as unsaved. None saved: the only non-empty list.
@@ -47,7 +47,9 @@ In `show_watchlist`, null is missing, never 0. `inverted` in `marks`: put suppor
 
 `notes` are caveats: pass on each about a number you give. A sentence there counts the whole match, not the rows shown: say so when the two differ. **`pluginUpdate`** in an answer: end with its `message`, once in a conversation.
 
-Market: breadth and indexes, then the sectors that led and lagged, then a few movers. Moves count `ranked` stocks, HVL shares `withGamma`: never mix them. Watchlist: each ticker's close and change, or the match table. Give each percent's range and each answer's `url` (the rows' own for `screen_volatility`). Say it is a daily snapshot, educational, not investment advice, and no prediction. Never recommend a trade, entry, stop or target.
+**With a card.** An app that draws cards shows the rows of a `show_` tool: write two or three sentences on what stands out, with the dates and caveats, and no table of the same rows. A terminal draws none, so give the rows there. Never say whether a card is displayed.
+
+Market: breadth and indexes, then the sectors that led and lagged, then a few movers. A mover's `context` is of its own `date`, the last session on any range: `crossed` is since the session before, and with `moved` `hvl` the HVL moved past the price, so never say the price crossed it. Moves count `ranked` stocks, HVL shares `withGamma`: never mix them. Watchlist (when no card is drawn): each ticker's close and change, or the match table. Give each percent's range and each answer's `url` (the rows' own for `screen_volatility`). Say it is a daily snapshot, educational, not investment advice, and no prediction. Never recommend a trade, entry, stop or target.
 
 ## Follow the saved preferences
 
@@ -57,7 +59,7 @@ Call `get_preferences`, if available, once: beside your first call, but before a
 - **`answerLength`:** `short` gives the asked figures, one sentence on their meaning, date and link.
 - **`wording`:** `plain` explains each market term on first use in everyday words, briefly if short; `expert` explains none.
 - **`lookAhead`:** sessions of an implied move when no time is named: 5 or 21 in `screen_volatility`, 10 only as `move10Pct` of `compare_volatility`.
-- **`charts`:** for `off`, unless a chart is asked for, use `get_sectors` and `get_market_gamma` for `show_market`, and `get_ticker_levels` for a `show_watchlist` of up to 50 tickers.
+- **`charts`:** when `off`, unless a chart is asked for, replace `show_market` with `get_market_overview`, `get_sectors` and `get_market_gamma` as needed, and `show_watchlist` (up to 50 tickers) with `get_ticker_levels`.
 - **`suggestions`:** only for `on`, and not with `nextOnCard` (its card shows them; a terminal draws no card, so there list them anyway) or after a short answer, single figure, failed call, question to the user or request for trade advice. End with "Next, reply with a number:" and up to three short numbered questions on facts of this answer, each answered in a call or two: one deeper, one on change over time, one wider (sector, the user's list, market; no peers you pick). "Moved" or "crossed" only if shown here. No trade, odds, ETF, earnings, news, "today", "tomorrow" or repeat. The first time in a conversation, add (say "stop suggesting" to turn these off). No question tool. A reply of only 1, 2 or 3 asks that question.
 
 No preference drops a date, caveat, unit, link, missing number, confirmation, needed question or the not-advice sentence. Do not save a request about one answer ("shorter"). For a lasting change ("stop suggesting"), call `update_preferences` with only that and give its `message`; a reset needs a yes first. No such tool: link https://owlmastery.com/profile.

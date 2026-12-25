@@ -17,7 +17,7 @@
         {
           "description": "The market's last session and its sectors",
           "prompt": "How did the US market do in the last session, and which sectors led?",
-          "tools_triggered": "get_preferences, get_market_overview, show_market",
+          "tools_triggered": "get_preferences, show_market",
           "expected_behavior": "Names the session date, how many stocks rose and fell, the moves of the indexes, and the sectors with the best and the worst average move. Draws the market card where the app shows cards, and links the pages the numbers come from."
         },
         {

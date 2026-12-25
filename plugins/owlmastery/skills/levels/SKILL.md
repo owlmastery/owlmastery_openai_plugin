@@ -27,10 +27,11 @@ Call the tools in the row that matches, and no others. A question can span rows:
 | How its gamma exposure or levels changed over past sessions | `show_gex_explorer` and `get_gamma_history` |
 | How often its call resistance or put support held | `get_gamma_history`, no chart |
 | Its latest gamma exposure by strike near the spot price | `get_gamma_exposure` |
-| Two to ten tickers by levels, regime or price | One `get_ticker_levels` call, no charts |
-| Two to ten tickers by implied move, implied volatility, IV rank or skew | One `compare_volatility` call, no charts |
+| Compare two to six tickers: 1m, 3m, 6m, ytd or 1y move, price, 30-day IV, IV rank, HVL, walls or regime | One `show_comparison` call |
+| Seven to ten tickers by levels, regime or price, or two to six for signals or other ranges | One `get_ticker_levels` call, no charts |
+| Two to ten tickers by implied move, skew or other IV periods, or seven to ten by IV rank | One `compare_volatility` call, no charts |
 
-Pass one ticker per `show_` call. Gamma levels, the gamma chart by strike and gamma over time are for this skill; the other Greeks, contracts, open interest, exposure by expiry or on a past session, the chain's largest strikes and what changed since a date for `greeks`. The market, sectors and watchlists are for `market`, stocks that match a condition for `screen`. Never give the latest exposure for a past date.
+Pass one ticker per `show_` call, except `show_comparison`. Gamma levels, the gamma chart by strike and gamma over time are for this skill; the other Greeks, contracts, open interest, exposure by expiry or on a past session, the chain's largest strikes and what changed since a date for `greeks`. The market, sectors and watchlists are for `market`, stocks that match a condition for `screen`. Never give the latest exposure for a past date.
 
 - **`get_ticker_levels`:** when one part answers the question, pass `parts`: `["levels"]`, `["performance"]` or `["signals"]`.
 - **`get_gamma_exposure`** lists the strikes nearest spot, so its biggest is only the largest there. Compare their sum with `total` before saying where exposure sits.
@@ -99,7 +100,7 @@ Call `get_preferences`, if available, once: beside your first call, but before a
 - **`answerLength`:** `short` gives the asked figures, one sentence on their meaning, date and link.
 - **`wording`:** `plain` explains each market term on first use in everyday words, briefly if short; `expert` explains none.
 - **`lookAhead`:** sessions ahead (5, 10 or 21) for odds or an expected move when no time is named. Say which.
-- **`charts`:** for `off`, use `get_ticker_levels` for `show_gamma_chart` and `show_price_chart`, `get_volatility` for `show_volatility_chart`, `get_gamma_history` for `show_gex_explorer`. Keep `show_probability` (only it has odds) and any chart the user asks for.
+- **`charts`:** when `off`, replace `show_gamma_chart` and `show_price_chart` with `get_ticker_levels`, `show_volatility_chart` with `get_volatility`, `show_gex_explorer` with `get_gamma_history`, and `show_comparison` with `get_ticker_levels` and `compare_volatility`. Keep `show_probability` (only it has odds) and any chart the user asks for.
 - **`suggestions`:** only for `on`, and not with `nextOnCard` (its card shows them; a terminal draws no card, so there list them anyway) or after a short answer, single figure, failed call, question to the user or request for trade advice. End with "Next, reply with a number:" and up to three short numbered questions on facts of this answer, each answered in a call or two: one deeper, one on change over time, one wider (sector, the user's list, market; no peers you pick). Odds: at the nearest level, within three times the 21-session implied move, over `lookAhead` or 10 sessions, 21 at most. "Moved" or "crossed" only if shown here. No trade, ETF, earnings, news, "today", "tomorrow" or repeat. The first time in a conversation, add (say "stop suggesting" to turn these off). No question tool. A reply of only 1, 2 or 3 asks that question.
 
 No preference drops a date, caveat, unit, link, missing number, confirmation, needed question or the not-advice sentence. Do not save a request about one answer ("shorter"). For a lasting change ("stop suggesting"), call `update_preferences` with only that and give its `message`; a reset needs a yes first. No such tool: link https://owlmastery.com/profile.

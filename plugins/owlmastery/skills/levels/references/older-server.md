@@ -2,6 +2,7 @@
 
 Find the line of what is missing. Never repeat a refused call unchanged.
 
+- **`show_comparison`:** `get_ticker_levels` for closes, moves and levels, `compare_volatility` for volatility.
 - **`parts`:** call without it.
 - **`gamma.marks`:** put support at or above call resistance is `inverted`.
 - **`gamma.prior.moved`:** with `split` false, compare `prior.close` and the latest close with `prior.hvl`. On two sides, the price crossed; on one, the HVL moved over it; one exactly at it, not known.
