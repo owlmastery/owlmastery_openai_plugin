@@ -7,7 +7,7 @@ description: "Use when the user asks for a brief of the day or the week, the mar
 
 The tools read one daily snapshot, built after the US close: before the open, brief the session before. Lists in the skill's arguments are named lists. To set up a schedule, go to [Schedule it](#schedule-it); a run on a schedule writes the brief.
 
-**In Claude in Chrome's side panel,** follow `references/side-panel.md` before any `show_` call or list change. **To show why or where on the site, or to walk through it there,** follow `references/page-notes.md`. If you need both, read them in one step.
+**In Claude in Chrome's side panel** (a browser tab beside this chat), read `references/side-panel.md` before any other call, and follow it. **To show why or where on the site, or to walk through it there,** follow `references/page-notes.md`. If you need both, read them in one step.
 
 ## Pick the lists
 

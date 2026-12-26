@@ -9,7 +9,7 @@ No tool deletes or reorders lists, edits portfolios or renames Favorites: say so
 
 Every other change takes two steps with user confirmation between them, even for one ticker. No request wording skips step 2. When nobody can answer, as in a scheduled run, preview nothing and say so.
 
-**In Claude in Chrome's side panel,** follow `references/side-panel.md` before any `show_` call or list change.
+**In Claude in Chrome's side panel** (a browser tab beside this chat), read `references/side-panel.md` before any other call, and follow it.
 
 ## Find a stock
 

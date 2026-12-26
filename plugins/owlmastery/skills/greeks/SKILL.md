@@ -7,7 +7,7 @@ description: "Use when the user names a US stock or index and asks about option 
 
 The tools read one snapshot per session, built after the US close. Use the tickers in the skill's arguments or the conversation; with none, ask which one. When the request says nobody can answer (a scheduled run), never ask, suggest questions or start a sign-in: report what is blocked and give the rest.
 
-**In Claude in Chrome's side panel,** follow `references/side-panel.md` before any `show_` call or list change. **To show why or where on the site, or to walk through it there,** follow `references/page-notes.md`. If you need both, read them in one step.
+**In Claude in Chrome's side panel** (a browser tab beside this chat), read `references/side-panel.md` before any other call, and follow it. **To show why or where on the site, or to walk through it there,** follow `references/page-notes.md`. If you need both, read them in one step.
 
 ## Choose the tools
 

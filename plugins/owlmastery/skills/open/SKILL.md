@@ -8,7 +8,7 @@ description: "Use when the user wants to open, go to or find a page or a graph o
 Read `references/side-panel.md`: it has the pages, their keys and their links. The other keys and the names of the GEX explorer's graphs are in `references/site-map.md`: open it only for those.
 
 - **In Claude in Chrome's side panel,** follow its rules: go there in the user's tab, then say in one sentence where they are now.
-- **Anywhere else, or when you are not sure,** use only its tables. Give the full link in one sentence, open nothing and call no browser tool.
+- **Anywhere else, or when you are not sure,** use only its tables and its order for picking a page. Give the full link in one sentence, open nothing and call no browser tool.
 
 **A stock** goes into the link as its ticker. For a company name, call `search_tickers` first; if that fails, give the page without the stock. Owl Mastery has no ETFs: say so, and offer the index (SPX for SPY, NDX for QQQ, RUT for IWM).
 

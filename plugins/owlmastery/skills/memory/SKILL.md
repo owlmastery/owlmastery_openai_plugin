@@ -7,11 +7,13 @@ description: "Use when the user asks to remember, change, tidy up or forget fact
 
 When the request says nobody can answer (a scheduled run), save, change and forget nothing, ask nothing and start no sign-in: say what is missing.
 
-**In Claude in Chrome's side panel,** follow `references/side-panel.md` before any `show_` call or list change.
+**In Claude in Chrome's side panel** (a browser tab beside this chat), read `references/side-panel.md` before any other call, and follow it.
 
 Memory has **notes**, one short fact each, which every chat reads, and **files**, longer Markdown texts in folders, which are opened only when needed. A note that points to a file, "My plan for NVDA and AMD: [[stocks/chips]]", is how every chat knows what is in it.
 
 **Settings are not memory:** answer length, wording, charts, suggestions, how far ahead odds look and the default list. For the user's own lasting wish on one ("remember I like short answers", "always plain words", "stop suggesting", "my default list is Semis"), call `update_preferences` with only that, give its `message` and stop; never save it as a note too. A fact and a wish in one message ("remember I trade weekly options and keep it short") take two calls: a note and a setting. Only the user can open the `config` skill, which shows all settings, by typing its name.
+
+**Which page to open** is a note, not a setting: for "always open the GEX explorer when I ask for gex", save those words. Without such a note Ticker is the default, so to go back, forget the note.
 
 1. If the user names what to remember, change or forget, go straight to step 3 and stop after it.
 2. To open one file, call `browse_memory` with its path and show its text; add `withLinks` when the request also needs the files it points to. To find what they saved about a stock or a topic, search as below, without a list first. Otherwise call `get_preferences`, and `browse_memory` without a path if the answer has `files`.

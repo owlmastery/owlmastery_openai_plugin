@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.0 (2026-12-26)
+
+- In Claude in Chrome's side panel, "show me GEX of Apple" now always opens the same place: the Ticker page, at its gamma graph. Before, it was sometimes the GEX explorer.
+- You can choose another page. Name it in your message ("in the GEX explorer"), or say it once for good: "always open the GEX explorer when I ask for GEX". Forget that note, or all your memory, and Ticker is the default again.
+- GEX by expiry opens on Ticker too. What Ticker cannot show, such as gamma over time or vanna, opens in the right explorer, on the Greek you asked for. A question about a graph is answered in text, and your tab stays where it is.
+
 ## 0.21.0 (2026-12-26)
 
 - New skill `open`: "open my portfolio", "go to my lists" or "where is the volatility graph?" takes you to that page of owlmastery.com, or to one graph on it. It also tells you the site's new keyboard shortcuts and where to turn them off.

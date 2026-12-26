@@ -7,7 +7,7 @@ description: "Use when the user asks for their own report, story or walk-through
 
 What goes in the report is a file in the user's Owl Mastery memory: `report`, or `reports/<name>` for one of several. A walk-through or a story the user wants again is such a file too. If other Owl Mastery tools exist but not `browse_memory`, say that reports cannot be saved yet, and ask what to include in this one.
 
-**In Claude in Chrome's side panel,** follow `references/side-panel.md` before any `show_` call or list change. **To show why or where on the site, or to walk through it there,** follow `references/page-notes.md`. If you need both, read them in one step.
+**In Claude in Chrome's side panel** (a browser tab beside this chat), read `references/side-panel.md` before any other call, and follow it. **To show why or where on the site, or to walk through it there,** follow `references/page-notes.md`. If you need both, read them in one step.
 
 **Nobody can answer** (a scheduled run): ask nothing, save nothing and start no sign-in. If the report is missing or cannot be opened, say so and stop.
 

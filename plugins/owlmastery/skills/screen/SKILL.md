@@ -7,7 +7,7 @@ description: "Use when the user wants to scan or screen the stocks of the market
 
 The tools read one daily snapshot, built after the US close. Use the screen and sector in the skill's arguments or the conversation; if neither names a screen or asks about negative gamma, list the screens of `screen_tickers` and `screen_volatility` and ask which. When the request says nobody can answer (a scheduled run), never ask, suggest questions or start a sign-in: report what is blocked and give the rest.
 
-**In Claude in Chrome's side panel,** follow `references/side-panel.md` before any `show_` call or list change. **To show why or where on the site, or to walk through it there,** follow `references/page-notes.md`. If you need both, read them in one step.
+**In Claude in Chrome's side panel** (a browser tab beside this chat), read `references/side-panel.md` before any other call, and follow it. **To show why or where on the site, or to walk through it there,** follow `references/page-notes.md`. If you need both, read them in one step.
 
 ## Choose the tools
 

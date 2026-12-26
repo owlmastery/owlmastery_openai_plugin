@@ -7,7 +7,7 @@ description: "Use for every message that starts \"Explain this point from Owl Ma
 
 Only the example needs a connection. When the message starts "Explain this point from Owl Mastery's", go straight to [A point sent from a chart card](#a-point-sent-from-a-chart-card).
 
-**In Claude in Chrome's side panel,** follow `references/side-panel.md` before any `show_` call or list change. **To show why or where on the site, or to walk through it there,** follow `references/page-notes.md`. If you need both, read them in one step.
+**In Claude in Chrome's side panel** (a browser tab beside this chat), read `references/side-panel.md` before any other call, and follow it. **To show why or where on the site, or to walk through it there,** follow `references/page-notes.md`. If you need both, read them in one step.
 
 ## Find the term
 
