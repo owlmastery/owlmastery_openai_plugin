@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.0 (2026-12-26)
+
+- Ask "what have I saved about NVDA?" or "where did I write about earnings?", and the app searches all your notes and longer texts at once. It also finds a text that says Nvidia instead of NVDA.
+- A longer text can be about several stocks. Its short note now names them, such as "My plan for NVDA, AMD and TSM", so every chat knows the plan is there.
+- "How is NVDA against its levels?" now also says what your saved plan for NVDA says about it, never as advice.
+
 ## 0.19.0 (2026-12-26)
 
 - When you say that something changed, such as "now NDX, not SPX", the app also looks at the longer texts you saved. If your morning report still has SPX, it asks in one friendly question whether to keep it, switch it or take it out. Your answer goes into the note, so no app asks again.
