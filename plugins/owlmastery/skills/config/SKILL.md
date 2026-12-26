@@ -24,5 +24,7 @@ A change for all users comes first: `set_suggestions_for_everyone` is for admins
    5. Time for odds and moves: 1 week (`lookAhead` 5), 2 weeks (10), 1 month (21) or app's choice (0)
    6. Default list: one of the user's lists, or none
    7. Reset everything
+
+   Under the list, add: "Keyboard shortcuts on owlmastery.com: a switch on the site, saved in your browser: https://owlmastery.com/?map=open". `update_preferences` has no such setting: to turn them off or on, open the `open` skill, or give that link.
 3. End with: "Reply with a number and your choice, such as 3 short." A reply of only 1 or 2 switches it, but while 1 is paused ask whether to save on or off. For only 3 to 6, ask for the choice (for 6 call `list_watchlists`).
 4. Call `update_preferences` once with only the changes ("app's choice" = `default` for 3 and 4) and give its `message`. For 7, ask for the yes of step 1.

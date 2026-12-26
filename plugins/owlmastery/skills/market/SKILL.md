@@ -7,6 +7,8 @@ description: "Use when the user asks how the US market or a sector did, or what 
 
 The tools read one daily snapshot, built after the US close. Use the range in the skill's arguments. When the request says nobody can answer (a scheduled run), never ask, suggest questions or start a sign-in: report what is blocked and give the rest.
 
+**In Claude in Chrome's side panel,** follow `references/side-panel.md` before any `show_` call or list change. **To show why or where on the site, or to walk through it there,** follow `references/page-notes.md`. If you need both, read them in one step.
+
 ## Choose the tools
 
 Call only what the question needs. Screens and level counts of the whole market belong to the `screen` skill.

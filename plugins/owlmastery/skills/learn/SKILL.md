@@ -7,6 +7,8 @@ description: "Use for every message that starts \"Explain this point from Owl Ma
 
 Only the example needs a connection. When the message starts "Explain this point from Owl Mastery's", go straight to [A point sent from a chart card](#a-point-sent-from-a-chart-card).
 
+**In Claude in Chrome's side panel,** follow `references/side-panel.md` before any `show_` call or list change. **To show why or where on the site, or to walk through it there,** follow `references/page-notes.md`. If you need both, read them in one step.
+
 ## Find the term
 
 `references/terms.md` has Owl Mastery's definitions. Read its top term list, then only the section asked for. For reading gamma levels, read HVL, call resistance, put support, and the guide at the end.

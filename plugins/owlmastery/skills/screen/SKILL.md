@@ -7,6 +7,8 @@ description: "Use when the user wants to scan or screen the stocks of the market
 
 The tools read one daily snapshot, built after the US close. Use the screen and sector in the skill's arguments or the conversation; if neither names a screen or asks about negative gamma, list the screens of `screen_tickers` and `screen_volatility` and ask which. When the request says nobody can answer (a scheduled run), never ask, suggest questions or start a sign-in: report what is blocked and give the rest.
 
+**In Claude in Chrome's side panel,** follow `references/side-panel.md` before any `show_` call or list change. **To show why or where on the site, or to walk through it there,** follow `references/page-notes.md`. If you need both, read them in one step.
+
 ## Choose the tools
 
 - **`show_screen`:** first for "which stocks…" on one screen (`screen_tickers`, `iv-rank`, `implied-move` or `implied-vs-realized`), with GICS `sector` if named (tech is Information Technology; for banks say there is only the broader Financials, and use it): card of the first 15 rows (`matched` of `covered`); skip the next two. Not for a second condition, narrower distance, more rows, `crossed-` screen or `levels-moved`: use the next two.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.21.0 (2026-12-26)
+
+- New skill `open`: "open my portfolio", "go to my lists" or "where is the volatility graph?" takes you to that page of owlmastery.com, or to one graph on it. It also tells you the site's new keyboard shortcuts and where to turn them off.
+- In Claude in Chrome's side panel the answer is text about the page you have open, with no cards beside it. Claude moves your tab only when you ask to see something. A change to a list is made on the Lists page, only after you say yes.
+- "Show me why" and "walk me through it" put short notes on the page, one after the other, each beside a level, a day or a graph. This needs a browser tool that can run a script on the page; anywhere else you get the same as text. "Take the notes away" removes them, and a switch on your profile page turns them off.
+- Save a walk-through once, such as "do my morning walk-through", and ask for it again: the numbers are looked up fresh each time.
+- A report can also be a story page: one HTML file on your computer, where the app can run a command. Claude Code asks before it writes the file. The Windows script for it has not been tried on a Windows computer yet.
+
 ## 0.20.0 (2026-12-26)
 
 - Ask "what have I saved about NVDA?" or "where did I write about earnings?", and the app searches all your notes and longer texts at once. It also finds a text that says Nvidia instead of NVDA.

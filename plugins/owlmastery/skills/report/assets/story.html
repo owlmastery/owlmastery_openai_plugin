@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Mblv6UtgNYPT6vzyl4NA5ktHZPVNWs+s3i2HGI2vAJ0='; style-src 'sha256-Ph7VFTdYwP+7xExHjRgUYz2XBhGlrzE1PKmTwmqoRrQ='; base-uri 'none'; form-action 'none'">
+<title>Owl Mastery story</title>
+<!-- A change to the style or the script below needs its new hash in the line above. scripts/story.sh puts the story after the last line, as JSON. -->
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#edf1f7,#161b2a);--card:light-dark(#fff,#222b45);--edge:light-dark(transparent,#2e3752);
+--text:light-dark(#222b45,#e8ecf4);--text-2:light-dark(#3c4858,#b6c2d1);--muted:light-dark(#5b667c,#919db5);
+--line:light-dark(#e4e9f2,#35405e);--rail:light-dark(#c3ccda,#50608a);--row:light-dark(#eef0f3,#2d3753);
+--accent:light-dark(#1f6f94,#2aa9e1);--on-accent:light-dark(#fff,#071226);
+--up:light-dark(#007530,#4ade80);--down:light-dark(#cb0314,#f87272);
+--call:light-dark(#16a34a,#22c55e);--put:light-dark(#dc2626,#ef4444);--hvl:#2aa9e1;
+--warn-bg:light-dark(#fff3e0,#46361f);--warn:light-dark(#8a4b00,#ffc670);
+--shadow:0 .5rem 1rem rgb(143 155 179/.16)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font:1.0625rem/1.6 'PT Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-wrap:break-word}
+body>*{width:min(46rem,100% - 2.5rem);margin-inline:auto}
+.brand{display:flex;align-items:center;gap:.6rem;padding:1.5rem 0;font-size:.9375rem;font-weight:700;letter-spacing:.1em;line-height:1;text-transform:uppercase;color:light-dark(#00587f,#fff)}
+.brand svg{width:1.6rem;height:1.6rem;overflow:visible}
+.example{max-width:none;margin:0 0 1.5rem;padding:.625rem .875rem;border-radius:8px;background:var(--warn-bg);color:var(--warn);font-size:.9375rem}
+h1{margin:1.5rem 0 .75rem;font-size:clamp(1.875rem,6vw,2.75rem);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+h2{margin:0 0 .625rem;font-size:1.375rem;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+p,ul{margin:0 0 .875rem;max-width:65ch}
+ul{padding-left:1.25rem}
+.lead{font-size:1.25rem;line-height:1.5;color:var(--text-2)}
+.when{color:var(--muted);font-size:.9375rem}
+section{margin-top:2.75rem}
+section>:last-child{margin-bottom:0}
+.card{padding:1.25rem;background:var(--card);border:1px solid var(--edge);border-radius:10px;box-shadow:var(--shadow)}
+.numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:1.25rem;margin:0}
+.numbers dt{color:var(--muted);font-size:.875rem;line-height:1.35}
+.numbers dd{margin:.125rem 0 0;font-size:1.625rem;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.numbers .note{font-size:.875rem;font-weight:400;letter-spacing:0;line-height:1.4;color:var(--text-2)}
+.up{color:var(--up)}.down{color:var(--down)}
+.rail{display:grid;grid-template-columns:3.25rem minmax(0,1fr);align-items:center;padding-top:1.75rem}
+.rail:has(.old){padding-top:.25rem}
+.rail time{font-size:.8125rem;color:var(--muted);line-height:1.2}
+.track{position:relative;height:1.5rem}
+.track::before{content:'';position:absolute;inset:calc(50% - .5px) 0 auto;height:1px;background:var(--rail)}
+.moves{grid-column:2;display:block;width:100%;height:2.25rem;overflow:visible}
+.moves line{stroke:var(--rail);stroke-width:1.5}
+.dot{position:absolute;top:0;width:1.5rem;height:1.5rem;margin-left:-.75rem;display:grid;place-items:center;border-radius:4px}
+.dot:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dot::after{content:attr(data-tip);position:absolute;z-index:2;bottom:calc(100% + .25rem);left:50%;translate:var(--back) 0;padding:.25rem .5rem;border-radius:6px;background:var(--text);color:var(--card);font-size:.8125rem;line-height:1.35;white-space:nowrap;visibility:hidden}
+.dot:is(:hover,:focus-visible){z-index:3}
+.dot:is(:hover,:focus-visible)::after{visibility:visible}
+.mark{width:14px;height:14px;flex:none;overflow:visible;fill:var(--c);stroke:var(--card);stroke-width:2;paint-order:stroke}
+.old .mark{fill:var(--card);stroke:var(--c);paint-order:normal}
+.call{--c:var(--call)}.put{--c:var(--put)}.hvl{--c:var(--hvl)}.close{--c:var(--text)}
+.labels{grid-column:2;position:relative;height:calc(var(--wide)*1.25rem)}
+.labels span{top:calc(var(--wide)*1.25rem)}
+.labels span,.track>span:not(.dot){position:absolute;translate:var(--back,-50%) 0;font-size:.8125rem;line-height:1.25rem;white-space:nowrap}
+.labels span.start{translate:-.75rem 0}.labels span.end{translate:calc(-100% + .75rem) 0}
+.track>span:not(.dot){bottom:100%;font-weight:700}
+table{width:100%;margin-top:1.25rem;border-collapse:collapse;font-size:.9375rem;font-variant-numeric:tabular-nums}
+th,td{padding:.5rem;text-align:right;border-bottom:1px solid var(--line);font-weight:400}
+th:first-child{text-align:left}
+thead th{color:var(--muted);font-size:.8125rem;line-height:1.3;vertical-align:bottom}
+tbody th{white-space:nowrap}
+tbody th span{display:inline-flex;align-items:center;gap:.5rem}
+tbody .now{font-weight:700}
+tr.close>*{background:var(--row)}
+tr.close th{font-weight:700}
+.small{margin:.875rem 0 0;font-size:.875rem;color:var(--text-2)}
+details{margin-top:.875rem;font-size:.875rem;color:var(--text-2)}
+summary{cursor:pointer;width:fit-content;color:var(--text)}
+details p{margin:.375rem 0 0}
+.graph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+.graph p{flex:1 1 16rem;min-width:0;margin:0}
+.go{padding:.625rem 1rem;border-radius:8px;background:var(--accent);color:var(--on-accent);font-size:.9375rem;font-weight:700;line-height:1.25;text-decoration:none}
+footer{margin-block:3.5rem 3rem;padding-top:1rem;border-top:1px solid var(--rail);font-size:.875rem;color:var(--muted)}
+footer p{max-width:none;margin:0}
+footer p+p{margin-top:.375rem}
+@media(max-width:600px){.labels{height:calc(var(--narrow)*1.25rem)}.labels span{top:calc(var(--narrow)*1.25rem)}}
+@media(max-width:520px){.card{padding:1rem}th,td{padding:.5rem .25rem}tbody th{white-space:normal}table{font-size:.875rem}}
+@media(max-width:400px){body>*{width:calc(100% - 1.5rem)}.card{padding:.75rem}table{font-size:.8125rem}thead th,.dot::after{font-size:.75rem}th,td{padding-inline:.125rem}tbody th span{gap:.25rem}}
+@media(max-width:340px){table{font-size:.75rem}}
+@media print{body{background:#fff}.card{break-inside:avoid;box-shadow:none;border-color:#ccc}.dot::after{display:none}}
+</style>
+</head>
+<body>
+<header class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-width="9"><path d="M6 52 24 34 40 46 60 22" stroke="currentColor"/><path d="M60 22 72 34 90 12" stroke="#5bdbd6"/></g><path d="M74 8h20v20z" fill="#5bdbd6"/><g fill="none" stroke="currentColor" stroke-width="8"><circle cx="30" cy="68" r="13"/><circle cx="70" cy="68" r="13"/></g><g fill="currentColor"><circle cx="30" cy="68" r="4"/><circle cx="70" cy="68" r="4"/></g></svg>Owl Mastery</header>
+<main id="story"><p>The story did not load. This page needs JavaScript.</p></main>
+<footer><p>A daily snapshot, not live prices. Educational information, not investment advice. This page recommends no trade.</p><p>An AI app wrote the words on this page, with Owl Mastery data.</p></footer>
+<script>
+// The agent's words only ever become text: this script sets textContent, and never reads a text as HTML.
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const add=(to,...kids)=>{to.append(...kids);return to};
+const svg=(tag,attrs)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e};
+const day=(iso,long)=>{const d=new Date(iso+'T00:00:00Z');return isNaN(d)?String(iso??''):d.toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',...(long&&{weekday:'short',year:'numeric'})})};
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const isPrice=n=>typeof n==='number'&&n>0&&isFinite(n);
+const LEVELS=[['callResistance','Call resistance','call','1,3 13,3 7,13'],['hvl','HVL','hvl',''],['close','Close','close','5,0 9,0 9,14 5,14'],['putSupport','Put support','put','1,11 13,11 7,1']];
+const mark=l=>add(svg('svg',{class:'mark '+l[2],viewBox:'0 0 14 14','aria-hidden':'true'}),l[3]?svg('polygon',{points:l[3]}):svg('circle',{cx:7,cy:7,r:5.5}));
+
+// Blank lines part paragraphs. A block whose lines all start with "- " is a list.
+const prose=text=>String(text??'').split(/\n\s*\n/).filter(b=>b.trim()).map(b=>{
+  const lines=b.trim().split('\n');
+  return lines.every(l=>l.startsWith('- '))?add(el('ul'),...lines.map(l=>el('li','',l.slice(2)))):el('p','',b.trim())});
+
+// Only a page of Owl Mastery becomes a link.
+const ours=url=>{try{const u=new URL(url);return u.origin==='https://owlmastery.com'&&!u.username&&!u.password?u.href:null}catch{return null}};
+
+const parts={
+  text:()=>[],
+  numbers:p=>[add(el('dl','card numbers'),...(p.items??[]).map(i=>{
+    const dd=el('dd',i.tone==='up'||i.tone==='down'?i.tone:'',i.value??'not available');
+    if(i.note)dd.append(el('div','note',i.note));
+    return add(el('div'),el('dt','',i.label),dd)}))],
+  graph:p=>{
+    const url=ours(p.url),card=add(el('div','card graph'),el('p','',url?p.about??'See it on Owl Mastery.':'This link is not a page of Owl Mastery, so it was left out.'));
+    if(url){const a=el('a','go',new URL(url).searchParams.has('graph')?'Show the graph':'Open on Owl Mastery');a.href=url;a.target='_blank';a.rel='noopener noreferrer';card.append(a)}
+    return[card]},
+  levels:(p,story)=>{
+    const old=p.before,date=p.date??story.date,known=LEVELS.filter(l=>isPrice(p[l[0]]));
+    const all=LEVELS.flatMap(l=>[p[l[0]],old?.[l[0]]]).filter(isPrice),card=el('div','card');
+    if(known.length>1){
+      const min=Math.min(...all),pad=(Math.max(...all)-min||1)*.07,span=Math.max(...all)-min+2*pad||1;
+      const at=n=>(n-min+pad)/span*100,edge=x=>x<16?' start':x>84?' end':'';
+      const place=(e,x)=>{e.style.left=x+'%';e.className+=edge(x);return e};
+      // At 30% of the line, 30% of the text lies left of its mark, so a text no wider than the line stays on it.
+      const inside=(e,x)=>{e.style.setProperty('--back',-x+'%');return place(e,x)};
+      const row=(from,when,cls)=>{const t=el('div','track'+cls);
+        for(const l of LEVELS){const n=from[l[0]];if(!isPrice(n))continue;
+          const d=add(inside(el('span','dot'),at(n)),mark(l)),tip=l[1]+' '+money(n)+', '+day(when);
+          d.dataset.tip=tip;d.tabIndex=0;d.setAttribute('role','img');d.setAttribute('aria-label',tip);t.append(d)}
+        return t};
+      const rail=el('div','rail');rail.setAttribute('role','group');rail.setAttribute('aria-label','The levels on one price line. The table below has the same numbers.');
+      if(old){
+        const moves=svg('svg',{class:'moves','aria-hidden':'true'});
+        for(const l of known)if(isPrice(old[l[0]]))moves.append(svg('line',{x1:at(old[l[0]])+'%',y1:0,x2:at(p[l[0]])+'%',y2:'100%'}));
+        add(rail,el('time','',day(old.date)),row(old,old.date,' old'),moves)}
+      const now=row(p,date,'');
+      if(isPrice(p.close)&&!old)now.append(inside(el('span','',"Close "+money(p.close)),at(p.close)));
+      // A name that would touch the one before it goes a line lower. A narrow screen needs more room between them.
+      const labels=el('div','labels'),lines={wide:[],narrow:[]},gap={wide:15,narrow:46};
+      for(const l of known.filter(l=>old||l[0]!=='close').sort((a,b)=>p[a[0]]-p[b[0]])){
+        const x=at(p[l[0]]),s=place(el('span','',l[1]),x);
+        for(const k in lines){const used=lines[k];let r=used.findIndex(e=>x-e>gap[k]);if(r<0)r=used.length;used[r]=x;s.style.setProperty('--'+k,r)}
+        labels.append(s)}
+      for(const k in lines)labels.style.setProperty('--'+k,lines[k].length);
+      card.append(add(rail,el('time','',day(date)),now,labels))}
+    const head=add(el('tr'),el('th','','Level'),...(old?[el('th','',day(old.date))]:[]),el('th','',day(date)),el('th','','From close'));
+    const body=el('tbody');
+    for(const l of [...LEVELS].sort((a,b)=>(p[b[0]]??0)-(p[a[0]]??0))){
+      const n=p[l[0]],tr=el('tr',l[2]==='close'?'close':''),pct=(n/p.close-1)*100;
+      const price=v=>isPrice(v)?money(v):'not available';
+      add(tr,add(el('th'),add(el('span'),mark(l),l[1])),...(old?[el('td','',price(old[l[0]]))]:[]),el('td','now',price(n)),
+        el('td','',l[2]!=='close'&&isPrice(n)&&isPrice(p.close)?(pct>0?'+':'')+pct.toFixed(2)+'%':''));
+      tr.firstChild.scope='row';body.append(tr)}
+    for(const h of head.children)h.scope='col';
+    card.append(add(el('table'),add(el('thead'),head),body));
+    if(isPrice(p.putSupport)&&p.putSupport>=p.callResistance)card.append(el('p','small','Put support is at or above call resistance here, so the two mark no range.'));
+    if(p.date&&p.date!==story.date)card.append(el('p','small','These levels are from '+day(p.date,true)+'.'));
+    card.append(add(el('details'),el('summary','','What the levels mean'),
+      el('p','','Call resistance: the strike with the largest net gamma exposure.'),
+      el('p','','HVL, the high volatility level: the strike where net gamma exposure, added up from the lowest strike, is lowest.'),
+      el('p','','Put support: the strike with the most negative net gamma exposure.')));
+    return[card]}
+};
+
+addEventListener('DOMContentLoaded',()=>{
+  const main=document.getElementById('story'),data=document.getElementById('data');
+  const fail=text=>main.replaceChildren(el('h1','','No story here'),el('p','lead',text));
+  if(!data?.textContent.trim())return fail('This is the empty template. A story has to be added to it.');
+  let s;
+  try{s=JSON.parse(data.textContent);if(!Array.isArray(s.parts))throw 0}
+  catch{ // A text that closed the data block early lands here, and what it left on the page goes.
+    while(data.nextSibling)data.nextSibling.remove();
+    return fail('The story could not be read. Ask for it again.')}
+  document.title=(s.title??'Story')+' | Owl Mastery';
+  main.replaceChildren();
+  if(s.example)main.append(add(el('p','example'),el('strong','','Example. '),'The numbers and events on this page are made up.'));
+  add(main,el('h1','',s.title));
+  if(s.lead)main.append(el('p','lead',s.lead));
+  main.append(el('p','when','At the close of '+day(s.date,true)));
+  for(const p of s.parts){
+    const sec=el('section');
+    if(p.title)sec.append(el('h2','',p.title));
+    sec.append(...prose(p.text));
+    let drawn;try{drawn=Object.hasOwn(parts,p.type)?parts[p.type](p,s):null}catch{drawn=null}
+    add(main,add(sec,...(drawn??[el('p','small','This part could not be shown.')])))}
+});
+</script>
+<script type="application/json" id="data">

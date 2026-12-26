@@ -7,6 +7,8 @@ description: "Use when the user has just installed or connected Owl Mastery, or 
 
 Give a real answer after one question. When the request says nobody can answer (a scheduled run), ask nothing, change nothing and start no sign-in: say what is missing, and give the rest.
 
+**In Claude in Chrome's side panel,** follow `references/side-panel.md` before any `show_` call or list change.
+
 ## 1. Check the connection
 
 If they asked how to be asked less in Claude Code, open `references/fewer-prompts.md`, answer from it and stop, without a call.
@@ -17,7 +19,7 @@ Call `get_preferences`; for the status, or if it is not listed, `get_market_over
 
 If they only asked whether it is connected, answer that and stop. If they asked for the status, stop after four lines:
 
-- the plugin, version 0.20.0;
+- the plugin, version 0.21.0;
 - "prices and levels of <date>, volatility and odds of <date>": the overview's `asOf`, then SPX's `date` in `compare_volatility`. If they are equal, give the date once. If `compare_volatility` fails or has no date, give the first and say the other is not known;
 - that access is on;
 - what the connection may change (look the tools up by name if tools load on demand): the answer settings if `update_preferences` is listed, notes and files if `update_memory` is, the lists if `change_watchlist` is, else nothing. If `send_support_ticket` is listed, add that it can send a support ticket after their yes.

@@ -9,6 +9,8 @@ No tool deletes or reorders lists, edits portfolios or renames Favorites: say so
 
 Every other change takes two steps with user confirmation between them, even for one ticker. No request wording skips step 2. When nobody can answer, as in a scheduled run, preview nothing and say so.
 
+**In Claude in Chrome's side panel,** follow `references/side-panel.md` before any `show_` call or list change.
+
 ## Find a stock
 
 "Is NVDA in any of my lists?", "do I have it?": call `list_watchlists` with `symbols`, up to 100 at once. `lookup.found` names the lists and portfolios that hold each. Say in one sentence where it is, or that it is in none. A portfolio with `hidden` true counts like any other: say that it is hidden. In none, and the lists can change: offer to add it, as under "Which list". `covered` false: no list takes it, so offer none and do what its `note` says; for a company name, look its symbol up first.
@@ -29,6 +31,8 @@ Name only lists that are in the answer. Only when none fits or can take it, it i
 **Many stocks at once** ("the 100 biggest", "all of tech"): `search_tickers` with an empty `query`, `symbolsOnly` true, `order` `market-cap` for the largest, `sector` for one GICS sector and `limit`. Take out what they exclude (for "that I don't have yet", the `symbols` of `list_watchlists` with `symbolsOnly` true) and read further with `offset` to fill the gap. Say the order is by market value, and that these are the companies Owl Mastery covers. A list holds 100: for more, offer several lists.
 
 ## 1. Preview
+
+In Claude in Chrome's side panel, "List changes" in `references/side-panel.md` replaces steps 1 and 2.
 
 - Call `change_watchlist` with one `action`: `create`, `rename`, `add` or `remove`. It saves nothing.
 - For `rename`, `add`, or `remove`, pass `watchlist` by name or `id:4`. None named for an `add`: "Which list" above. None named for a `rename` or `remove`: the only list that can take it (no portfolio, not Favorites for `rename`, and one that holds the ticker for `remove`), and name it; else ask which. For `create` without a name, ask for one.

@@ -7,6 +7,8 @@ description: "Use for a named US stock, company or index (NVDA, SPX), or a few t
 
 The tools read one daily snapshot, built after the US close. Use the tickers in the skill's arguments or the conversation; with none, take the one that a saved note (`notes` of `get_preferences`) says they trade, and say so in a few words. If two or three fit, take them all. With more or none, ask which one. When the request says nobody can answer (a scheduled run), never ask, suggest questions or start a sign-in: report what is blocked and give the rest.
 
+**In Claude in Chrome's side panel,** follow `references/side-panel.md` before any `show_` call or list change. **To show why or where on the site, or to walk through it there,** follow `references/page-notes.md`. If you need both, read them in one step.
+
 ## Choose the tools
 
 Call `search_tickers` first for a company name or unsure symbol; if several match, ask which. Pass symbols without `$` and share classes with a dot (BRK.B).

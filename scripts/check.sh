@@ -25,9 +25,11 @@ for f in "$skills"/*/SKILL.md; do
   not_for_in_time "$(basename "$(dirname "$f")")" "$(sed -n 's/^description: *"\(.*\)"$/\1/p' "$f" | sed 's/\\"/"/g')"
 done
 
-# Every skill's references/connect.md is the same file.
-for f in "$skills"/*/references/connect.md; do
-  cmp -s "$skills/levels/references/connect.md" "$f" || fail "differs from the connect.md of levels: $f"
+# Every skill's references/connect.md is the same file, and so are side-panel.md and page-notes.md there.
+for name in connect side-panel page-notes; do
+  for f in "$skills"/*/references/"$name.md"; do
+    cmp -s "$skills/levels/references/$name.md" "$f" || fail "differs from the $name.md of levels: $f"
+  done
 done
 
 # The version is the same everywhere.

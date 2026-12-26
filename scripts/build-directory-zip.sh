@@ -49,7 +49,7 @@ def object_in(path):
 
 
 # The files. Anything unexpected stops the build, so that nothing private slips into a public package.
-allowed = re.compile(r"\.codex-plugin/plugin\.json|\.mcp\.json|LICENSE|assets/[\w-]+\.png|skills/[a-z-]+/(SKILL\.md|agents/openai\.yaml|references/[\w-]+\.md)")
+allowed = re.compile(r"\.codex-plugin/plugin\.json|\.mcp\.json|LICENSE|assets/[\w-]+\.png|skills/[a-z-]+/(SKILL\.md|agents/openai\.yaml|references/[\w-]+\.md)|skills/report/(assets/story\.html|scripts/story\.(sh|ps1))")
 files = {}
 for path in sorted(plugin.rglob("*")):
     name = path.relative_to(plugin).as_posix()
