@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.19.0 (2026-12-26)
+
+- When you say that something changed, such as "now NDX, not SPX", the app also looks at the longer texts you saved. If your morning report still has SPX, it asks in one friendly question whether to keep it, switch it or take it out. Your answer goes into the note, so no app asks again.
+- After a change in a saved text you see only what changed, before and after.
+- "Remember that I hold NVDA" tells you when the stock is already in a portfolio or list. If not, it suggests your portfolio, or a list. It becomes a note only when neither can take it, or when you still want one.
+- Your own levels count: with a note such as "I sell half NVDA at 150", an answer about NVDA says how far the close is from 150.
+- A note about a date that has passed, such as an expired option, is no longer used as if it were still true. The app offers to forget it.
+- Say "tidy up my Owl Mastery memory" to merge notes that say the same and forget old ones. Nothing changes before you say yes.
+- Passwords, keys, web links and prices of the day are refused, with the reason.
+- "Forget everything" asks again if another app saved something after the question.
+- If your report names a list you deleted, the app says so and asks which list to use.
+
 ## 0.18.0 (2026-12-26)
 
 - Say "remember that…" twice, in the same or in other words, and it is saved once. If a note already says it, the answer names that note.

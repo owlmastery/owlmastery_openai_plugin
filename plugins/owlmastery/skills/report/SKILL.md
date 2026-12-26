@@ -32,7 +32,7 @@ A checklist or a routine is a file too: the name they use, else list with `brows
 1. Use the files it points to, in `links`. Open one that came without its `body` only if this report needs it. Say which ones in `missing` do not exist.
 2. Find a tool for each item and call them in parallel: `get_ticker_levels` for closes and gamma levels (10 tickers a call), `get_market_overview` for indexes and movers, `get_sectors`, `show_watchlist` or `list_watchlists` for a list, `compare_volatility` or `get_volatility`, `show_probability` for odds, `get_gamma_exposure` and `get_greek_exposure` for exposures, `screen_tickers` and `screen_volatility` for screens.
 3. Give the session date once at the top, then every item, in the saved order, under a short heading, and nothing they did not ask for. Name an older date where a part has one.
-4. An item without data keeps its place: "not available", with the reason in a few words. Never fill it with an estimate or another source.
+4. An item without data keeps its place: "not available", with the reason in a few words. A list that is gone: say so, name the lists there are, and ask once at the end whether the report should use one of them. When nobody can answer, only say what is gone. Never fill it with an estimate or another source.
 5. Read with care:
    - Pass on each `notes` sentence that touches a number you give. Null is missing, never 0.
    - **`pluginUpdate`** in an answer: end with its `message`, once in a conversation.

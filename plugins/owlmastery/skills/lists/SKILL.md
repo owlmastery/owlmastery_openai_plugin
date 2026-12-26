@@ -24,7 +24,7 @@ When the user names no list for an add, call `list_watchlists` with `symbols`. A
 
 Name only lists that are in the answer. Only when none fits or can take it, it is in none yet, and `newList` is true, offer a new one: call it new, with a name for them to change.
 
-**Stocks they hold, bought or sold.** A portfolio in the answer comes first: no tool changes it, so name it and give its `url`, and offer a list in the same sentence. Several: name those that hold the stock, else up to three. No portfolio in the answer: do not mention portfolios. Sold: name each list and portfolio that still has it, and preview taking it off the one list they mean.
+**Stocks they hold, bought or sold.** A portfolio in the answer comes first: no tool changes it, so name it and give its `url`, and offer no list beside it. Several: name those that hold the stock, else up to three. No portfolio in the answer: do not mention portfolios, and use "Which list". Sold: name each list and portfolio that still has it, and preview taking it off the one list they mean.
 
 **Many stocks at once** ("the 100 biggest", "all of tech"): `search_tickers` with an empty `query`, `symbolsOnly` true, `order` `market-cap` for the largest, `sector` for one GICS sector and `limit`. Take out what they exclude (for "that I don't have yet", the `symbols` of `list_watchlists` with `symbolsOnly` true) and read further with `offset` to fill the gap. Say the order is by market value, and that these are the companies Owl Mastery covers. A list holds 100: for more, offer several lists.
 
