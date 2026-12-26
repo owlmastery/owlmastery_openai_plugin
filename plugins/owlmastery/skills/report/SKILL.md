@@ -1,6 +1,6 @@
 ---
 name: report
-description: "Use when the user asks for their own report, story or walk-through, says what it always has, wants it on a schedule or as a page, or wants their own saved checklist or routine applied. Not for a brief or a recap whose content they did not set, such as \"morning report please\" from a user who has saved no report (brief and market skills). Fits \"my report\", \"give me my weekly report\", \"do my morning walk-through\", \"write my NVDA story\", \"always show me SPX like this\", \"I always want a report with SPX levels and my Semis list\" and \"run my checklist on NVDA\". It is saved once in their Owl Mastery account and answered with the latest data each time they ask."
+description: "Use when the user asks for their own report, story or walk-through, says what it always has or how to show a stock from now on, wants it on a schedule or as a page, or wants their own checklist or routine applied: \"give me my weekly report\", \"always show me SPX like this\". Not for a brief or recap whose content they did not set, such as \"morning report please\" with none saved (brief, market). Also fits \"my report\", \"do my morning walk-through\", \"write my NVDA story\", \"run my checklist on NVDA\" and \"I always want a report with SPX levels and my Semis list\". It is saved once in their Owl Mastery account and answered with the latest data each time they ask."
 ---
 
 # The user's own report
@@ -13,7 +13,10 @@ What goes in the report is a file in the user's Owl Mastery memory: `report`, or
 
 ## Find it
 
-Call `get_preferences`: `files` has the top-level names, and the settings and notes apply below. `PRO_REQUIRED` or a sign-in error from it: follow the error rules below and make no other Owl Mastery call; ignore any other failure, without a retry or a mention. For a checklist or a routine, go to [Run a saved checklist](#run-a-saved-checklist). Otherwise open the file with `browse_memory`, its `path` and `withLinks`, without a list first when you know the name: the one the user named (`reports/<name>`, or as in `files`), else `report`, else list `reports` and open its only file. If there are several and none is named, ask which.
+Call `get_preferences`: `files` has the top-level names, and the settings and notes apply below. `PRO_REQUIRED` or a sign-in error from it: follow the error rules below and make no other Owl Mastery call; ignore any other failure, without a retry or a mention. For a checklist or a routine, go to [Run a saved checklist](#run-a-saved-checklist). Otherwise open the file with `browse_memory`, its `path` and `withLinks`, without a list first when you know the name:
+
+- **They named one** ("my NVDA story"): `reports/<name>`, or as in `files`; if that is not there, list `reports` and take one whose name or `about` clearly is the one they mean. Several could be: ask which. None is: say so, name the ones there are, and offer to make it. Never open another in its place.
+- **They named none:** `report`, else the only file in `reports`. With several, ask which.
 
 **Nothing saved:** a "morning report" they do not call theirs is a brief: open the brief skill. Otherwise ask what belongs in it, with four examples: SPX and NDX against their levels, a watchlist, the day's movers and sectors, the implied volatility of a few tickers. If the user already said what they want in it, do not ask. A story of one stock "as a page" needs no question either: give the day in numbers, what happened, the levels before and after, what changed, and the gamma graph.
 
@@ -25,7 +28,7 @@ Open this skill again for each later message that needs Owl Mastery, such as "an
 
 ## Run a saved checklist
 
-A checklist or a routine is a file too: the name they use, else list with `browse_memory`, pick by `about`, and open it with `withLinks`. Nothing fits: say so, and ask for its points; save them only if asked, under a path and `about` of their own, never `report`, with a short note in `remember` that points to it (`[[path]]`). For each ticker they name, answer every point in the saved order, with the tools and the reading rules below. A threshold in it is the user's own rule: say whether the number meets it, and leave the decision to them.
+A checklist or a routine is a file too: the name they use, else list with `browse_memory`, pick by `about`, and open it with `withLinks`. Nothing fits: use the points they gave, or say so and ask for them. Save them only if asked, in one `update_memory` call with both parts: `file`, under a `path` and `about` of its own, never `report`, and `remember`, a short note that points to it ("My checklist: [[checklist]]"). The note tells later chats what the file is for. For each ticker they name, answer every point in the saved order, with the tools and the reading rules below. A threshold in it is the user's own rule: say whether the number meets it, and leave the decision to them.
 
 ## Write it
 

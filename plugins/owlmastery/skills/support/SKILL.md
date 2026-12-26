@@ -1,6 +1,6 @@
 ---
 name: support
-description: "Use when the user says something in Owl Mastery is wrong or broken (a number, an error, a chart that does not draw, a page), wants a stock it does not have, asks for a change or a new feature, or wants to contact Owl Mastery Support. Not for a question its data or a definition answers (levels, learn skills), a sign-in that fails (start skill), or a fault in other software or the user's code. Fills in a support ticket from the chat, shows it, and sends it only after the user says yes. Fits \"NVDA's put support looks wrong\", \"this keeps failing, report it\", \"please add Rocket Lab\", \"I wish the brief had futures\" or \"contact support\"."
+description: "Use when the user says something in Owl Mastery is wrong or broken (a number, an error, a chart that does not draw, a page), wants a stock it does not have, asks for a change or a new feature, or wants to reach Owl Mastery Support: \"this looks wrong\". Not for a question its data or a definition answers (levels, learn), a sign-in that fails (start), or a fault in other software or the user's code. Fills in a support ticket from the chat, shows it, and sends it only after the user says yes. Also fits \"NVDA's put support looks wrong\", \"this keeps failing, report it\", \"please add Rocket Lab\", \"I wish the brief had futures\" or \"contact support\"."
 ---
 
 # Send a ticket to Owl Mastery Support

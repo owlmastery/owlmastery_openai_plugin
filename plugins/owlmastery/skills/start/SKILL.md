@@ -1,6 +1,6 @@
 ---
 name: start
-description: "Use when the user has just installed or connected Owl Mastery, or asks what Owl Mastery or its plugin is, what it can do or how to start. Not for a question about a ticker, the market, a screen, a brief or a list (levels, greeks, market, screen, brief and lists skills), what a term means (learn skill), starting any other tool or project, writing code, or recommending a trade. Also for what data it has, what to ask it, whether it is connected or signed in, its status or version, or why Claude Code keeps asking before Owl Mastery calls. Checks the sign-in, says what the data is, asks whether the user is a beginner, a stock investor or an options trader, and shows one example and three questions to try."
+description: "Use when the user has just installed or connected Owl Mastery, or asks what Owl Mastery or its plugin is, what it can do or how to start: \"is it connected?\". Not for a question about a ticker, the market, a screen, a brief or a list (levels, greeks, market, screen, brief, lists), what a term means (learn), starting any other tool or project, writing code, or recommending a trade. Also for what data it has, what to ask it, whether it is connected or signed in, its status or version, or why Claude Code keeps asking before Owl Mastery calls. Checks the sign-in, says what the data is, asks whether the user is a beginner, a stock investor or an options trader, and shows one example and three questions to try."
 ---
 
 # Show a new user around
@@ -19,7 +19,7 @@ Call `get_preferences`; for the status, or if it is not listed, `get_market_over
 
 If they only asked whether it is connected, answer that and stop. If they asked for the status, stop after four lines:
 
-- the plugin, version 0.22.1;
+- the plugin, version 0.22.2;
 - "prices and levels of <date>, volatility and odds of <date>": the overview's `asOf`, then SPX's `date` in `compare_volatility`. If they are equal, give the date once. If `compare_volatility` fails or has no date, give the first and say the other is not known;
 - that access is on;
 - what the connection may change (look the tools up by name if tools load on demand): the answer settings if `update_preferences` is listed, notes and files if `update_memory` is, the lists if `change_watchlist` is, else nothing. If `send_support_ticket` is listed, add that it can send a support ticket after their yes.
@@ -64,5 +64,5 @@ Never invent example numbers. Still explain Owl Mastery as in step 2, unless the
 
 - **No Owl Mastery tool (look them up by name if tools load on demand), or a 401:** follow `references/connect.md`. Continue once tools appear.
 - **`PRO_REQUIRED`:** connected, but Owl Mastery Pro is off: give the error's link and say the tools return with Pro. No retry, other Owl Mastery call or sign-in.
-- **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again, in step 1, say you cannot tell whether the sign-in works and give three step 5 questions that need no price, to try later (`compare_volatility` follows its own line there); in step 4, go on to step 5 without the example, with questions that need no price.
+- **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again, in step 1, say you cannot tell whether the sign-in works. If they only asked for the status or whether it is connected, stop there. Else give three step 5 questions that need no price, to try later (`compare_volatility` follows its own line there); in step 4, go on to step 5 without the example, with questions that need no price.
 - **Any other tool error.** Do what it says, once.

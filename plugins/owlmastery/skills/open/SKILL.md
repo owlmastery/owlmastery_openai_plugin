@@ -1,16 +1,20 @@
 ---
 name: open
-description: "Use when the user wants to open, go to or find a page or explorer of Owl Mastery, or asks about its keyboard shortcuts. Not for a stock's numbers, levels, odds or chart (levels, greeks skills), how the market or a list did or what is in a list (market skill), changing a list (lists skill), another site or app, or writing code. Fits \"open gex\", \"open my portfolio\", \"go to my lists\", \"take me to the Desk\", \"where is the volatility graph?\", \"next stock\", \"which keys can I use?\", \"turn the keyboard shortcuts off\" and \"take the notes away\". Pages: Overview, Ticker, Portfolio, Lists, Compare, the GEX, Greeks and Probability explorers, the Desk, stock screens, sectors and the profile. In Claude in Chrome's side panel it goes there in the user's tab, elsewhere it gives the link. Even if Owl Mastery is not named."
+description: "Use when the user wants to open, go to or find a page or graph of Owl Mastery, or asks about its keyboard shortcuts: \"open gex\", \"open my portfolio\", \"where is the volatility graph?\", \"next stock\", \"take the notes away\". Not for a stock's numbers, levels, odds or chart (levels, greeks), what the market or a list did or holds (market), changing a list (lists), another site or app, or writing code. Also fits \"which keys can I use?\", \"go to my lists\", \"take me to the Desk\", \"where is the glossary?\" and \"turn the keyboard shortcuts off\". Pages: Overview, Ticker, Portfolio, Lists, Compare, the GEX, Greeks and Probability explorers, the Desk, stock screens, sectors, Learn, Methodology, Connect and the profile. In Claude in Chrome's side panel it goes there in the user's tab, elsewhere it gives the link. Even if Owl Mastery is not named."
 ---
 
 # Open a page of Owl Mastery
 
 Read `references/side-panel.md`: it has the pages, their keys and their links. The other keys and the GEX explorer's graphs are in `references/site-map.md`: open it only for those, and when the user names a graph that the first file does not have, such as "Pin check".
 
-- **In Claude in Chrome's side panel,** follow its rules: go there in the user's tab, then say in one sentence where they are now.
-- **Anywhere else, or when you are not sure,** use only its tables and its order for picking a page. Give the full link in one sentence, open nothing and call no browser tool.
+- **In Claude in Chrome's side panel,** follow its rules: go there in the user's tab, then say in one sentence where they are now. For a stock or a graph, add the key numbers, as those rules say.
+- **Anywhere else, or when you are not sure,** use only its tables and its order for picking a page. Give the full link in one sentence, open nothing and call no browser tool, except to take notes away.
 
-**A stock** goes into the link as its ticker. For a company name, call `search_tickers` first; if that fails, give the page without the stock. Owl Mastery has no ETFs: say so, and offer the index (SPX for SPY, NDX for QQQ, RUT for IWM).
+**A saved page.** When the user names a topic or a graph but no page, call `get_preferences` first, if available: a note can name the page they want for it. If it fails, go on without it.
+
+**"Next stock".** `j` and `k` step through their list on Ticker and on the GEX, Greeks and Probability explorers. In the side panel, press `j` when the tab is on one of these; on another page, say where the keys work and open Ticker. If the stock does not change, say that the keys may be off. Outside the side panel, say which keys do it and give the link to Ticker.
+
+**A stock** goes into the link as its ticker. None named, outside the side panel: leave `symbol` out, never keep the one of an example. For a company name, call `search_tickers` first; if that fails, give the page without the stock. Owl Mastery has no ETFs: say so, and offer the index (SPX for SPY, NDX for QQQ, RUT for IWM).
 
 **A page that is not in the tables:** give the closest one and say so. Never guess a link.
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Mblv6UtgNYPT6vzyl4NA5ktHZPVNWs+s3i2HGI2vAJ0='; style-src 'sha256-Ph7VFTdYwP+7xExHjRgUYz2XBhGlrzE1PKmTwmqoRrQ='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6uVnWZF+NK80zOb/GcHYlsI2B55eGVIDfqyYtfb4YW0='; style-src 'sha256-Ph7VFTdYwP+7xExHjRgUYz2XBhGlrzE1PKmTwmqoRrQ='; base-uri 'none'; form-action 'none'">
 <title>Owl Mastery story</title>
 <!-- A change to the style or the script below needs its new hash in the line above. scripts/story.sh puts the story after the last line, as JSON. -->
 <style>
@@ -99,10 +99,12 @@ const isPrice=n=>typeof n==='number'&&n>0&&isFinite(n);
 const LEVELS=[['callResistance','Call resistance','call','1,3 13,3 7,13'],['hvl','HVL','hvl',''],['close','Close','close','5,0 9,0 9,14 5,14'],['putSupport','Put support','put','1,11 13,11 7,1']];
 const mark=l=>add(svg('svg',{class:'mark '+l[2],viewBox:'0 0 14 14','aria-hidden':'true'}),l[3]?svg('polygon',{points:l[3]}):svg('circle',{cx:7,cy:7,r:5.5}));
 
+// **Bold** is the one mark a text can have.
+const rich=(e,text)=>{String(text).split(/\*\*([^*\n]+)\*\*/).forEach((t,i)=>{if(t)e.append(i%2?el('strong','',t):t)});return e};
 // Blank lines part paragraphs. A block whose lines all start with "- " is a list.
 const prose=text=>String(text??'').split(/\n\s*\n/).filter(b=>b.trim()).map(b=>{
   const lines=b.trim().split('\n');
-  return lines.every(l=>l.startsWith('- '))?add(el('ul'),...lines.map(l=>el('li','',l.slice(2)))):el('p','',b.trim())});
+  return lines.every(l=>l.startsWith('- '))?add(el('ul'),...lines.map(l=>rich(el('li'),l.slice(2)))):rich(el('p'),b.trim())});
 
 // Only a page of Owl Mastery becomes a link.
 const ours=url=>{try{const u=new URL(url);return u.origin==='https://owlmastery.com'&&!u.username&&!u.password?u.href:null}catch{return null}};
@@ -156,7 +158,7 @@ const parts={
       tr.firstChild.scope='row';body.append(tr)}
     for(const h of head.children)h.scope='col';
     card.append(add(el('table'),add(el('thead'),head),body));
-    if(isPrice(p.putSupport)&&p.putSupport>=p.callResistance)card.append(el('p','small','Put support is at or above call resistance here, so the two mark no range.'));
+    if(isPrice(p.putSupport)&&isPrice(p.callResistance)&&p.putSupport>=p.callResistance)card.append(el('p','small','Put support is at or above call resistance here, so the two mark no range.'));
     if(p.date&&p.date!==story.date)card.append(el('p','small','These levels are from '+day(p.date,true)+'.'));
     card.append(add(el('details'),el('summary','','What the levels mean'),
       el('p','','Call resistance: the strike with the largest net gamma exposure.'),
@@ -178,7 +180,7 @@ addEventListener('DOMContentLoaded',()=>{
   main.replaceChildren();
   if(s.example)main.append(add(el('p','example'),el('strong','','Example. '),'The numbers and events on this page are made up.'));
   add(main,el('h1','',s.title));
-  if(s.lead)main.append(el('p','lead',s.lead));
+  if(s.lead)main.append(rich(el('p','lead'),s.lead));
   main.append(el('p','when','At the close of '+day(s.date,true)));
   for(const p of s.parts){
     const sec=el('section');

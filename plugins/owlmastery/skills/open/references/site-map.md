@@ -22,7 +22,7 @@
 
 ## Graphs of the GEX explorer
 
-Link: `https://owlmastery.com/tools/gex?symbol=NVDA&graph=<name>`
+Link: `https://owlmastery.com/tools/gex?symbol=NVDA&exposure=gex&graph=<name>`
 
 - `a1` Gamma surface
 - `a2` Cumulative gamma curve

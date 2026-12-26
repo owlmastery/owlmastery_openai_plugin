@@ -1,11 +1,11 @@
 ---
 name: greeks
-description: "Use when the user names a US stock or index and asks about option contracts, open interest, vanna, charm or delta exposure, or what changed in gamma since a date. Not for what terms mean (learn skill), gamma levels, call wall, put wall, latest total GEX, own IV or expected move (levels skill), the market (market skill), screens (screen skill), daily briefs (brief skill), code or trade advice. Covers a call or put at a strike or expiry: price, implied volatility (IV), delta, gamma, theta, vega or rho, or one of these by expiry, such as vega by expiry; put/call ratio, max pain; VEX, CEX, DEX, speed, zomma or color exposure; what dealers have to buy or sell if volatility (vol, IV) falls or rises or as time passes; how these changed, such as \"what changed in SPX's gamma since last Friday\"; gamma on a past date; which strikes or expiries hold the most gamma exposure in the whole chain. Reads Owl Mastery's daily data, even if the user does not name it."
+description: "Use when the user asks about option contracts, open interest, vanna, charm or delta exposure of a US stock or index, or what changed in its gamma since a date: \"show me vanna of nvda\", \"SPX max pain\". Not for what terms mean (learn), gamma levels, call wall, put wall, latest total GEX, own IV or expected move (levels), the market (market), screens (screen), briefs (brief), code or trade advice. Covers a call or put at a strike or expiry: price, implied volatility (IV), delta, gamma, theta, vega or rho, or one of these by expiry, such as vega by expiry; put/call ratio, max pain; VEX, CEX, DEX, speed, zomma or color exposure; what dealers have to buy or sell if volatility (vol, IV) falls or rises or as time passes; how these changed, such as \"what changed in SPX's gamma since last Friday\"; gamma on a past date; which strikes or expiries hold the most gamma exposure in the whole chain. Reads Owl Mastery's daily data, even if the user does not name it."
 ---
 
 # Read a ticker's Greeks
 
-The tools read one snapshot per session, built after the US close. Use the tickers in the skill's arguments or the conversation; with none, ask which one. When the request says nobody can answer (a scheduled run), never ask, suggest questions or start a sign-in: report what is blocked and give the rest.
+The tools read one snapshot per session, built after the US close. Use the tickers in the skill's arguments or the conversation; with none, take the one that a saved note (`notes` of `get_preferences`) says they trade, and say so in a few words. If two or three fit, take them all. With more or none, ask which one. When the request says nobody can answer (a scheduled run), never ask, suggest questions or start a sign-in: report what is blocked and give the rest.
 
 **In Claude in Chrome's side panel** (a browser tab beside this chat), read `references/side-panel.md` before any other call, and follow it. **To show why or where on the site, or to walk through it there,** follow `references/page-notes.md`. If you need both, read them in one step.
 
@@ -16,6 +16,8 @@ Call `search_tickers` first for a company name or unsure symbol; if several matc
 Owl Mastery has no ETFs. For SPY, QQQ, IWM, DIA or any other, say so and call no tool for it. Offer the index (SPX for SPY, NDX for QQQ, RUT for IWM) as a separate instrument, never its numbers as the ETF's.
 
 Call the tool in the row that matches, and no others. When the user's own message says chart, plot, graph or draw and names gamma, vanna or charm, by strike, by expiry or over time but not on a past date, call `show_greeks`, which has the numbers too and no other Greek, and neither `get_greek_exposure` nor `get_greek_history`, unless it also asks for a comparison or another Greek.
+
+**A page they want for a topic.** When they ask to see an exposure ("show me vanna of NVDA") and name no page, read `get_preferences` before the call. If a saved note wants the Greeks explorer for that topic ("always open the Greeks explorer for vanna"), call `show_greeks` with that `exposure` (`gex`, `vex` or `cex`), as for a chart, but not for a past date or a comparison: those keep their usual calls and get the link. For another page, or an exposure that `show_greeks` does not have, give the numbers and a link to the page the note names, such as https://owlmastery.com/tools/greeks?symbol=NVDA&view=explorer&greek=dex for delta. The note changes nothing else.
 
 | The question | Call |
 | --- | --- |

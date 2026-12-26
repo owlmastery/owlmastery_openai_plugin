@@ -1,6 +1,6 @@
 ---
 name: brief
-description: "Use when the user asks for a brief of the day or the week, the market and their watchlists in one answer, now or on a schedule. Not for a report whose content they set themselves (report skill), the market or a sector alone, or a market recap (market skill), one or a few named tickers (levels skill), stocks that match a screen (screen skill), writing code, or recommending a trade. Also for a briefing, rundown, wrap-up or catch-up, \"morning report please\" from a user who has saved no report, what to know before the open or after the close, the market with their Favorites, or how to get such a brief by itself, such as every morning. Reads Owl Mastery's daily data, even if the user does not name it: indexes, market, sectors and watchlists against their gamma levels."
+description: "Use when the user asks for a brief of the day or the week, the market and their watchlists in one answer, now or on a schedule: \"give me my daily brief\". Not for a report whose content they set themselves (report), the market or a sector alone, or a market recap (market), one or a few named tickers (levels), stocks that match a screen (screen), writing code, or recommending a trade. Also for a briefing, rundown, wrap-up or catch-up, \"morning report please\" from a user who has saved no report, what to know before the open or after the close, the market with their Favorites, or how to get such a brief by itself, such as every morning. Reads Owl Mastery's daily data, even if the user does not name it: indexes, market, sectors and watchlists against their gamma levels."
 ---
 
 # Brief the user on the last session
@@ -19,7 +19,7 @@ Call `list_watchlists` first, plus `get_preferences` if available. Over 300 tick
 - **Named:** match loosely, ignoring case.
 - **All:** every non-empty list: Favorites (`isDefault`), portfolios (`portfolio`), then the rest as returned.
 - **None named:** the saved list, even if it is a portfolio; if it is gone or empty, say so and treat it as unsaved. None saved: the only non-empty list. No non-empty list: brief the market alone, and say so.
-- **Several non-empty and none saved, or a name that fits none or more than one:** ask which before other calls. Give names and ticker counts, offer all as one choice, and use the client's question tool if available.
+- **Several non-empty and none saved, or a name that fits none or more than one:** ask which before other calls. Give names and ticker counts, offer all as one choice, and use the client's question tool if available. If they pick one list, the brief ends with an offer to keep it ([below](#write-the-brief)).
 
 ## Gather
 
@@ -55,7 +55,9 @@ Pass on each `notes` sentence of the other tools that touches a number you give.
 
 Keep text outside tables under 250 words. Lists are private: report only what the brief needs. Explain the HVL at most once: dealer hedging is assumed to go with moves below it (may mean larger ones) and against them above it, not a direction. Never recommend a trade, entry, stop or target.
 
-End, in this order, with the lists briefed (after more than one, that the user can name one to brief alone), each answer's `url`, and one sentence: a daily snapshot of the last session, educational, not investment advice, no prediction.
+End, in this order, with the lists briefed (after more than one, that the user can name one to brief alone; after one they picked because you asked, the offer below), each answer's `url`, and one sentence: a daily snapshot of the last session, educational, not investment advice, no prediction.
+
+**The offer to keep the list,** when you asked which list, also earlier in this chat, they picked one and none is saved: "List briefed: Semis. Shall I take it every time you name no list?" It is no suggested question, so give it even with `suggestions` `off`. Once in a conversation, not without `update_preferences`, and never for a list they named without being asked. After a yes, call it with `watchlist` as the list's id (`id:4`) and give its `message`.
 
 ## Schedule it
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.22.2 (2026-12-26)
+
+- "Always open X when I ask for Y" now works for more than GEX: after "always open the Greeks explorer for vanna", "show me vanna of NVDA" opens it.
+- In Claude in Chrome's side panel: "where is NVDA against its call resistance?" is answered in text and your tab stays where it is. Calls against puts and the daily change open on the Ticker page. Gamma over time opens one graph, for the period you named. For three or more stocks you get all the numbers, and the Compare page opens with the first two. If a page needs you to sign in, the answer says so. "Where is the glossary?" opens the Learn page.
+- A question about odds without a price uses the nearest level, and says which. Greeks questions without a stock use the one you saved in a note.
+- "Write my AMD story" no longer opens another saved story in its place.
+- The first time you pick a list for your brief, the answer offers to keep it as your default. The `config` skill shows which page you chose for a topic.
+- Notes on the page work with more browser tools. A story page shows bold words as bold, and no longer says that levels are upside down when one of them is missing.
+
 ## 0.22.1 (2026-12-26)
 
 - Short questions such as "nvda gex", "show me Nvidia" or "what are the levels?" start the right skill more often, also on smaller models and in other languages.

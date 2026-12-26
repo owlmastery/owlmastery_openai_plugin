@@ -1,6 +1,6 @@
 ---
 name: lists
-description: "Use when the user wants to change their stock watchlists or Favorites, or asks which of them hold a stock, even if they do not name Owl Mastery: create, rename, delete or reorder a list, add or remove tickers. Not for reading or screening a list (market skill), changing a portfolio, price alerts, writing code, or recommending what to add. Fits \"is NVDA in any of my lists?\", \"make a list of the 100 biggest companies\", \"add AMD to my Semis list\", \"delete my Semis list\", \"move Semis to the top of my watchlists\" or \"make a watchlist of these\". A change to a list's name or tickers is previewed and saved only after the user confirms it, and deleting or reordering a list is done on owlmastery.com, which this skill links."
+description: "Use when the user wants to change their stock watchlists or Favorites, or asks which of them hold a stock, even if they do not name Owl Mastery: create, rename, delete or reorder a list, add or remove tickers: \"add AMD to my Semis list\", \"is NVDA in any of my lists?\". Not for reading or screening a list (market), changing a portfolio, price alerts, writing code, or recommending what to add. Also fits \"make a list of the 100 biggest companies\", \"delete my Semis list\", \"move Semis to the top of my watchlists\" or \"make a watchlist of these\". A change to a list's name or tickers is previewed and saved only after the user confirms it, and deleting or reordering a list is done on owlmastery.com, which this skill links."
 ---
 
 # Change the user's watchlists
