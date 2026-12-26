@@ -11,7 +11,7 @@ Every other change takes two steps with user confirmation between them, even for
 
 ## Find a stock
 
-"Is NVDA in any of my lists?", "do I have it?": call `list_watchlists` with `symbols`, up to 100 at once. `lookup.found` names the lists and portfolios that hold each. Say in one sentence where it is, or that it is in none you can see: a portfolio they hid is not in the answer. In none, and the lists can change: offer to add it, as under "Which list". `covered` false: no list takes it, so offer none and do what its `note` says; for a company name, look its symbol up first.
+"Is NVDA in any of my lists?", "do I have it?": call `list_watchlists` with `symbols`, up to 100 at once. `lookup.found` names the lists and portfolios that hold each. Say in one sentence where it is, or that it is in none. A portfolio with `hidden` true counts like any other: say that it is hidden. In none, and the lists can change: offer to add it, as under "Which list". `covered` false: no list takes it, so offer none and do what its `note` says; for a company name, look its symbol up first.
 
 ## Which list
 

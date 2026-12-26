@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.18.0 (2026-12-26)
+
+- Say "remember that…" twice, in the same or in other words, and it is saved once. If a note already says it, the answer names that note.
+- "I don't trade SPX anymore, now mostly NDX" replaces the SPX note. If your report still says SPX, the app asks before it changes the report. When you say it in passing, it offers once.
+- A text too long for a note becomes a file, with a short note that points to it.
+- A replaced or forgotten note or file waits 30 days under Recently deleted on your Profile page, where you can restore it.
+- "Is NVDA in any of my lists?" also finds it in a portfolio you hid from the Ticker page, and says that the portfolio is hidden.
+
 ## 0.17.0 (2026-12-25)
 
 - "Is NVDA in any of my lists?" looks in all your lists and portfolios at once and says where it is.

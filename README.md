@@ -89,7 +89,7 @@ Tried means tried on 2026-12-24. Everything else is not confirmed yet.
 
 **Your settings.** Suggested next questions, charts on or off, short or full answers, plain or expert words, how far ahead odds look, and a default list. Change them with the `config` skill (type `$owlmastery:config`, or pick it with `/skills`), by asking in the chat ("stop suggesting", "remember that I like short answers"), or under **Answers in AI apps** on your Owl Mastery profile page. They are saved in your account, so every connected app follows them. What you ask in the chat comes first.
 
-**Your memory.** Every AI app you connect can read what you saved: short notes about your trading, and longer files such as what goes in your report. Say "remember that…", "I always want a report with…" or "what does Owl Mastery remember about me?", or open the `memory` skill (`$owlmastery:memory`, or pick it with `/skills`), or open **Memory in AI apps** on your Owl Mastery profile page. Files can sit in folders and point to each other, and a chat opens one only when it needs it. This memory is in your account, apart from the memory of Claude, ChatGPT or Codex.
+**Your memory.** Every AI app you connect can read what you saved: short notes about your trading, and longer files such as what goes in your report. Say "remember that…", "I always want a report with…" or "what does Owl Mastery remember about me?", or open the `memory` skill (`$owlmastery:memory`, or pick it with `/skills`), or open **Memory in AI apps** on your Owl Mastery profile page. Files can sit in folders and point to each other, and a chat opens one only when it needs it. Say something twice and it is saved once; say that it changed and the new words replace the old. What was replaced or forgotten waits 30 days under **Recently deleted** on that page. This memory is in your account, apart from the memory of Claude, ChatGPT or Codex.
 
 To call a skill by name, type `$owlmastery:` and its name, such as `$owlmastery:levels NVDA`. The short form `$levels` loads nothing.
 
@@ -205,7 +205,7 @@ plugins/owlmastery/
   skills/<name>/SKILL.md            the skills: levels, greeks, market, screen, brief, lists, learn, start, config, memory, report and support
   skills/<name>/agents/openai.yaml  the skill's name and line in the picker; config opens only by $owlmastery:config
   skills/<name>/references/         connect.md in all but config, glossary.md in levels and greeks, terms.md (generated) in learn,
-                                    older-server.md in levels, greeks, market, screen, brief and learn, fewer-prompts.md in start
+                                    older-server.md in levels, greeks, market, screen, brief, learn and memory, fewer-prompts.md in start
   LICENSE                           the same license, shipped with the plugin
 scripts/build-directory-zip.sh      builds and checks the package for the public directory
 scripts/check.sh                    checks the copies of the skills and of the version
