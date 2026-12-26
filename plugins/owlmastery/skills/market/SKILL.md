@@ -62,7 +62,7 @@ Call `get_preferences`, if available, once: beside your first call, but before a
 - **`answerLength`:** `short` gives the asked figures, one sentence on their meaning, date and link.
 - **`wording`:** `plain` explains each market term on first use in everyday words, briefly if short; `expert` explains none.
 - **`lookAhead`:** sessions of an implied move when no time is named: 5 or 21 in `screen_volatility`, 10 only as `move10Pct` of `compare_volatility`.
-- **`charts`:** when `off`, unless a chart is asked for, replace `show_market` with `get_market_overview`, `get_sectors` and `get_market_gamma` as needed, and `show_watchlist` (up to 50 tickers) with `get_ticker_levels`.
+- **`charts`:** when `off`, unless a chart is asked for, replace `show_market` with `get_market_overview`, `get_sectors` and `get_market_gamma` as needed, and `show_watchlist` (up to 50 tickers; keep it for more) with `get_ticker_levels`.
 - **`suggestions`:** only for `on`, and not with `nextOnCard` (its card shows them; a terminal draws no card, so there list them anyway) or after a short answer, single figure, failed call, question to the user or request for trade advice. End with "Next, reply with a number:" and up to three short numbered questions on facts of this answer, each answered in a call or two: one deeper, one on change over time, one wider (sector, the user's list, market; no peers you pick). "Moved" or "crossed" only if shown here. No trade, odds, ETF, earnings, news, "today", "tomorrow" or repeat. The first time in a conversation, add (say "stop suggesting" to turn these off). No question tool. A reply of only 1, 2 or 3 asks that question.
 
 No preference drops a date, caveat, unit, link, missing number, confirmation, needed question or the not-advice sentence. Do not save a request about one answer ("shorter"). For a lasting change ("stop suggesting"), call `update_preferences` with only that and give its `message`; a reset needs a yes first. No such tool: link https://owlmastery.com/profile.
@@ -75,7 +75,7 @@ If a field is missing (not null), or a tool or input is missing or refused as un
 
 Never fill a gap with an estimate.
 
-- **No Owl Mastery tool, or a 401:** follow `references/connect.md`.
+- **No Owl Mastery tool, or a 401:** if tools load on demand, look up `list_watchlists` by name first. Then follow `references/connect.md`.
 - **`PRO_REQUIRED`:** connected, but Owl Mastery Pro is off: give the error's link and say the tools return with Pro. No retry, other Owl Mastery call or sign-in.
 - **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again, say the server failed and offer to report it (`support` skill; not for a 429), report what other calls gave, and stop.
 - **Any other error:** do what it says to try next. An unknown sector or screen error lists the valid names: pick one, unless this skill names that screen: then the server is older.

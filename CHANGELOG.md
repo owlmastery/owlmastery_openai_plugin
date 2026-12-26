@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.22.1 (2026-12-26)
+
+- Short questions such as "nvda gex", "show me Nvidia" or "what are the levels?" start the right skill more often, also on smaller models and in other languages.
+- With charts turned off, a stock screen answers in text, without its card.
+- In Claude in Chrome's side panel: a graph of the GEX explorer opens by its name, such as "Pin check", and with no stock in your question or your tab, the stock you saved in a note is used.
+- Fixes to rules that contradicted each other, in briefs, reports, lists, memory and the first steps.
+
 ## 0.22.0 (2026-12-26)
 
 - In Claude in Chrome's side panel, "show me GEX of Apple" now always opens the same place: the Ticker page, at its gamma graph. Before, it was sometimes the GEX explorer.

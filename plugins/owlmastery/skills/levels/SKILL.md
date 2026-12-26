@@ -1,6 +1,6 @@
 ---
 name: levels
-description: "Use for a named US stock, company or index (NVDA, SPX), or a few to compare: levels, price, volatility or odds. Not for a term or \"Explain this point\" (learn skill), stocks meeting a condition (screen skill), market, sectors, watchlists (market skill), a daily brief (brief skill), vanna, charm, delta exposure, open interest, max pain, a contract's price, IV or Greeks (greeks skill), or code. Covers key or gamma levels, gamma regime, call wall, put wall, call resistance, put support, gamma flip, zero gamma, HVL, GEX, 0DTE levels, whether it crossed its HVL, is in negative gamma or dealers are long or short gamma, how it did over a period, implied volatility (IV), IV rank, skew, expected or implied move or range, the odds it hits or closes above, below or between prices, how its gamma exposure changed over past sessions, a chart of one of these, or whether to buy, sell or hold it (levels, never advice). What dealers would trade if volatility falls: greeks skill. Even if Owl Mastery is not named."
+description: "Use for named US stocks, companies or indexes, in any language: \"show me nvidia\", \"nvda gex\", \"gex chart nvda\", \"what are the levels?\", price, IV, odds. Not for a term or \"Explain this point\" (learn), \"always show me SPX like this\" (report), screens (screen), market, sectors, watchlists (market), briefs (brief), vanna, charm, delta exposure, open interest, max pain, a contract (greeks), or code. Covers GEX, key levels, gamma regime, call wall, put wall, call resistance, put support, gamma flip, HVL, 0DTE levels, whether it crossed its HVL or is in negative gamma, how its gamma changed over past sessions, how it did over a period, implied volatility (IV), IV rank, skew, expected or implied move, the odds it hits or closes above, below or between prices, or whether to buy or sell it (levels, never advice). What dealers would trade if volatility falls: greeks skill. Even if Owl Mastery is not named."
 ---
 
 # Read a ticker's levels
@@ -124,7 +124,7 @@ If a field is missing (not null), or a tool or input is missing or refused as un
 
 Never fill a gap with an estimate or another data source.
 
-- **No Owl Mastery tool, or a 401:** follow `references/connect.md`.
+- **No Owl Mastery tool, or a 401:** if tools load on demand, look up `get_ticker_levels` by name first. Then follow `references/connect.md`.
 - **`PRO_REQUIRED`:** connected, but Owl Mastery Pro is off: give the error's link and say the tools return with Pro. No retry, other Owl Mastery call or sign-in.
 - **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again, say the server failed and offer to report it (`support` skill; not for a 429), report what other calls gave, and stop.
 - **Any other error:** do what it says to try next. For a ticker without gamma exposure, volatility or data, say so without a cause, report the rest, and do not retry.

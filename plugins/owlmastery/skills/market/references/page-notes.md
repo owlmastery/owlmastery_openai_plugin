@@ -2,7 +2,7 @@
 
 Short notes on owlmastery.com, one after the other, each beside a level, a day or a graph. They only change what the user sees.
 
-**When.** The user asks to be shown why or where on the chart, or to be walked through something, or a saved file says "As notes on the page". And one of these: you are in Claude in Chrome's side panel, or they want it on the site and you have a tool that runs a script in a page of their browser. Otherwise answer as the skill says.
+**When.** The user asks to be shown why or where on the chart, to be walked through something, or to take the notes away, or a saved file says "As notes on the page". And one of these: you are in Claude in Chrome's side panel, or they want it on the site and you have a tool that runs a script in a page of their browser. Otherwise answer as the skill says.
 
 ## 1. Look up
 

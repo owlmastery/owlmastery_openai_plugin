@@ -105,7 +105,7 @@ If a field is missing (not null), or a tool or input is missing or refused as un
 Never fill a gap with an estimate or another data source.
 
 - **`get_ticker_levels` exists but a tool here is missing** (look up both by name if tools load on demand): connected, but the server lacks that yet. Say so in one sentence, without connect steps, and answer what other tools cover, such as the latest gamma exposure, or its past totals in `get_gamma_history` (nothing has those by strike).
-- **No Owl Mastery tool, or a 401:** follow `references/connect.md`.
+- **No Owl Mastery tool, or a 401:** if tools load on demand, look up `get_ticker_levels` by name first. Then follow `references/connect.md`.
 - **`PRO_REQUIRED`:** connected, but Owl Mastery Pro is off: give the error's link and say the tools return with Pro. No retry, other Owl Mastery call or sign-in.
 - **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again, say the server failed and offer to report it (`support` skill; not for a 429), report what other calls gave, and stop.
 - **Any other error:** do what it says to try next. For a ticker without Greek exposures or data, say so with the first session it names, report what the other tools gave, and do not retry.

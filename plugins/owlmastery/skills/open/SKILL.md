@@ -1,11 +1,11 @@
 ---
 name: open
-description: "Use when the user wants to open, go to or find a page or a graph of Owl Mastery, or asks about its keyboard shortcuts. Not for the numbers, levels, odds or a chart of a stock (levels, greeks skills), how the market or a list did or what is in a list (market skill), changing a list (lists skill), another site or app, or writing code. Pages: Overview, Ticker, Portfolio, Lists, Compare, the GEX, Greeks and Probability explorers, the Desk, stock screens, sectors and the profile. Fits \"open my portfolio\", \"go to my lists\", \"take me to the Desk\", \"where is the volatility graph?\", \"next stock\", \"which keys can I use?\", \"turn the keyboard shortcuts off\" and \"take the notes away\". In Claude in Chrome's side panel it goes there in the user's tab, elsewhere it gives the link. Even if Owl Mastery is not named."
+description: "Use when the user wants to open, go to or find a page or explorer of Owl Mastery, or asks about its keyboard shortcuts. Not for a stock's numbers, levels, odds or chart (levels, greeks skills), how the market or a list did or what is in a list (market skill), changing a list (lists skill), another site or app, or writing code. Fits \"open gex\", \"open my portfolio\", \"go to my lists\", \"take me to the Desk\", \"where is the volatility graph?\", \"next stock\", \"which keys can I use?\", \"turn the keyboard shortcuts off\" and \"take the notes away\". Pages: Overview, Ticker, Portfolio, Lists, Compare, the GEX, Greeks and Probability explorers, the Desk, stock screens, sectors and the profile. In Claude in Chrome's side panel it goes there in the user's tab, elsewhere it gives the link. Even if Owl Mastery is not named."
 ---
 
 # Open a page of Owl Mastery
 
-Read `references/side-panel.md`: it has the pages, their keys and their links. The other keys and the names of the GEX explorer's graphs are in `references/site-map.md`: open it only for those.
+Read `references/side-panel.md`: it has the pages, their keys and their links. The other keys and the GEX explorer's graphs are in `references/site-map.md`: open it only for those, and when the user names a graph that the first file does not have, such as "Pin check".
 
 - **In Claude in Chrome's side panel,** follow its rules: go there in the user's tab, then say in one sentence where they are now.
 - **Anywhere else, or when you are not sure,** use only its tables and its order for picking a page. Give the full link in one sentence, open nothing and call no browser tool.

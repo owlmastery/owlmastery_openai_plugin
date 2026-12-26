@@ -46,7 +46,7 @@ Give the session date once at the top. Date each part or ticker that differs, an
 4. **Watchlists.** Flag tickers with `near` (a level within 1% of the close) or `outside` (above call resistance or below put support).
    - **Up to 15 tickers in all, each counted once:** one table: symbol, lists if several, close, % change, side of the HVL, `nearest` level, `nearestPct`. Mark flagged ones.
    - **Over 15:** a line per list: size, count below the HVL, count flagged, best and worst ticker with their moves. Then one table of the flagged, with their lists.
-   - Pick best and worst from one session's quotes. List older closes apart, dated.
+   - Pick best and worst from one session's quotes, for a week by `weekPct` from one `weekFrom`. List the others apart, dated.
    - One row per ticker. Name what is missing: null `close` is no quote, null `nearest` no levels, or, with `inverted` in `marks`, levels that do not work as walls. With `split` true a split or a large payout came after the levels: say so, price alone.
 
 A note of the user (`notes` of `get_preferences`) with their own level for a ticker of the brief: add one sentence under the table, "Your note says ...", with the distance from the close. No advice, and nothing for a note whose date has passed.

@@ -32,7 +32,7 @@ Name only lists that are in the answer. Only when none fits or can take it, it i
 
 ## 1. Preview
 
-In Claude in Chrome's side panel, "List changes" in `references/side-panel.md` replaces steps 1 and 2.
+In Claude in Chrome's side panel, "List changes" in `references/side-panel.md` replaces `change_watchlist` and step 2. The other rules of step 1, on the list and the tickers, still hold.
 
 - Call `change_watchlist` with one `action`: `create`, `rename`, `add` or `remove`. It saves nothing.
 - For `rename`, `add`, or `remove`, pass `watchlist` by name or `id:4`. None named for an `add`: "Which list" above. None named for a `rename` or `remove`: the only list that can take it (no portfolio, not Favorites for `rename`, and one that holds the ticker for `remove`), and name it; else ask which. For `create` without a name, ask for one.

@@ -44,6 +44,7 @@ Read out one or two numbers and say what they mean for the term, with the sessio
 - **`pluginUpdate`** in an answer: end with its `message`, once in a conversation.
 - **Volatilities** are yearly fractions: 0.25 is 25%.
 - **Greeks of one contract** are per share, and theta and charm per day.
+- **Odds** come from a model with no trend, so they are no forecast. They are of a close beyond the price, not of touching it.
 
 Null means missing, never 0. Without a number, explain without an example and say so. Never invent one.
 

@@ -25,7 +25,7 @@ Open this skill again for each later message that needs Owl Mastery, such as "an
 
 ## Run a saved checklist
 
-A checklist or a routine is a file too: the name they use, else list with `browse_memory`, pick by `about`, and open it with `withLinks`. Nothing fits: say so, and ask for its points; save them only if asked, under a path and `about` of their own, never `report`. For each ticker they name, answer every point in the saved order, with the tools and the reading rules below. A threshold in it is the user's own rule: say whether the number meets it, and leave the decision to them.
+A checklist or a routine is a file too: the name they use, else list with `browse_memory`, pick by `about`, and open it with `withLinks`. Nothing fits: say so, and ask for its points; save them only if asked, under a path and `about` of their own, never `report`, with a short note in `remember` that points to it (`[[path]]`). For each ticker they name, answer every point in the saved order, with the tools and the reading rules below. A threshold in it is the user's own rule: say whether the number meets it, and leave the decision to them.
 
 ## Write it
 
@@ -81,7 +81,7 @@ When the app or the user refuses the command, or Windows runs no scripts, answer
 
 ## On a schedule
 
-A scheduled task in Claude or Codex can write it. Write nothing now: check that the report is saved, then give this text to paste, filled in:
+A scheduled task in Claude or Codex can write it. Do not write the report now. Check that it is saved, and if it is not, save it first, as above. Then give this text to paste, filled in:
 
 ```text
 Use Owl Mastery's report skill to write my report <name, left out for the file `report`>. This is a scheduled run and nobody can answer, so ask nothing.

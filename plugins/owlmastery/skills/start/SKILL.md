@@ -19,7 +19,7 @@ Call `get_preferences`; for the status, or if it is not listed, `get_market_over
 
 If they only asked whether it is connected, answer that and stop. If they asked for the status, stop after four lines:
 
-- the plugin, version 0.22.0;
+- the plugin, version 0.22.1;
 - "prices and levels of <date>, volatility and odds of <date>": the overview's `asOf`, then SPX's `date` in `compare_volatility`. If they are equal, give the date once. If `compare_volatility` fails or has no date, give the first and say the other is not known;
 - that access is on;
 - what the connection may change (look the tools up by name if tools load on demand): the answer settings if `update_preferences` is listed, notes and files if `update_memory` is, the lists if `change_watchlist` is, else nothing. If `send_support_ticket` is listed, add that it can send a support ticket after their yes.
@@ -60,9 +60,9 @@ Use step 1's `get_preferences` result. Chat requests come first; null means no c
 
 ## When the tools are missing or a call fails
 
-Never invent example numbers. Still explain Owl Mastery as in step 2.
+Never invent example numbers. Still explain Owl Mastery as in step 2, unless they only asked for the status or whether it is connected.
 
 - **No Owl Mastery tool (look them up by name if tools load on demand), or a 401:** follow `references/connect.md`. Continue once tools appear.
 - **`PRO_REQUIRED`:** connected, but Owl Mastery Pro is off: give the error's link and say the tools return with Pro. No retry, other Owl Mastery call or sign-in.
-- **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again, in step 1, say you cannot tell whether the sign-in works and give three step 5 questions that need no price, to try later (`compare_volatility` follows its own line there); in step 4, go on to step 5 without the example.
+- **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again, in step 1, say you cannot tell whether the sign-in works and give three step 5 questions that need no price, to try later (`compare_volatility` follows its own line there); in step 4, go on to step 5 without the example, with questions that need no price.
 - **Any other tool error.** Do what it says, once.
