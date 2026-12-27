@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.23.0 (2026-12-27)
+
+- Answers cost fewer tokens: the skills, their descriptions and the tools' own texts are shorter, and looking up a term reads one small file instead of the whole glossary.
+- "Always open X" and other saved notes are read before a question about which stock you mean, and before a page opens.
+- "Explain this point" uses only the numbers of the point, with no made-up example prices.
+- When data is not available for a moment, the answer says to try again later.
+- With suggestions turned off, the side panel no longer lists suggested questions.
+- The skills hold no rules for older servers any more.
+
 ## 0.22.2 (2026-12-26)
 
 - "Always open X when I ask for Y" now works for more than GEX: after "always open the Greeks explorer for vanna", "show me vanna of NVDA" opens it.

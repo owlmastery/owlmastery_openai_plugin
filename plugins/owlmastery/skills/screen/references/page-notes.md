@@ -25,9 +25,7 @@ If the browser tool takes several actions at once, send both together:
 })()
 ```
 
-A tool that runs the script as the body of a function answers only what it returns: put `return` before `(async` there, and before `window` in the short scripts below. If you ran it without and nothing came back, do not send the story again: run `return window.owlNotes ? owlNotes.state() : "no notes on this page"` and go by that.
-
-The page tools `point`, `get_page_state` and `clear_marks` do the same as the scripts here.
+A tool that runs the script as the body of a function answers only what it returns: put `return` before `(async` there, and before `window` in the short scripts below. If you ran it without and nothing came back, do not send the story again: run `return window.owlNotes ? owlNotes.state() : "no notes on this page"` and go by that. The page tools `point`, `get_page_state` and `clear_marks` do the same as the scripts here.
 
 - **Stops:** 1 to 12, in the order to show them, all on one page. A story replaces the one before it. `note`: one or two sentences, at most 600 characters, with only `**bold**` and `*italics*`.
 - **Targets on Ticker:** `level:hvl`, `level:call_resistance`, `level:put_support`, `zone:put_support:hvl`, `date:2026-11-27`, `dates:2026-11-18:2026-11-27`, `strike:180`, `strikes:170:190`, `signal:rsi`, and `row:hvl` or `row:one_day_max` for a line of the Levels panel. A level far from the close can lie outside the chart: use its `row:`. **On Overview** (`/`): `index:SPX`. **On Lists** (`/lists`): `row:nvda@list`.

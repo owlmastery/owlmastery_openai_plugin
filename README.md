@@ -145,10 +145,9 @@ The skills in `plugins/owlmastery/skills/` also ship in the Claude Code plugin r
 
 - **Allowed differences.** Only the Claude Code copy has the frontmatter lines `allowed-tools`, `argument-hint` and `disable-model-invocation`. Only the Codex copy has the `agents/openai.yaml` files. Each gives the skill its name and one line in the skill picker, and the one of `config` also does what `disable-model-invocation` does.
 - **`references/connect.md`.** The steps to connect each client. Every skill but `config` and `open` has its own copy, and every copy is the same file.
-- **`references/side-panel.md`.** What changes in Claude in Chrome's side panel, and the pages, their keys and the ticker page's graphs. Only the `open` skill reads it in Codex, for its tables. `skills/open/references/site-map.md` has every key and the graphs of the GEX explorer, and is generated too. Every skill but `config` has its own copy, and every copy is the same file. Its end is generated, as the file says there: never edit that part by hand.
+- **`references/side-panel.md`.** What changes in Claude in Chrome's side panel, and the pages, their keys and the ticker page's graphs. No skill needs it in Codex. `skills/open/references/site-map.md` has every key and the graphs of the GEX explorer, and is generated too. Every skill but `config` has its own copy, and every copy is the same file. Its end is generated, as the file says there: never edit that part by hand.
 - **`references/page-notes.md`.** How to put notes on a page of the site, and what to answer when that is not possible. Copied like `side-panel.md`.
 - **`skills/report/assets/` and `scripts/`.** The HTML page of a story, and the scripts that fill it in. They are tested in the Claude Code plugin repository.
-- **`references/older-server.md`.** Each skill has its own, or none.
 - **`skills/start/references/fewer-prompts.md`.** It is about Claude Code alone, and says so at its top. It is copied like the rest.
 
 Set the version in `plugin.json` and in the header of `.mcp.json` together: both check scripts compare them.
@@ -208,8 +207,8 @@ plugins/owlmastery/
   assets/icon.png                   the logo and the composer icon
   skills/<name>/SKILL.md            the skills: levels, greeks, market, screen, brief, lists, open, learn, start, config, memory, report and support
   skills/<name>/agents/openai.yaml  the skill's name and line in the picker; config opens only by $owlmastery:config
-  skills/<name>/references/         side-panel.md and page-notes.md in all but config, connect.md in all but config and open, glossary.md in levels and greeks, terms.md (generated) in learn,
-                                    older-server.md in levels, greeks, market, screen, brief, learn and memory, fewer-prompts.md in start
+  skills/<name>/references/         side-panel.md and page-notes.md in all but config, connect.md in all but config and open, glossary.md in levels, terms-*.md (generated) in learn,
+                                    schedule.md in brief, story-page.md in report, fewer-prompts.md in start
   LICENSE                           the same license, shipped with the plugin
 scripts/build-directory-zip.sh      builds and checks the package for the public directory
 scripts/check.sh                    checks the copies of the skills and of the version
