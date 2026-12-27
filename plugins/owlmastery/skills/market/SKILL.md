@@ -15,7 +15,7 @@ The tools read one daily snapshot, built after the US close. Use the range in th
 
 Call only what the question needs. Whole-market screens are for the `screen` skill.
 
-- **`show_market`:** first for how the market did, movers, sectors or a heat map (`view` `movers`, `sectors`, `map` or `gamma`), over a `range` from `1d` to `5y`. It has breadth and HVL counts too: do not also call `get_market_overview`, `get_sectors` or `get_market_gamma`. `watchlist` (`id:4`) limits it to one list, `myLists` true to all of them. `1w` and `1m` run back from the latest session: say so, with the start. No tool has week or month to date: say so.
+- **`show_market`:** first for how the market did, movers, sectors or a heat map (`view` `movers`, `sectors`, `map` or `gamma`), over a `range` from `1d` to `5y`. One call has the indexes, breadth, up to ten gainers and ten losers, every sector's move and the market's HVL counts (in `gamma`): do not call it again for another `view`, add up the sectors' counts, or also call `get_market_overview`, `get_sectors` or `get_market_gamma`. `watchlist` (`id:4`) limits it to one list, `myLists` true to all of them. `1w` and `1m` run back from the latest session: say so, with the start. No tool has week or month to date: say so.
 - **`get_market_overview`:** only for more than ten movers a side, or on `1d` the names at a 52-week high or low (at most 50 of each).
 - **`get_sectors`:** only for the stocks of one `sector`, a GICS name (tech is Information Technology; for banks say there is only the broader Financials, and use it). For all or the worst (they come last), pass `nextOffset` as `offset`.
 - **`search_tickers`** with an empty `query` and `order` `market-cap`: the largest companies Owl Mastery covers. Give each `marketCap` rounded ($3.4 trillion) and its `date`. Each share class (GOOGL, GOOG) has the whole company's.
@@ -23,7 +23,7 @@ Call only what the question needs. Whole-market screens are for the `screen` ski
   - Named: that list only. All: each list, grouped.
   - None named: the saved list, a portfolio too; say which. None saved, or it is gone or empty (say so): the only non-empty list.
   - Several to pick from, or a name that fits none or more than one: ask which, with names, ticker counts and all as one choice, by a question tool if available. When nobody can answer: never replace a named list, say so; if none was named, take Favorites, or the first with tickers, and say which.
-- **`show_watchlist`:** a list over the last session or past week, or against its levels. Pass its id (`id:4`), the saved one too: without it you get Favorites. It has every ticker: do not add `get_ticker_levels`.
+- **`show_watchlist`:** a list over the last session or past week, or against its levels. Pass its id (`id:4`), the saved one too: without it you get Favorites. Its rows or text have every ticker, nearest a level first: do not also call `get_ticker_levels` for more levels.
 - **`screen_volatility`** with `watchlist`: a list ranked `by` `iv-rank`, `implied-move` (`sessions` 21, or 5 for a week) or `implied-vs-realized`. An IV rank covers `rankSessions` sessions, at most 92 and not 52 weeks: say so. **`compare_volatility`** with `watchlist`: every name's implied volatility, as a fraction (0.25 is 25%). Never call options expensive or cheap.
 - **`get_ticker_levels`:** a list over other periods (`performance`), or a closer look at movers, 10 per call.
 

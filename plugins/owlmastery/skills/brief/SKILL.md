@@ -29,9 +29,9 @@ If `list_watchlists` answers that there are over 300 tickers, pick from the list
 Call in parallel:
 
 1. **`get_ticker_levels`** with `SPX` and `NDX` alone.
-2. **`show_market`** with `view` `brief`, `watchlist` as the first list's id (with no list leave both out, else it shows Favorites), and `range` `1d`, or the range the user names. It has the sectors and HVL counts too. `1w`, `2w` and `1m` run back from the latest session: give the start, never say week or month to date.
+2. **`show_market`** with `view` `brief`, `watchlist` as the first list's id (with no list leave both out, else it shows Favorites), and `range` `1d`, or the range the user names. One call has the indexes, breadth, movers, every sector's move and the market's HVL counts (in `gamma`): do not add up the sectors' counts. `1w`, `2w` and `1m` run back from the latest session: give the start, never say week or month to date.
 3. **`get_market_overview`** only on `1d`, for the names at a 52-week high or low.
-4. **`show_watchlist`** once per list, by id (`id:4`), the saved one too: without one it takes Favorites. It has every ticker: do not add `get_ticker_levels`.
+4. **`show_watchlist`** once per list, by id (`id:4`), the saved one too: without one it takes Favorites. Its rows or text have every ticker, nearest a level first: do not also call `get_ticker_levels` for them.
 
 With `charts` `off`, [its rule](#follow-the-saved-preferences) replaces calls 2, 3 and 4.
 
