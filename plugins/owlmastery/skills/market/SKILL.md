@@ -22,7 +22,7 @@ Call only what the question needs. Whole-market screens are for the `screen` ski
 - **`list_watchlists`:** the user's lists, without arguments. Over 300 tickers in all: one list per call (`watchlist` `id:4`).
   - Named: that list only. All: each list, grouped.
   - None named: the saved list, even if it is a portfolio; say which. If it is gone or empty, say so and treat it as unsaved. None saved: the only non-empty list.
-  - Several to pick from, or a name that fits none or more than one: ask which, with names, ticker counts and all as one choice, by a question tool if available. When nobody can answer: never replace a named list, say so; if none was named, take Favorites, or the first with tickers, and say which.
+  - Several to pick from, or a named list that is missing, empty or not clear: ask which, with names, ticker counts and all as one choice, by a question tool if available. When nobody can answer: never replace a named list, say so; if none was named, take Favorites, or the first with tickers, and say which.
 - **`show_watchlist`:** a list over the last session or past week, or against its levels. Pass its id (`id:4`), the saved one too: without it you get Favorites. Its rows or text have every ticker, nearest a level first: do not also call `get_ticker_levels` for more levels.
 - **`screen_volatility`** with `watchlist`: a list ranked `by` `iv-rank`, `implied-move` (`sessions` 21, or 5 for a week) or `implied-vs-realized`. An IV rank covers `rankSessions` sessions, at most 92 and not 52 weeks: say so. **`compare_volatility`** with `watchlist`: every name's implied volatility, as a fraction (0.25 is 25%), and its 10-session implied move (`move10Pct`). Never call options expensive or cheap.
 - **`get_ticker_levels`:** a list over other periods (`performance`), or a closer look at movers, 10 per call.
@@ -31,7 +31,7 @@ Call only what the question needs. Whole-market screens are for the `screen` ski
 
 Call `screen_tickers`, not `show_screen`, once per list: the condition in `screen` (below the HVL is `negative-gamma`), others in `also`, `limit` 50, and `watchlist` as `id:4` if you have its id, else the name the user gave, without `list_watchlists` first. None named: pick it as above, never the whole market. "What changed overnight" or "since yesterday" is `show_watchlist` for the moves, then a call each for the two `crossed-` screens and `levels-moved`.
 
-- Give a table with close, `level` and percent distance (`value`), or the screen's figure (RSI, half the 1-day range), plus those in `also`. Give `matched` of `covered` and name the `notCovered` (no data).
+- Give a table with close, `level` and percent distance (`value`: the level is 1.1% above the close, not the close below it), or the screen's figure (RSI, half the 1-day range), plus those in `also`. Give `matched` of `covered` and name the `notCovered` (no data).
 - `nextOffset` means more match: say how many matched and how many you show. Only when asked for all, pass `nextOffset` as `offset` until it is gone. If `asOf` or `matched` changes or a symbol repeats, start again once at 0; if it happens again, say the list may be incomplete.
 - **`crossed-` screens and `levels-moved`:** give `priorDate`, `asOf` and how many are `notCompared`, and say that `url` lists all screens. On `levels-moved`, `value` is how far `level` moved in percent of the close.
 - **What crossed.** `moved`, in any answer: `close` the price, `hvl` only the level, or `both`; absent is not known. For `hvl` never say the price fell or rose through the HVL. On a crossed screen, the first number the user reads is the count of price crossings (`close` or `both`), not `matched`. Give those rows first, then the `hvl` rows with their count, then those without `moved`. With more matches than rows, say the counts are of the rows shown. On a crossed screen, a row without `change` did cross, but a split or a large payout may lie between: say so and compare no levels.
@@ -70,7 +70,7 @@ No preference drops a date, caveat, unit, link, missing number, needed question 
 ## When a tool is missing or a call fails
 
 - **No Owl Mastery tool** (if tools load on demand, look up `list_watchlists` by name first), **or a 401:** follow `references/connect.md`.
-- **A tool, an input or a field is absent (not null), or refused as unknown:** say that Owl Mastery does not have it yet, and give what the other calls returned. Never repeat a refused call unchanged.
+- **A tool or an input is absent, or refused as unknown, or a field the user asked for is absent (not null):** say that Owl Mastery does not have it yet, and give what the other calls returned. Never repeat a refused call unchanged.
 - **`PRO_REQUIRED`:** connected, but Owl Mastery Pro is off: say so, give the error's link and stop. No retry or sign-in.
 - **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again, say that this data is not available right now and to try again later, give what other calls returned, offer to report it (`support` skill; not for a 429), and stop.
 - **Any other error:** do what it says to try next. If it lists valid sectors or screens, pick one.

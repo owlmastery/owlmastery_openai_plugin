@@ -15,7 +15,7 @@ The tools read one daily snapshot, built after the US close: before the open, br
 
 If `list_watchlists` answers that there are over 300 tickers, pick from the lists its error names.
 
-**Brief or report?** "My report", or any "report" when `files` in `get_preferences` names one, is the user's own: open the report skill. "Morning report" with none saved is a brief.
+**Brief or report?** "My report", or any "report" when `files` in `get_preferences` names one, is the user's own: open the report skill. "Morning report" with none saved, or only stories, is a brief.
 
 - **Named:** match loosely, ignoring case.
 - **All:** every non-empty list: Favorites (`isDefault`), portfolios, then the rest as returned.
@@ -45,7 +45,7 @@ Give the session date once at the top. Date each part or ticker that differs, an
 
 Write four parts, in this order, with the tables even where a card is drawn:
 
-1. **Market.** SPX and NDX first: close, change, side of the HVL (`gamma.regime`), distances to call resistance and put support, 1-day range (`oneDayMin` to `oneDayMax`); without levels, close and change alone. Then how many stocks rose, fell and were flat, two or three movers, and on `1d` 52-week highs and lows, naming up to five of each from `highSymbols` and `lowSymbols`. On other ranges, say closes, levels and gamma counts are of the last session only, and beyond `1w` the ticker changes too.
+1. **Market.** SPX and NDX first: close, change, side of the HVL (`gamma.regime`), distances to call resistance and put support (the level is 1.1% above the close, not the close below it), 1-day range (`oneDayMin` to `oneDayMax`); without levels, close and change alone. Then how many stocks rose, fell and were flat, two or three movers, and on `1d` 52-week highs and lows, naming up to five of each from `highSymbols` and `lowSymbols`. On other ranges, say closes, levels and gamma counts are of the last session only, and beyond `1w` the ticker changes too.
 2. **Gamma.** "N of M" tickers with levels closed below the HVL (`below` of `withGamma`), and the counts above call resistance and below put support. Name the two sectors with the highest `below` share; skip a `withGamma` of 0.
 3. **Sectors.** The best two and worst two by `avgPct`. Moves count `ranked` stocks, gamma `withGamma`: never mix them.
 4. **Watchlists.** Flag tickers with `near` (a level within 1% of the close) or `outside` (above call resistance or below put support).
@@ -79,7 +79,7 @@ No preference drops a date, caveat, unit, link, missing number, needed question 
 ## When a tool is missing or a call fails
 
 - **No Owl Mastery tool** (if tools load on demand, look up `list_watchlists` by name first), **or a 401:** follow `references/connect.md`.
-- **A tool, an input or a field is absent (not null), or refused as unknown:** say that Owl Mastery does not have it yet, and give what the other calls returned. Never repeat a refused call unchanged.
+- **A tool or an input is absent, or refused as unknown, or a field the user asked for is absent (not null):** say that Owl Mastery does not have it yet, and give what the other calls returned. Never repeat a refused call unchanged.
 - **`PRO_REQUIRED`:** connected, but Owl Mastery Pro is off: say so, give the error's link and stop. No retry or sign-in.
 - **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again, say that this data is not available right now and to try again later, give what other calls returned, offer to report it (`support` skill; not for a 429), and stop.
 - **Any other error:** do what it says to try next, once. If one part of the brief fails, write the others and say which is missing.

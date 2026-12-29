@@ -58,6 +58,6 @@ Guide: [What is charm exposure (CEX)? Charm flows](https://owlmastery.com/learn/
 
 ## Charm exposure (CEX)
 
-Charm exposure (CEX) estimates how many dollars of delta options dealers gain or lose by the next session's close from time alone, with calls positive and puts negative. Dealers trade the opposite of that change, so negative CEX points to dealer buying as time passes.
+Charm exposure (CEX) estimates how many dollars of delta options dealers gain or lose by the next session's close from time alone, with dealers assumed long the calls and short the puts. Dealers trade the opposite of that change, so negative CEX points to dealer buying as time passes.
 
 Guide: [What is charm exposure (CEX)? Charm flows](https://owlmastery.com/learn/charm-exposure)

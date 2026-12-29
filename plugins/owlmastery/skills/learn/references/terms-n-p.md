@@ -4,7 +4,7 @@ Owl Mastery's own definitions, from https://owlmastery.com/learn. This file is g
 
 ## Negative (short) gamma
 
-Negative gamma describes a market where dealers are assumed to be net short gamma. Their hedging goes with price moves, buying as price rises and selling as it falls, which can make moves larger and faster. It does not say which way price will go. Owl Mastery counts a ticker in negative gamma when it closes below its HVL, where net gamma exposure is negative on balance.
+Negative gamma describes a market where dealers are assumed to be net short gamma. Their hedging goes with price moves, buying as price rises and selling as it falls, which can make moves larger and faster. It does not say which way price will go. Owl Mastery counts a ticker in negative gamma when it closes below its HVL. The strikes up to the HVL add up to negative net gamma exposure, but the total of all strikes can still be positive.
 
 Guide: [Positive vs negative gamma and dealer hedging](https://owlmastery.com/learn/positive-vs-negative-gamma)
 
@@ -58,19 +58,19 @@ Guide: [What is RSI? Relative strength index explained](https://owlmastery.com/l
 
 ## Pinning
 
-Pinning is a tendency for price to stay near a strike with heavy open interest as expiry nears. When dealers are long gamma at that strike, their hedging sells above it and buys below it. Open interest does not show who is long, so Owl Mastery cannot confirm pinning, and price can still move away.
+Pinning is a tendency for price to stay near a strike with heavy open interest as expiry nears. When dealers are long options at that strike, their hedging sells above it and buys below it. When they are short options there, their hedging can push price away from the strike instead. Open interest does not show who is long, so Owl Mastery cannot confirm pinning, and price can still move away.
 
 Guide: [What is OPEX? Options expiration and gamma](https://owlmastery.com/learn/opex-options-expiration)
 
 ## Positive (long) gamma
 
-Positive gamma describes a market where dealers are assumed to be net long gamma. Their hedging leans against price moves, selling as price rises and buying as it falls, so it can come with smaller daily ranges. It does not say which way price will go. Owl Mastery counts a ticker in positive gamma when it closes above its HVL, where net gamma exposure is positive on balance.
+Positive gamma describes a market where dealers are assumed to be net long gamma. Their hedging leans against price moves, selling as price rises and buying as it falls, so it can come with smaller daily ranges. It does not say which way price will go. Owl Mastery counts a ticker in positive gamma when it closes above its HVL. The strikes above the HVL add up to positive net gamma exposure, but the total of all strikes can still be negative.
 
 Guide: [Positive vs negative gamma and dealer hedging](https://owlmastery.com/learn/positive-vs-negative-gamma)
 
 ## Put support
 
-Put support is the strike with the most negative net gamma exposure, computed by Owl Mastery over every strike and summed across expiries. It is a level where declines may slow, or speed up once price breaks through it. The put wall is a similar level that traders name.
+Put support is the strike with the most negative net gamma exposure, computed by Owl Mastery over every strike and summed across expiries. Traders watch it as a level where declines may slow. The model does not explain that: dealers are assumed short gamma there, so their hedging tends to add to moves. The put wall is a similar level that traders name.
 
 Guide: [Call wall and put wall explained](https://owlmastery.com/learn/call-wall-put-wall)
 

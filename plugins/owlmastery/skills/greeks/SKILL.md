@@ -15,7 +15,7 @@ The tools read one snapshot per session, built after the US close. Take the tick
 
 ## Choose the tools
 
-Call `search_tickers` first for a company name or unsure symbol; if several match, ask which. Pass symbols without `$` and share classes with a dot (BRK.B). No match at all, and no ETF: say that Owl Mastery does not have the stock, and offer a ticket that asks for it (`support` skill).
+Call `search_tickers` first for a company name or unsure symbol; if several match, ask which. Pass symbols without `$` and share classes with a dot (BRK.B). No match at all, and no ETF: say that Owl Mastery does not have the stock, and offer a ticket that asks for it (`support` skill), unless it is a private company.
 
 Owl Mastery has no ETFs. For SPY, QQQ, IWM, DIA or any other, say so and call no tool for it. Offer the index (SPX for SPY, NDX for QQQ, RUT for IWM) as a separate instrument, never its numbers as the ETF's.
 
@@ -34,9 +34,9 @@ Call the tool in the row that matches, and no others:
 
 At most three Greeks calls per question, for at most three tickers: read the first three and name the rest. A call that corrects or completes another, the second of a comparison since a date, and `get_gamma_history` do not count. For the gamma chart by strike and gamma over a number of past sessions, use the `levels` skill.
 
-- **`show_greeks`** is for the user's own words chart, plot, graph or draw, and not for a past date. Call `get_greek_exposure` or `get_greek_history` beside it only for a comparison or another Greek.
-- **A page they want for a topic.** When they ask to see an exposure ("show me vanna of NVDA"), name no page, and a saved note wants the Greeks explorer for that topic, call `show_greeks` with that `exposure`. With `charts` `off`, or for a past date, a comparison, another page or an exposure that `show_greeks` does not have, keep the usual call and add the link to the page the note names, such as https://owlmastery.com/tools/greeks?symbol=NVDA&view=explorer&greek=dex for delta. The note changes nothing else.
-- **`get_greek_exposure`.** Pass `date` only for a past session. If it answers another session than the `date` you passed, say which. For a total and its change alone, pass `strikes` 1 and `expirations` 1: `topStrikes` still has the largest strikes.
+- **`show_greeks`** is for the user's own words chart, plot, graph or draw; for a past session pass `date`. Call `get_greek_exposure` or `get_greek_history` beside it only for a comparison or another Greek.
+- **A page they want for a topic.** When they ask to see an exposure ("show me vanna of NVDA"), name no page, and a saved note wants the Greeks explorer for that topic, call `show_greeks` with that `exposure`. With `charts` `off`, or for a comparison, another page or an exposure that `show_greeks` does not have, keep the usual call and add the link to the page the note names, such as https://owlmastery.com/tools/greeks?symbol=NVDA&view=explorer&greek=dex for delta. The note changes nothing else.
+- **`get_greek_exposure`.** Pass `date` only for a past session. If it answers another session than the `date` you passed, say which. For a total and its change alone, pass `strikes` 1 and `expirations` 1: `topStrikes` still has the largest strikes. For the largest expiries, pass `expirations` 40.
 - **Since a date.** Call it for the latest session. If that is not after the asked date, say that nothing newer is there to compare, give it, and stop. Else call it with `date` and `around` at the first answer's `spot`. For gamma, also call `get_gamma_history` once, with the fewest `sessions` (20, 60, 120 or 250) that reach that date: from its rows of the two dates, give the old and new call resistance, HVL and put support, or say which is missing. Name both dates. If both answers are of one session, do as when nothing newer is there. Compare the totals, the strikes that both list and these levels only when `sharesChangedSince` is false. Else show the two dated snapshots, say nothing of a change between them, not even that there is none or that a sign changed, and say why: true is a split or a large payout since, null not known.
 - **`get_greek_history`.** `sessions` is the shortest that covers the question: 20 for a month or when none is named, 250 for a year, which needs `exposure`: without it 120 is the most. Say so for a longer period.
 - **`get_contract_greeks`.** Pass `expirations` when the user names one, and the strike they name as `around`.
@@ -50,19 +50,19 @@ Never give another expiration, root or strike as the one asked for: say first th
 - **Unlisted exact expiration.** Say so, and offer the nearest dates in the error or, if it names none, in `listed` of one call without `expirations`.
 - **Rough expiration.** Call without `expirations`, pick the nearest `listed` date, call again with it if missing from `chains`, and name it.
 - **`listedLater` above 0.** More dates follow the last in `listed`: pass a later one before saying it is unlisted.
-- **Two roots on one date.** SPX (monthly) and SPXW (weekly) can share an expiry. If the user names the root, such as weekly, pass `ROOT:YYYY-MM-DD` first (`SPXW:2027-01-15`) and name it. Otherwise pass only the date; if `listed` or an error shows two roots for it, stop and ask which: try neither. Without `expirations`, the server picks one: name each chain's `root` when `listed` has two for its date.
+- **Two roots on one date.** SPX (monthly, settled at the open) and SPXW (weekly, settled at the close) can share an expiry. If the user names the root, such as weekly, pass `ROOT:YYYY-MM-DD` first (`SPXW:2027-01-15`) and name it. Otherwise pass only the date; if `listed` or an error shows two roots for it, call once more with both (`get_open_interest` takes one a call) and give the figures of each root, named. Without `expirations`, the server picks one: name each chain's `root` when `listed` has two for its date.
 - **Strike outside `lo` to `hi`.** The answer has the strikes at that edge instead. Say that the strike is outside Owl Mastery's range, and give neither the edge strike nor an estimate for it.
 - **Strike missing inside `lo` to `hi`, with `around` at it.** That expiration lacks it: say so, then name the nearest.
 
 ## Read the result
 
-State the session: `date`. Name `priorDate` with every change, as it is not always the day before. Date contract Greeks too when they are older than the exposures. Flag data over one weekday old.
+State the session: `date`, before anything else when they ask about today and it is older. Name `priorDate` with every change, as it is not always the day before. Date contract Greeks too when they are older than the exposures. Flag data over one weekday old.
 
 Say units and signs in words:
 
 - **GEX:** dollars of dealer delta per $1 rise of the underlying. Positive: hedging tends to damp moves. Negative: it tends to add to them.
-- **VEX:** dollars of dealer delta per rise of implied volatility by 1 percentage point, as from 20% to 21%. To stay hedged, dealers would trade the opposite: with positive VEX they would buy about that many dollars on a fall of 1 point and sell on a rise, with negative VEX the other way round.
-- **CEX:** dollars of dealer delta by the next session's close (a Friday covers the weekend), or by expiry if sooner, from time alone. With positive CEX dealers would sell about that many by then, with negative CEX buy.
+- **VEX:** dollars of dealer delta per rise of implied volatility by 1 percentage point, as from 20% to 21%. To stay hedged, dealers would trade the opposite: with positive VEX they would buy about that many dollars on a fall of 1 point and sell on a rise, with negative VEX the other way round. It takes 1 point in every expiry at once, so it is not the flow for 1 point of the VIX.
+- **CEX:** dollars of dealer delta by the next session's close (a Friday covers the weekend), or by expiry if sooner, from time alone. With positive CEX dealers would sell about that many by then, with negative CEX buy. If `date` or `priorDate` is right before a weekend or holiday, say that the spans differ and read no trend in the change.
 - **DEX:** dollars of delta in the open interest, in each option's own sign. It is no dealer position: never say dealers are long or short it.
 - **Speed, zomma and color:** the change of GEX for a 1% rise of spot, for a rise of implied volatility by 1 percentage point, and by the next session's close, or by expiry if sooner. They and DEX have one net total each, no calls, puts, strikes or expiries. The calls or the puts of VEX and CEX can have either sign.
 
@@ -106,7 +106,7 @@ No preference drops a date, caveat, unit, link, missing number, confirmation, ne
 
 ## When something is missing or fails
 
-- **An Owl Mastery tool is there, but another tool, an input or a field is absent (not null) or refused as unknown:** look a tool up by name first if tools load on demand. Give no connect steps: say that Owl Mastery does not have it yet, and give what the other calls returned. Never repeat a refused call unchanged.
+- **An Owl Mastery tool is there, but another tool or an input is absent, or refused as unknown, or a field the user asked for is absent (not null):** look a tool up by name first if tools load on demand. Give no connect steps: say that Owl Mastery does not have it yet, and give what the other calls returned. Never repeat a refused call unchanged.
 - **No Owl Mastery tool** (if tools load on demand, look up `get_ticker_levels` by name first), **or a 401:** follow `references/connect.md`.
 - **`PRO_REQUIRED`:** connected, but Owl Mastery Pro is off: give the error's link and say the tools return with Pro. No retry, no other Owl Mastery call, no sign-in.
 - **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. Failed again: say that this data is not available right now and to try again later, offer to report it (`support` skill; not for a 429), report what other calls gave, and stop.

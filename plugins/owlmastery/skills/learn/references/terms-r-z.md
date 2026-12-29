@@ -34,7 +34,7 @@ Glossary: https://owlmastery.com/learn#strike
 
 ## Theta
 
-Theta is the rate at which an option's price changes as time passes, per calendar day, with everything else held. Long options usually have negative theta, losing value each day. It is a rate at one instant, so in an option's last days the price cannot fall by a whole day of it.
+Theta is the rate at which an option's price changes as time passes, per calendar day, with everything else held. Long options usually have negative theta, losing value each day. It is a rate at one instant: in the last days an at-the-money option can lose more than that in a day, and one far out of the money less, so do not multiply it by days.
 
 Guide: [Option Greeks: delta, gamma, vega and theta](https://owlmastery.com/learn/options-greeks)
 
@@ -52,7 +52,7 @@ Guide: [What is vanna exposure (VEX)? Vanna flows](https://owlmastery.com/learn/
 
 ## Vanna exposure (VEX)
 
-Vanna exposure (VEX) estimates how many dollars of delta options dealers gain or lose when implied volatility rises 1 point, with calls positive and puts negative. Dealers trade the opposite of that change, so positive VEX points to dealer buying when implied volatility falls.
+Vanna exposure (VEX) estimates how many dollars of delta options dealers gain or lose when implied volatility rises 1 point, with dealers assumed long the calls and short the puts. Dealers trade the opposite of that change, so positive VEX points to dealer buying when implied volatility falls.
 
 Guide: [What is vanna exposure (VEX)? Vanna flows](https://owlmastery.com/learn/vanna-exposure)
 

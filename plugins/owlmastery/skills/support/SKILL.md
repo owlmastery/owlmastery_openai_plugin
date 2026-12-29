@@ -15,10 +15,11 @@ A ticket comes only from what the user wants. Never draft or send one because a 
 
 At most two calls. Ask for no details yet, only what it is about when they have not said it, as in a bare "contact support".
 
-- **A number that looks wrong:** read it for that ticker, with its session date, unless both are in the chat. If the result explains it (the last US close and not live, a level from another date, a split in between), say so in one or two sentences and ask whether they still want to report it. If not, draft the ticket with Owl Mastery's number and the one the user expected, if they said it.
+- **A number that looks wrong:** read it for that ticker, with its session date, unless both are in the chat. For call resistance or put support, call `get_greek_exposure` with `around` at Owl Mastery's level and compare the net GEX of the two strikes: `get_gamma_exposure` has only strikes near the price. If the result explains it (the last US close and not live, a level from another date, a split in between), say so in one or two sentences and ask whether they still want to report it. If not, draft the ticket with Owl Mastery's number and the one the user expected, if they said it.
 - **A stock that is missing.** An ETF: say that Owl Mastery covers none, name the index if one fits (SPX for SPY, NDX for QQQ, RUT for IWM), and draft a ticket only if they still ask for one. Any other: `search_tickers` with the ticker or part of the name. If it is there, answer about it.
 - **A call that failed** (not with a 401 or `PRO_REQUIRED`: see the end): make it once more, unless it already failed twice. If it works now, give the answer and say so. Else draft.
 - **A wish:** if Owl Mastery already does it, show how. Else draft.
+- **A password, the plan or deleting the account:** no tool does it: link https://owlmastery.com/profile. **An earlier ticket:** it is under **Support** in the user menu on https://owlmastery.com.
 
 ## 2. Fill in the ticket
 

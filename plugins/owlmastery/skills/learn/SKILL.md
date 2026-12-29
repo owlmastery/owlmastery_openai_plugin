@@ -18,7 +18,7 @@ The files in `references/` have Owl Mastery's definitions, each with its guide l
 - `terms-basics.md`: gamma exposure (GEX), call resistance, put support, the HVL, the gamma regime, implied volatility, the expected move, IV rank, how to read gamma levels. A learning path needs only this one.
 - All other terms by first letter: `terms-a-c.md` (also numbers: 0DTE, 25 delta), `terms-d-g.md`, `terms-h-m.md`, `terms-n-p.md`, `terms-r-z.md`. Realized volatility is under "Historical", short gamma under "Negative", long gamma under "Positive", market maker under "Options dealer", skew and term structure under "Volatility".
 
-- **Two names, one idea.** Gamma flip and zero gamma are close to the HVL; call wall is call resistance, put wall put support (all in `terms-basics.md`). Explain the asked term, then name Owl Mastery's level; other sites may compute theirs differently.
+- **Two names, one idea.** Gamma flip and zero gamma are close to the HVL; call wall is call resistance, put wall put support. The asked name is in the file of its first letter, Owl Mastery's level in `terms-basics.md`. Explain the asked term, then name Owl Mastery's level; other sites may compute theirs differently.
 - **A Greek or its exposure.** Vanna is of one contract, per share of the underlying; vanna exposure (VEX) is a total over all contracts, as a dealer position. Say which you explain (gamma and charm too). Delta exposure (DEX) is no dealer position: never say dealers are long or short it.
 - **Missing term.** Explain briefly from general knowledge, say it is not in Owl Mastery's glossary, and name the closest term that is.
 
@@ -47,7 +47,7 @@ Read out one or two numbers and say what they mean for the term, with the sessio
 - **IV rank and IV percentile** are two figures, over at most 92 sessions and not a year.
 - **`notes`** are caveats: pass on each that touches your number. With `inverted` in `gamma.marks` the walls do not work: for a gamma level, say so and explain from the file alone, with no made-up example and no second call.
 - **Volatilities** are yearly fractions: 0.25 is 25%. **Greeks of one contract** are per share, and theta and charm per day.
-- **Odds** come from a model with no trend, so they are no forecast. They are of a close beyond the price, not of touching it.
+- **Odds** come from a model with no trend, so they are no forecast. `above` and `below` are of the close, `touch` of trading at the price at any time before: say which you give.
 
 Null means missing, never 0. Without a number, say so and explain without an example.
 
@@ -72,7 +72,7 @@ What the chat asks for comes first. `PRO_REQUIRED` or a sign-in error from `get_
 - **`answerLength`:** `short` is 2-3 sentences, one number and the guide link.
 - **`wording`:** `plain` is everyday words, explaining every other market term used; `expert` explains only the asked term.
 - **`charts`:** for `off`, use `get_volatility` for `show_volatility_chart` and no `show_gamma_chart`. Keep `show_probability`, or any the user asks for.
-- **`suggestions`:** only for `on`, up to three short numbered next steps: another term this skill teaches, or the same term on another ticker. No earnings, news, ETF or trade. None after a short answer, a quiz, a chart's point or a failed call, nor with `nextOnCard` (except in a terminal, which draws no card).
+- **`suggestions`:** only for `on`, up to three short numbered next steps: another term this skill teaches, or the same term on another ticker. No earnings, news, ETF or trade. None after a short answer, a request for trade advice, a quiz, a chart's point or a failed call, nor with `nextOnCard` (except in a terminal, which draws no card).
 
 No preference drops the explanation, the date, a link, the not-advice sentence or a lesson the user asked for. For a lasting change ("always short", not "shorter" for one answer), call `update_preferences` with only that and give its `message`. No such tool: link https://owlmastery.com/profile.
 
@@ -85,7 +85,7 @@ Dealer hedging is a model: dealers long calls, short puts. Never predict prices 
 Always give the explanation and the link.
 
 - **No Owl Mastery tool** (if tools load on demand, look up `get_ticker_levels` by name first), **or a 401:** read `references/connect.md` and offer to connect for a live example. Start no sign-in unasked.
-- **A tool, an input or a field is absent (not null), or refused as unknown:** say that Owl Mastery does not have it yet, and give what the other calls returned. Never repeat a refused call unchanged.
+- **A tool or an input is absent, or refused as unknown, or a field the user asked for is absent (not null):** say that Owl Mastery does not have it yet, and give what the other calls returned. Never repeat a refused call unchanged.
 - **`PRO_REQUIRED`.** Owl Mastery Pro is off. Make no other call, and give the error's link.
 - **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again, go on without the example.
 - **Any other tool error.** Do what it says, once.

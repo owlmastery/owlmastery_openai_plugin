@@ -32,7 +32,7 @@ Name only lists that are in the answer. Only when none fits or can take it, it i
 ## 1. Preview
 
 - Call `change_watchlist` with one `action`: `create`, `rename`, `add` or `remove`. One change at a time: two need two confirmations.
-- For `rename`, `add` or `remove`, pass `watchlist` by name or `id:4`. None named for a `rename` or `remove`: the only list that can take it (no portfolio, not Favorites for `rename`, and one that holds the ticker for `remove`), and tell them which. Several: ask. None: say so. A name has at most 24 characters. For `create` without one, ask for it.
+- For `rename`, `add` or `remove`, pass `watchlist` by name or `id:4`. None named for a `rename` or `remove`: the only list that can take it (no portfolio, not Favorites for `rename`, and one that holds the ticker for `remove`), and tell them which. Several: ask. None: say so. A name has at most 24 characters: shorten a longer one, and say so. For `create` without one, ask for it.
 - Use `search_tickers` for company names. An unknown ticker rejects the whole change: name it, search for it, and ask which match they want or to go on without it. With no match, also offer a ticket that asks for the stock (`support` skill). Owl Mastery has no ETFs: offer the index (SPX for SPY, NDX for QQQ, RUT for IWM).
 - Include only tickers the user named, described ("the 100 biggest") or chose from your answer.
 

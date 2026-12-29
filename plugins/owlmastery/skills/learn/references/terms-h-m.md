@@ -22,7 +22,7 @@ Guide: [What is implied volatility (IV) and IV30?](https://owlmastery.com/learn/
 
 ## In the money (ITM)
 
-A call is in the money when the underlying trades above its strike, and a put when the underlying trades below its strike. The difference is the option's intrinsic value, what it would be worth if exercised now, and the rest of its price is time value. A deep in-the-money call has a delta near 1, and a deep in-the-money put near -1, so each moves almost like the underlying.
+A call is in the money when the underlying trades above its strike, and a put when the underlying trades below its strike. The difference is the option's intrinsic value, what it would be worth if exercised now, and the rest of its price is time value. A deep in-the-money call has a delta near 1, and a deep in-the-money put near -1, so a $1 rise in the underlying adds almost $1 to the call and takes almost $1 off the put.
 
 Guide: [What is moneyness? ITM, ATM and OTM options](https://owlmastery.com/learn/moneyness-itm-atm-otm)
 

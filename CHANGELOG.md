@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.23.3 (2026-12-30)
+
+- When the net gamma exposure and the side of the HVL disagree, an answer says so and no longer claims that hedging damps or adds to moves.
+- Put support above the close, or call resistance below it, is named as already behind the price. A distance is always given from the close to the level.
+- "What range until Friday the 11th?" gives the expected range for that day, and an IV question opens the chart that shows it.
+- "This week" gives the last week with its dates. Only the week or month to date is said not to exist.
+- "Always show me SPX like this" is kept: the next chats show SPX that way.
+- An SPX date that a monthly and a weekly option share gives the figures of both, each named, instead of a question.
+- Charts of vanna, charm and gamma take a past date. Changes in charm around a weekend or holiday are not read as a trend.
+- A walk-through or a story is kept out of your own report when it is saved from the memory skill too.
+- Private companies, crypto and currencies get a plain "not covered", with no ticket.
+- The glossary is corrected on theta near expiry, put support, the delta of a put, the gamma regimes, and vanna and charm exposure.
+- Rules that were wrong are put right: which figures are already in percent, touch odds against close odds, and when a missing figure is worth a word.
+
 ## 0.23.2 (2026-12-29)
 
 - Odds by a day the market is closed use the next session, not the one a week later.

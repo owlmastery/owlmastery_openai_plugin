@@ -16,7 +16,7 @@ Guide: [Call wall and put wall explained](https://owlmastery.com/learn/call-wall
 
 ## Put support
 
-Put support is the strike with the most negative net gamma exposure, computed by Owl Mastery over every strike and summed across expiries. It is a level where declines may slow, or speed up once price breaks through it. The put wall is a similar level that traders name.
+Put support is the strike with the most negative net gamma exposure, computed by Owl Mastery over every strike and summed across expiries. Traders watch it as a level where declines may slow. The model does not explain that: dealers are assumed short gamma there, so their hedging tends to add to moves. The put wall is a similar level that traders name.
 
 Guide: [Call wall and put wall explained](https://owlmastery.com/learn/call-wall-put-wall)
 

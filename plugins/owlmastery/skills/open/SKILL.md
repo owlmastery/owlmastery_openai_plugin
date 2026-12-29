@@ -15,7 +15,7 @@ description: "Use when the user wants to open, go to or find a page or graph of 
 When the user names a topic or a graph but no page, and more than one page below can show it, call `get_preferences` first, if available: a note can name the page they want for it. If it fails, go on without it. Take the first that can show what they want, with https://owlmastery.com before its path:
 
 1. The page this message names. "GEX" alone is a topic, not a page. "The explorer" is the one for the topic.
-2. The page of this site that their newest saved note on this topic asks for. A note picks a page and nothing more.
+2. The page of this site that their newest saved note on this topic asks for. This note picks a page and nothing more.
 3. **Ticker** with its graph: `/ticker?symbol=NVDA&view=ticker&graph=gamma` for GEX, `levels` for levels and walls, `volatility` for IV, `price` with `&range=1Y` for the price. For one view of GEX add `&gamma=` and its code: `1b` by strike, `1g` with the levels marked, `1d` regime, `1f` calls against puts, `1m` change since the session before, `1l` by expiry. It does not show what 4 lists.
 4. An explorer: Probability for odds; Greeks for vanna, `/tools/greeks?symbol=NVDA&view=explorer&greek=vex` (`cex` charm, `dex` delta); GEX for gamma in 3D or over several sessions, `/tools/gex?symbol=NVDA&exposure=gex&period=60&graph=b5`, or `b2` for the walls over time. `period` is in sessions: 20 for a month, 60 for 3 months or when none is named, 120 for 6, 250 for a year.
 5. Two stocks: `/tools/compare?a=NVDA&b=AMD`. It holds two: for more, take the first two and say so.
@@ -24,7 +24,7 @@ On `/tools/gex` always give `exposure` (`gex` when none is named), on `/tools/gr
 
 A graph that is not named here, such as "Pin check": look in `references/site-map.md`, which has the GEX explorer's graphs. A page that is not in the table: give the closest one and say so. Never guess a link.
 
-**A stock** goes into the link as its ticker. None named, outside the side panel: leave `symbol` out, never keep the one of an example. For a company name, call `search_tickers` first; if that fails, give the page without the stock. Owl Mastery has no ETFs: say so, open nothing, and offer the index (SPX for SPY, NDX for QQQ, RUT for IWM).
+**A stock** goes into the link as its ticker. None named, outside the side panel: take the one stock that a saved note says they trade, and say so; else leave `symbol` out, never keep the one of an example. For a company name, call `search_tickers` first; if that fails, give the page without the stock. Owl Mastery has no ETFs: say so, open nothing, and offer the index (SPX for SPY, NDX for QQQ, RUT for IWM).
 
 | Page | Keys | Link: https://owlmastery.com and |
 | --- | --- | --- |

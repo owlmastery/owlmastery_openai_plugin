@@ -18,7 +18,7 @@ Dollars of delta (hedging) exposure per $1 move in the underlying. Calls count a
 | Front levels | Call resistance, gamma wall, HVL and put support for the nearest expiry alone. |
 | Top strikes | Strikes that are not already a level, ranked by `|net GEX × net DEX|`, with five strikes inside the 1-day range first. |
 
-"Call wall" and "put wall" are trader names for the strikes with the most call or put gamma or open interest.
+"Call wall" and "put wall" are trader names for call resistance and put support. Some sites take the strikes with the most call or put open interest instead.
 
 ## Regimes
 
@@ -42,7 +42,7 @@ The volatility that option prices imply: what the market prices in, not what has
 - **IV30** is the implied volatility of the listed expiry closest to 30 trading days out. It sets the 1-day range.
 - **The 30-day figure** is `implied.iv30` of `get_volatility`: the at-the-money implied volatility interpolated to 30 calendar days. Despite its field name it is not IV30: call it the 30-day implied volatility. `iv7`, `iv60` and `iv91` are the same figure at 7, 60 and 91 days.
 - **The 21-session and 5-session figures** (`h21` and `h5`) come from the options surface, over the next 21 and 5 US trading sessions.
-- **The 68% and 95% ranges** (`ranges`) are the prices one and 1.96 standard deviations either side of the median close that the implied volatility prices for each horizon. The spread is on a log scale, so each range reaches a little further above the close than below it.
+- **The 68% and 95% ranges** (`ranges`) are the prices one and 1.96 standard deviations either side of the median close that the implied volatility prices for each horizon. The 68% range is about even around the close; the 95% range reaches further above it than below.
 - **IV percentile** (`rank.percentile`) is the share of past sessions whose 21-session implied volatility was below today's. **IV rank** (`rank.ivRank`) is where today's value sits between the lowest and highest of those sessions, from 0 to 100, and 50 when the two are equal. Both use at most the last 92 sessions, not the 52 weeks other sites often use: `rank.sessions` counts them, from `rank.from` to `rank.to`. One session with very high volatility pulls the rank down and leaves the percentile where it was. When the rank is null, say so, and do not give the percentile in its place.
 - **Range track record.** A session's window counts as inside when the close 21 sessions later stayed within the 68% range that session priced: `rank.inside` of `rank.rangeScored` windows. `rank.scored` counts another thing: the sessions behind `rank.miss`, a gap in volatility points. Windows overlap and are not independent, so read the count beside every share.
 
