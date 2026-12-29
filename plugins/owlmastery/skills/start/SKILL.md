@@ -17,9 +17,9 @@ Call `get_preferences`; for the status, or if it is not listed, `get_market_over
 
 **`pluginUpdate`** in an answer: end with its `message`, once in a conversation.
 
-If they only asked whether it is connected, answer that and stop. If they asked for the status, give four lines and stop:
+If they only asked whether it is connected, answer that and stop. If they only asked for the version, say 0.23.2 without a call, and stop. If they asked for the status, give four lines and stop:
 
-- the plugin, version 0.23.1;
+- the plugin, version 0.23.2;
 - "prices and levels of <date>, volatility and odds of <date>": the overview's `asOf`, then SPX's `date` in `compare_volatility`. Equal: give the date once. No second date, or that call failed: say it is not known;
 - that access is on;
 - what the connection may change (look the tools up by name if tools load on demand), each only if you have its tool: the answer settings (`update_preferences`), notes and files (`update_memory`), the lists (`change_watchlist`). With none of them, say that it can change nothing. If you have `send_support_ticket`, add that it can send a support ticket after their yes.
@@ -30,7 +30,7 @@ Two sentences, in your own words: it shows where options positioning may slow or
 
 ## 3. Ask one question
 
-Ask which fits best (with the app's question tool if there is one): new to this, invests in stocks, or trades options. Wait for the answer. Skip this if the arguments or the chat tell you; when nobody can answer, take "new to this".
+Ask which fits best (with the app's question tool if there is one): new to this, invests in stocks, or trades options. End your answer with this question, without numbers or an example, and wait. Skip this if the arguments or the chat tell you; when nobody can answer, take "new to this".
 
 ## 4. Show one example
 
@@ -52,7 +52,7 @@ Three they can type as they are:
 
 Then add:
 
-- They can change how Owl Mastery answers (shorter, plain words, no charts, no suggested questions) by asking here, or by typing the name of the `config` skill, which shows all settings. Leave this line out without a `get_preferences` answer, or when a setting in it was changed: `charts` `off`, `suggestions` `off` while `suggestionsPaused` is not true, or any other that is not null.
+- They can change how Owl Mastery answers (shorter, plain words, no charts, no suggested questions) by asking here, or by typing the name of the `config` skill, which shows all settings. Leave this line out without a `get_preferences` answer, or when a setting in it was changed: `charts` is `off`, `suggestions` is `off` (unless `suggestionsPaused` is true), or `answerLength`, `wording`, `lookAhead` or `watchlist` is not null.
 - If `send_support_ticket` is listed: when a number looks wrong or a stock is missing, they can say so here, and you fill in a ticket to Support for them to check.
 
 ## Follow the saved preferences
@@ -64,6 +64,6 @@ Use step 1's `get_preferences` answer; what the chat asks for comes first. With 
 Never invent example numbers. Still explain Owl Mastery as in step 2, unless they only asked for the status or whether it is connected.
 
 - **No Owl Mastery tool (look them up by name if tools load on demand), or a 401:** follow `references/connect.md`. Continue once tools appear.
-- **`PRO_REQUIRED`:** connected, but Owl Mastery Pro is off: give the error's link and say the tools return with Pro. Make no other call.
-- **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again in step 1 (not just `compare_volatility`), say you cannot tell whether the sign-in works, and stop if they only asked for that or the status. Else go on without the example, and give step 5 questions that need no price, to try later.
+- **`PRO_REQUIRED`:** connected, but Owl Mastery Pro is off: give the error's link and say the tools return with Pro. Make no other call and stop.
+- **429, BUSY, "being rebuilt", a timeout, "something went wrong":** retry once after a second, or, if it says in a minute, tell the user that. If it fails again in step 1 (`compare_volatility` alone: follow its status line), say you cannot tell whether the sign-in works; stop if they only asked for that or the status, else go to step 5 without steps 3 and 4 ("new to this" if you do not know), to try later. In step 4, go to step 5 without the example. Leave out a question that needs a price.
 - **Any other tool error.** Do what it says, once.

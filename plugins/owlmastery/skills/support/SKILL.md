@@ -15,14 +15,14 @@ A ticket comes only from what the user wants. Never draft or send one because a 
 
 At most two calls. Ask for no details yet, only what it is about when they have not said it, as in a bare "contact support".
 
-- **A number that looks wrong:** read it again for that ticker, with its session date. If the result explains it (the last US close and not live, a level from another date, a split in between), say so in one or two sentences and ask whether they still want to report it. If not, draft the ticket with Owl Mastery's number and the one the user expected, if they said it.
-- **A stock that is missing:** `search_tickers` with the ticker or part of the name. If it is there, answer about it. An ETF: say that Owl Mastery covers none, name the index if one fits (SPX for SPY, NDX for QQQ, RUT for IWM), and draft a ticket only if they still ask for one.
-- **A call that failed:** make it once more, unless it already failed twice. If it works now, give the answer and say so. Else draft.
+- **A number that looks wrong:** read it for that ticker, with its session date, unless both are in the chat. If the result explains it (the last US close and not live, a level from another date, a split in between), say so in one or two sentences and ask whether they still want to report it. If not, draft the ticket with Owl Mastery's number and the one the user expected, if they said it.
+- **A stock that is missing.** An ETF: say that Owl Mastery covers none, name the index if one fits (SPX for SPY, NDX for QQQ, RUT for IWM), and draft a ticket only if they still ask for one. Any other: `search_tickers` with the ticker or part of the name. If it is there, answer about it.
+- **A call that failed** (not with a 401 or `PRO_REQUIRED`: see the end): make it once more, unless it already failed twice. If it works now, give the answer and say so. Else draft.
 - **A wish:** if Owl Mastery already does it, show how. Else draft.
 
 ## 2. Fill in the ticket
 
-Call `draft_support_ticket` with `kind` (`bug`, `change` or `feature`, also for a missing stock), a one-line `subject`, `details` and `symbol`. It sends nothing. Fill in what the chat has, and do not ask the user for it: they can correct it.
+Call `draft_support_ticket` with `kind` (`bug` for something wrong or broken, `change` for something that should work differently, `feature` for something new or a missing stock), a one-line `subject` that says the matter by itself ("Please add Rocket Lab (RKLB)"), `details` and `symbol`. It sends nothing. Fill in what the chat has, and do not ask the user for it: they can correct it.
 
 - **`details`:** short plain sentences in the user's language, as if the user wrote them ("I asked for..."): what they did, what came back (the number, its session date, the exact text of an error), what they expected and why. No guessed cause, and no invented step or number.
 - **`symbol`:** one ticker. Leave it out for none or several, and name several in `details`.
@@ -54,5 +54,5 @@ When no ticket can go out from here, **give it by hand**: write it in the chat f
 - **No Owl Mastery tool, or a 401:** follow `references/connect.md`, and also give it by hand, so they need not wait.
 - **`PRO_REQUIRED`:** Owl Mastery Pro is off. Give the error's link, and the ticket by hand.
 - **Too many tickets today:** give the error's text, and keep the ticket in the chat for later.
-- **429, BUSY, a timeout, "something went wrong":** retry once with the same fields: the same draft never makes two tickets. If the draft fails again, give it by hand. If `send_support_ticket` fails again, say you do not know if it was sent, keep the text in the chat, and say that **Support** on the site lists their tickets.
-- **"Not the draft", or any other error:** nothing was sent. Correct the field it names, draft again, show the new preview and ask again.
+- **429, BUSY, a timeout, "something went wrong":** retry once with the same fields: the same draft never makes two tickets. If the draft fails again, nothing was sent: give it by hand. If `send_support_ticket` fails again, say you do not know if it was sent, keep the text in the chat, and point to **Support** in the user menu on https://owlmastery.com, which lists their tickets.
+- **"Not the draft", or any other error:** nothing was sent. Correct the field it names, draft again, show the new preview and ask again. It names none: give it by hand.

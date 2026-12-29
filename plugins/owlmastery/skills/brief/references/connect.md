@@ -2,7 +2,7 @@
 
 **No Owl Mastery tool:** if tools load on demand, look up `get_ticker_levels` by name first. Still none: Owl Mastery is not connected here. **401 or unauthorized:** the sign-in is not valid any more, so connect again.
 
-Nobody there to sign in, as on a scheduled run: start no sign-in, and report that Owl Mastery is not connected. Otherwise, call `authenticate` if it is offered, unless the skill says to start no sign-in unasked. Or give the steps for the user's app from the list below in two or three sentences, and link https://owlmastery.com/connect. If you do not know the app, give the link and ask which one they use. Give the answer once the tools appear. If they do not, tell the user to ask again in a new conversation. Never put an estimate, or numbers from memory or another source, in place of the missing ones.
+Nobody there to sign in, as on a scheduled run: start no sign-in, and report that Owl Mastery is not connected. Otherwise, call `authenticate` if it is offered, unless the skill says to start no sign-in unasked. Or give the steps for the user's app from the list below in two or three sentences, and link https://owlmastery.com/connect. If you do not know the app, give the link and ask which one they use, rather than list them all. Give the answer once the tools appear. If they do not, tell the user to ask again in a new conversation. Never put an estimate, or numbers from memory or another source, in place of the missing ones.
 
 ## What the user needs
 

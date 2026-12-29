@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.23.2 (2026-12-29)
+
+- Odds by a day the market is closed use the next session, not the one a week later.
+- For "show me vanna" without a stock, the rule to read your saved notes before asking which one now stands first.
+- An IV rank says how many sessions it covers: at most 92, not the 52 weeks other sites often use. A missing total is not read as zero.
+- "This week" and "this month" keep their own name and dates, and a week is not called week to date.
+- A walk-through or a story is never saved over your own report, and another file never opens in place of the one you asked for.
+- "Which version is it?" is answered at once. Gamma flip, zero gamma, call wall and put wall are explained by their own name, then by Owl Mastery's level.
+- A support ticket has the right kind and a subject that can be read by itself, and the answer says where your tickets are listed.
+- Rules that contradicted each other are cleared up.
+
 ## 0.23.1 (2026-12-27)
 
 - "How was the market this week?" gives the market's own count of stocks above and below their HVL again, not a sum of the sectors, and looks it up once.

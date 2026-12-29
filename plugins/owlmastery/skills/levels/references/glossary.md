@@ -4,7 +4,7 @@ Definitions follow the Owl Mastery methodology page. Every level is a strike pri
 
 ## Gamma exposure (GEX)
 
-Dollars of delta (hedging) exposure per $1 move in the underlying. Calls count as positive and puts as negative, and net exposure is call plus put. It assumes that dealers are long the calls and short the puts their customers trade. Open interest does not show who holds each side, so real dealer positioning can differ.
+Dollars of delta (hedging) exposure per $1 move in the underlying. Calls count as positive and puts as negative, and net exposure is call plus put. It assumes that dealers are long the calls and short the puts their customers trade. Open interest does not show who holds each side, so real dealer positioning can differ. A null total means that the session has no strike data, not zero.
 
 ## Levels
 
@@ -43,7 +43,7 @@ The volatility that option prices imply: what the market prices in, not what has
 - **The 30-day figure** is `implied.iv30` of `get_volatility`: the at-the-money implied volatility interpolated to 30 calendar days. Despite its field name it is not IV30: call it the 30-day implied volatility. `iv7`, `iv60` and `iv91` are the same figure at 7, 60 and 91 days.
 - **The 21-session and 5-session figures** (`h21` and `h5`) come from the options surface, over the next 21 and 5 US trading sessions.
 - **The 68% and 95% ranges** (`ranges`) are the prices one and 1.96 standard deviations either side of the median close that the implied volatility prices for each horizon. The spread is on a log scale, so each range reaches a little further above the close than below it.
-- **IV percentile** (`rank.percentile`) is the share of past sessions whose 21-session implied volatility was below today's. **IV rank** (`rank.ivRank`) is where today's value sits between the lowest and highest of those sessions, from 0 to 100, and 50 when the two are equal. The sessions run from `rank.from` to `rank.to`. One session with very high volatility pulls the rank down and leaves the percentile where it was. When the rank is null, say so, and do not give the percentile in its place.
+- **IV percentile** (`rank.percentile`) is the share of past sessions whose 21-session implied volatility was below today's. **IV rank** (`rank.ivRank`) is where today's value sits between the lowest and highest of those sessions, from 0 to 100, and 50 when the two are equal. Both use at most the last 92 sessions, not the 52 weeks other sites often use: `rank.sessions` counts them, from `rank.from` to `rank.to`. One session with very high volatility pulls the rank down and leaves the percentile where it was. When the rank is null, say so, and do not give the percentile in its place.
 - **Range track record.** A session's window counts as inside when the close 21 sessions later stayed within the 68% range that session priced: `rank.inside` of `rank.rangeScored` windows. `rank.scored` counts another thing: the sessions behind `rank.miss`, a gap in volatility points. Windows overlap and are not independent, so read the count beside every share.
 
 ## Limits to carry into an answer
@@ -51,3 +51,4 @@ The volatility that option prices imply: what the market prices in, not what has
 - Open interest is counted once a day, so same-day positions never appear in it.
 - Gamma changes as price, time to expiry and implied volatility change. The exposure at the close can differ the next session.
 - A failed update keeps the previous figures. Check the date.
+- Hedging is one force among many. No level or signal says where the price will go.
